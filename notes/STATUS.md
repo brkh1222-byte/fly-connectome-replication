@@ -82,3 +82,10 @@ messages now end with `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`
 3. Fill paper/sections/results.tex (scaffold exists), discussion, abstract; add every number
    to paper/notes.md (started).
 4. When SSH details arrive: docs/cloud_runbook.md.
+
+## Handover note (29 Nov 2026, written before the chat session was cleared)
+
+This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 23:40, in the middle of a step, to save usage. A new session must start a fresh pilot from this file.
+- Uncommitted changes in the working tree may be half-finished. Run `git status` and `git diff` and judge each change before building on it.
+- Background computations started earlier may have finished or died; check their logs and outputs before rerunning anything.
+- Standing rules: quality over speed; no pre-registration or amendment is committed or pushed without the user's OK; no emails sent; no GPU rented by an agent; commit and push normal work on `research-plan`.
