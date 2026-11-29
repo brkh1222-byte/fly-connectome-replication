@@ -89,3 +89,9 @@ This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 
 - Uncommitted changes in the working tree may be half-finished. Run `git status` and `git diff` and judge each change before building on it.
 - Background computations started earlier may have finished or died; check their logs and outputs before rerunning anything.
 - Standing rules: quality over speed; no pre-registration or amendment is committed or pushed without the user's OK; no emails sent; no GPU rented by an agent; commit and push normal work on `research-plan`.
+
+## Session note, 30 Nov 2026 (about 02:30), before the chat was cleared
+
+- The Mac sweep is still running (both jobs, started 28 Nov 23:30). At 02:24 on 30 Nov: 93 of 506 phase-1 items; the GPU job's own estimate is about 134 more hours for phase 1.
+- Checked on 30 Nov: with the display off for seven minutes (02:20-02:27) the Mac did not sleep and both jobs kept running. Whether this also holds with the lid closed was not established.
+- GPU rental: the researcher can rent an RTX 4090 for at most 3 hours and will say when. Plan agreed: point it at phase 1 only; expect 20-30 minutes of setup; by the runbook's extrapolated speed (not measured) 3 hours cover roughly 30-90 per cent of the rest of phase 1. Renting two or three cards for the same 3 hours is possible, because each worker skips finished items. Copy the finished Mac results to the box first, and copy the new results back at the end. No GPU is rented by an agent.
