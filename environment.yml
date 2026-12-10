@@ -1,0 +1,31 @@
+# Conda environment for the H100 machine (Linux + CUDA).
+#
+#   conda env create -f environment.yml
+#   conda activate fly-connectome
+#
+# On a Mac / CPU-only laptop you can instead use a plain venv, see
+# notes/environment.md ("Local CPU setup"). The code always takes
+# --device cpu|cuda, so the same scripts run in both places.
+name: fly-connectome
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  # simulation
+  - brian2>=2.7            # reference simulator used by Shiu et al.
+  - pytorch>=2.3           # GPU port (T2.2)
+  - pytorch-cuda=12.1      # CUDA build for the H100; remove this line on CPU-only machines
+  # data
+  - numpy
+  - scipy
+  - pandas>=2.0
+  - pyarrow>=14            # parquet + feather files
+  - pyyaml
+  - requests
+  - joblib                 # Shiu's model.py uses it for parallel trials
+  # plotting / misc
+  - matplotlib
+  - seaborn
+  - tqdm

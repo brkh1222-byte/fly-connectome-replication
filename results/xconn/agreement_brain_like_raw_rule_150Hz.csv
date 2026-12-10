@@ -1,0 +1,9 @@
+experiment,pair,n_common_types,n_active_types,spearman,n_active_flywire,n_active_other,top20_overlap,top20_k_eff,top50_overlap,top50_k_eff
+sugar_both,flywire-banc,8022,209,0.2289,196,71,0.4,20,0.4,50
+sugar_both,flywire-male_cns,7384,2917,0.1382,201,2899,0.2,20,0.32,50
+water_both,flywire-banc,8023,39,0.6623,37,17,0.7,20,0.405,37
+water_both,flywire-male_cns,7385,2845,0.0186,37,2839,0.0,20,0.027,37
+bitter_both,flywire-banc,8020,48,0.3726,40,31,0.6,20,0.575,40
+bitter_both,flywire-male_cns,7382,2725,0.0827,40,2722,0.0,20,0.025,40
+ir94e_both,flywire-banc,8023,187,0.0931,185,9,0.25,20,0.1,50
+ir94e_both,flywire-male_cns,7385,2784,0.0051,178,2746,0.0,20,0.02,50

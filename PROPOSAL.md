@@ -6,7 +6,7 @@
 **Adult mentor / co-author:** [to be confirmed]
 **Field:** Computational neuroscience / connectomics
 **Planned duration:** 4 weeks
-**Compute:** 1× NVIDIA H100 (80 GB)
+**Compute:** ~~1× NVIDIA H100 (80 GB)~~ *Updated 2026-12-07:* no H100 is available, so all compute runs on CPU on an 8-core Mac (plan_changes item 33)
 **Status:** Proposal, Nov 2026
 
 ---
@@ -51,8 +51,8 @@ All of this rests on **one fly's wiring diagram**. Two more whole-CNS connectome
 | Dataset | Access | Notes |
 |---|---|---|
 | **FlyWire v783** | Zenodo 10.5281/zenodo.10676866 (connections ~852 MB) + Shiu repo files | Use Zenodo, **not** flywire.ai. The flywire.ai terms require a parent or guardian to agree for users under 18. |
-| **Male CNS v1.0** | `gs://flyem-male-cns/v1.0/...` (weights ~1.1 GB, annotations, neurotransmitters); male-cns.janelia.org/download | Bulk bucket; neuPrint not needed |
-| **BANC v888** | Harvard Dataverse doi:10.7910/DVN/7WTH1N | File sizes and login requirement unverified (T1.3) |
+| **Male CNS v1.0** | `gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/` (weights 1.05 GB, annotations 14 MB, neurotransmitters 43 MB); male-cns.janelia.org/download | Bulk bucket, anonymous HTTPS; neuPrint not needed (verified 2026-12-05) |
+| **BANC v888** | Harvard Dataverse doi:10.7910/DVN/7WTH1N | Verified 2026-12-05: public files need no login (meta 58 MB, edge lists 305/359 MB); 277 influence shards (~308 GB) are restricted and not needed. See `notes/data_access.md` |
 | Cross-dataset cell-type matches | Dataset annotations; taste-neuron types (e.g. LB3b/LB3c ↔ Gr64f sugar) | Build a matching table |
 
 ## 6. Method
@@ -63,8 +63,9 @@ All of this rests on **one fly's wiring diagram**. Two more whole-CNS connectome
    - neuron table with type, side and neurotransmitter;
    - edge list with synapse counts;
    - sign from the predicted neurotransmitter.
+   - FlyWire covers the brain only, but BANC and the male CNS include the ventral nerve cord. Compare on brain neurons, and decide how to treat neck-crossing (ascending/descending) neurons. *(Added 2026-12-05, see notes/plan_changes.md.)*
 4. **Matching:** match neurons across datasets by cell type, with side where possible. Run Shiu's stimulation experiments on each.
-5. **Sweeps (H100):** normalisation × threshold × edge-noise bootstrap × seeds × all matched sensory types (a stimulation screen).
+5. **Sweeps (CPU; originally H100):** normalisation × threshold × edge-noise bootstrap × seeds × all matched sensory types (a stimulation screen).
 6. **Metrics:** replication of each prediction; rank correlation of firing rates over matched types; top-k overlap; comparison with degree-preserving shuffled nulls.
 
 ## 7. Timeline
@@ -73,7 +74,7 @@ All of this rests on **one fly's wiring diagram**. Two more whole-CNS connectome
 |---|---|
 | 1 | Reproduce Shiu on v783; GPU port and validation; download BANC and the male CNS |
 | 2 | Cell-type matching tables; run Shiu's experiments on all three |
-| 3 | Robustness sweeps and nulls on the H100; figures |
+| 3 | Robustness sweeps and nulls (on CPU; originally planned for the H100); figures |
 | 4 | Write-up; bioRxiv preprint |
 
 ## 8. Venues
@@ -94,8 +95,8 @@ All of this rests on **one fly's wiring diagram**. Two more whole-CNS connectome
 
 ## 10. Key references
 
-- Shiu, P. K. et al. (2024). A Drosophila computational brain model reveals sensorimotor processing. *Nature* 634, 210
-- Dorkenwald, S. et al. (2024). Neuronal wiring diagram of an adult brain. *Nature* (FlyWire)
+- Shiu, P. K. et al. (2024). A Drosophila computational brain model reveals sensorimotor processing. *Nature* 634, 210–219. doi:10.1038/s41586-024-07763-9
+- Dorkenwald, S. et al. (2024). Neuronal wiring diagram of an adult brain. *Nature* 634, 124–138. doi:10.1038/s41586-024-07558-y (FlyWire)
 - Schlegel, P. et al. (2024). *Nature*. doi:10.1038/s41586-024-07686-5
 - Lin, A. et al. (2024). *Nature*. doi:10.1038/s41586-024-07968-y
 - Bates, A. S. et al. (2026). BANC. *Nature*. doi:10.1038/s41586-026-10735-w

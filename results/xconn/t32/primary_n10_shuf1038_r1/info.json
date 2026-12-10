@@ -1,0 +1,1111 @@
+{
+ "runs": {
+  "banc|sugar": {
+   "dataset": "banc",
+   "condition": "sugar",
+   "scale": 3.0752912203613754,
+   "n_stim": 54,
+   "n_stim2": 0,
+   "stim_types": [
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "n_active_nonstim": 94,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "left",
+     "right"
+    ]
+   },
+   "wall_s": 42.8,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "banc|water": {
+   "dataset": "banc",
+   "condition": "water",
+   "scale": 3.0752912203613754,
+   "n_stim": 16,
+   "n_stim2": 0,
+   "stim_types": [
+    "LB3a",
+    "LB3c"
+   ],
+   "n_active_nonstim": 106,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "left",
+     "right"
+    ]
+   },
+   "wall_s": 44.2,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "banc|sugar+bitter": {
+   "dataset": "banc",
+   "condition": "sugar+bitter",
+   "scale": 3.0752912203613754,
+   "n_stim": 54,
+   "n_stim2": 22,
+   "stim_types": [
+    "LB1a",
+    "LB1b",
+    "LB1c",
+    "LB1d",
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "n_active_nonstim": 261,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "left",
+     "right"
+    ]
+   },
+   "wall_s": 44.1,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "banc|sugar+ir94e": {
+   "dataset": "banc",
+   "condition": "sugar+ir94e",
+   "scale": 3.0752912203613754,
+   "n_stim": 54,
+   "n_stim2": 14,
+   "stim_types": [
+    "LB1e",
+    "LB2a",
+    "LB2b",
+    "LB2c",
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "n_active_nonstim": 602,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "left",
+     "right"
+    ]
+   },
+   "wall_s": 46.4,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "banc|jo_all": {
+   "dataset": "banc",
+   "condition": "jo_all",
+   "scale": 3.0752912203613754,
+   "n_stim": 240,
+   "n_stim2": 0,
+   "stim_types": [
+    "JO-CL",
+    "JO-CM",
+    "WED057"
+   ],
+   "n_active_nonstim": 10262,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.6
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.3,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.663
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.458,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "left",
+     "right"
+    ]
+   },
+   "wall_s": 54.9,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "banc|jo_ce": {
+   "dataset": "banc",
+   "condition": "jo_ce",
+   "scale": 3.0752912203613754,
+   "n_stim": 203,
+   "n_stim2": 0,
+   "stim_types": [
+    "JO-CL",
+    "JO-CM",
+    "WED057"
+   ],
+   "n_active_nonstim": 7072,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.2,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.4,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "left",
+     "right"
+    ]
+   },
+   "wall_s": 54.3,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "banc|jo_f": {
+   "dataset": "banc",
+   "condition": "jo_f",
+   "scale": 3.0752912203613754,
+   "n_stim": 37,
+   "n_stim2": 0,
+   "stim_types": [],
+   "n_active_nonstim": 139,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "left",
+     "right"
+    ]
+   },
+   "wall_s": 46.2,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "male_cns|sugar": {
+   "dataset": "male_cns",
+   "condition": "sugar",
+   "scale": 1.4886515237755602,
+   "n_stim": 28,
+   "n_stim2": 0,
+   "stim_types": [
+    "LB3b",
+    "LB3c",
+    "LB3d"
+   ],
+   "n_active_nonstim": 565,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "right",
+     "left"
+    ]
+   },
+   "wall_s": 52.0,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "male_cns|water": {
+   "dataset": "male_cns",
+   "condition": "water",
+   "scale": 1.4886515237755602,
+   "n_stim": 21,
+   "n_stim2": 0,
+   "stim_types": [
+    "LB3a",
+    "LB3c"
+   ],
+   "n_active_nonstim": 795,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "right",
+     "left"
+    ]
+   },
+   "wall_s": 54.9,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "male_cns|sugar+bitter": {
+   "dataset": "male_cns",
+   "condition": "sugar+bitter",
+   "scale": 1.4886515237755602,
+   "n_stim": 28,
+   "n_stim2": 19,
+   "stim_types": [
+    "LB1a",
+    "LB1b",
+    "LB1c",
+    "LB1d",
+    "LB3b",
+    "LB3c",
+    "LB3d"
+   ],
+   "n_active_nonstim": 3636,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.1
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     3.7,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.3
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     1.9,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "right",
+     "left"
+    ]
+   },
+   "wall_s": 61.5,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "male_cns|sugar+ir94e": {
+   "dataset": "male_cns",
+   "condition": "sugar+ir94e",
+   "scale": 1.4886515237755602,
+   "n_stim": 28,
+   "n_stim2": 14,
+   "stim_types": [
+    "LB1e",
+    "LB2c",
+    "LB3b",
+    "LB3c",
+    "LB3d"
+   ],
+   "n_active_nonstim": 1222,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "right",
+     "left"
+    ]
+   },
+   "wall_s": 57.0,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "male_cns|jo_all": {
+   "dataset": "male_cns",
+   "condition": "jo_all",
+   "scale": 1.4886515237755602,
+   "n_stim": 245,
+   "n_stim2": 0,
+   "stim_types": [
+    "JO-CA1",
+    "JO-CA2",
+    "JO-CL",
+    "JO-CM",
+    "JO-ED1",
+    "JO-ED2_a",
+    "JO-ED2_b",
+    "JO-ED2_c",
+    "JO-EV1",
+    "JO-EV2",
+    "JO-EV3",
+    "JO-EV4",
+    "JO-EV5",
+    "JO-EV6",
+    "JO-FD1",
+    "JO-FD2",
+    "JO-FV"
+   ],
+   "n_active_nonstim": 43904,
+   "readouts": {
+    "MN9": [
+     22.1,
+     0.6
+    ],
+    "aDN1": [
+     25.8,
+     16.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     30.3,
+     29.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     4.636,
+     0.663
+    ],
+    "aDN1": [
+     4.468,
+     3.464
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     3.288,
+     5.119
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "right",
+     "left"
+    ]
+   },
+   "wall_s": 95.3,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "male_cns|jo_ce": {
+   "dataset": "male_cns",
+   "condition": "jo_ce",
+   "scale": 1.4886515237755602,
+   "n_stim": 203,
+   "n_stim2": 0,
+   "stim_types": [
+    "JO-CA1",
+    "JO-CA2",
+    "JO-CL",
+    "JO-CM",
+    "JO-ED1",
+    "JO-ED2_a",
+    "JO-ED2_b",
+    "JO-ED2_c",
+    "JO-EV1",
+    "JO-EV2",
+    "JO-EV3",
+    "JO-EV4",
+    "JO-EV5",
+    "JO-EV6"
+   ],
+   "n_active_nonstim": 34876,
+   "readouts": {
+    "MN9": [
+     8.4,
+     0.0
+    ],
+    "aDN1": [
+     18.5,
+     6.6
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     19.4,
+     22.2
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     5.481,
+     0.0
+    ],
+    "aDN1": [
+     3.384,
+     2.107
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     4.862,
+     3.682
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "right",
+     "left"
+    ]
+   },
+   "wall_s": 82.6,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  },
+  "male_cns|jo_f": {
+   "dataset": "male_cns",
+   "condition": "jo_f",
+   "scale": 1.4886515237755602,
+   "n_stim": 42,
+   "n_stim2": 0,
+   "stim_types": [
+    "JO-FD1",
+    "JO-FD2",
+    "JO-FV"
+   ],
+   "n_active_nonstim": 293,
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readouts_sd": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "readout_sides": {
+    "MN9": [
+     "left",
+     "right"
+    ],
+    "aDN1": [
+     "left",
+     "right"
+    ],
+    "aDN2": [
+     "left",
+     "right"
+    ],
+    "aBN1": [
+     "right",
+     "left"
+    ]
+   },
+   "wall_s": 53.2,
+   "n_run": 10,
+   "shuffle_seed": 1038
+  }
+ },
+ "args": {
+  "datasets": [
+   "banc",
+   "male_cns"
+  ],
+  "conditions": [
+   "sugar",
+   "water",
+   "sugar+bitter",
+   "sugar+ir94e",
+   "jo_all",
+   "jo_ce",
+   "jo_f"
+  ],
+  "scales": "primary",
+  "fw_modes": [
+   "exact",
+   "lfl"
+  ],
+  "n_run": 10,
+  "t_run": 1000.0,
+  "shuffle_seed": 1038,
+  "side": "frozen",
+  "rescale_r1": true,
+  "device": "cpu",
+  "tag": ""
+ },
+ "rescale": {
+  "banc": {
+   "scale": 3.0753,
+   "r1_n_active": 5284,
+   "matched": true,
+   "trace": [
+    [
+     1.0,
+     122
+    ],
+    [
+     4.4721,
+     80393
+    ],
+    [
+     2.1147,
+     962
+    ],
+    [
+     3.0753,
+     5284
+    ]
+   ]
+  },
+  "male_cns": {
+   "scale": 1.4887,
+   "r1_n_active": 5183,
+   "matched": true,
+   "trace": [
+    [
+     1.0,
+     938
+    ],
+    [
+     4.4721,
+     114691
+    ],
+    [
+     2.1147,
+     94297
+    ],
+    [
+     1.4542,
+     4386
+    ],
+    [
+     1.7537,
+     79984
+    ],
+    [
+     1.5969,
+     9599
+    ],
+    [
+     1.5239,
+     5953
+    ],
+    [
+     1.4887,
+     5183
+    ]
+   ]
+  }
+ }
+}

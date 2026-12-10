@@ -1,0 +1,6 @@
+kind,stim_hz,n_paper_listed,n_unchanged_ids_compared,paper_active,ours_active_nonstim,pearson,spearman,top50_overlap
+water,100,461,380,82,78,1.0,0.967,0.92
+water,140,461,380,229,231,0.9999,0.966,0.92
+water,160,461,380,280,256,0.9999,0.9715,0.92
+water,200,461,380,359,359,0.9999,0.9903,0.92
+water,260,461,380,428,440,0.9999,0.9938,0.9

@@ -1,0 +1,7 @@
+dataset,reference,mean_in_syn,s_A_input_matching,flywire_target_n_active,s_D_response_matching,s_star_runaway,s_star_flywire,s_C_equal_distance
+flywire,ORN_DM6_VA1v,391.32,1.0,5024.0,1.0,1.2565,1.2565,1.0
+banc,ORN_DM6_VA1v,230.13,1.7004,5024.0,0.7509,0.8997,1.2565,0.716
+male_cns,ORN_DM6_VA1v,700.8,0.5584,5024.0,0.4776,0.5695,1.2565,0.4533
+flywire,random1pct,391.32,1.0,6651.0,1.0,1.0308,1.0308,1.0
+banc,random1pct,230.13,1.7004,6651.0,0.7874,0.7724,1.0308,0.7493
+male_cns,random1pct,700.8,0.5584,6651.0,0.4811,0.5041,1.0308,0.489

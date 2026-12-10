@@ -1,0 +1,45 @@
+{
+ "args": {
+  "datasets": [
+   "flywire",
+   "banc"
+  ],
+  "experiments": [
+   "water"
+  ],
+  "sides": [
+   "both",
+   "left",
+   "right"
+  ],
+  "stimset": "exact",
+  "weight_scale": [
+   "banc=0.751"
+  ],
+  "rate": 150.0,
+  "n_run": 1,
+  "t_run": 100.0,
+  "subset": "brain_like",
+  "norm": "raw",
+  "sign": "rule",
+  "device": "cpu",
+  "seed": 0,
+  "tag": "smoke_exact"
+ },
+ "datasets": [
+  {
+   "dataset": "flywire",
+   "n_neurons": 139255,
+   "n_edges": 15091983,
+   "mean_in_syn": 391.32,
+   "weight_scale": 1.0
+  },
+  {
+   "dataset": "banc",
+   "n_neurons": 128743,
+   "n_edges": 10032770,
+   "mean_in_syn": 230.13,
+   "weight_scale": 0.751
+  }
+ ]
+}

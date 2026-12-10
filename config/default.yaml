@@ -1,0 +1,85 @@
+# Default settings for fly-connectome-replication.
+# Every script reads this file; command-line flags override it.
+# "small" settings are for testing on a laptop CPU; the H100 overrides them.
+
+device: cpu            # cpu | cuda  (scripts also take --device)
+seed: 0
+
+paths:
+  data: data
+  raw: data/raw                 # untouched downloads, one folder per dataset
+  standardised: data/std        # neurons.parquet / edges.parquet per dataset
+  results: results
+
+datasets:
+  flywire:
+    version: "783"
+    zenodo_record: "10676866"   # doi:10.5281/zenodo.10676866 (CC BY 4.0)
+    # files from the Zenodo record we actually need (the 9.5 GB synapse table is skipped)
+    zenodo_files:
+      - proofread_connections_783.feather   # ~852 MB, edge list with NT predictions
+      - proofread_root_ids_783.npy          # ~1 MB
+    # Shiu et al. model inputs (GitHub, MIT licence), pinned to a commit
+    shiu_repo: philshiu/Drosophila_brain_model
+    shiu_commit: 91bdd1e7dcf193f3e7ca5a8933497fcef63b7960
+    shiu_files:
+      - Completeness_783.csv
+      - Connectivity_783.parquet
+      - model.py
+      - utils.py
+      - LICENSE
+      - sez_neurons.pickle
+    # Cell-type annotations (Schlegel et al. 2024), GitHub, pinned to a commit
+    annotations_repo: flyconnectome/flywire_annotations
+    annotations_commit: a83b2776d60d5764cef36b927f5f9679c16c47a2
+    annotations_files:
+      - supplemental_files/Supplemental_file1_neuron_annotations.tsv
+  male_cns:
+    version: "v1.0"
+    bucket: flyem-male-cns
+    prefix: v1.0/connectome-data/flat-connectome/
+    files:
+      - body-annotations-male-cns-v1.0-minconf-0.5.feather     # ~14 MB
+      - body-neurotransmitters-male-cns-v1.0.feather           # ~43 MB
+      - connectome-weights-male-cns-v1.0-minconf-0.5.feather   # ~1.05 GB
+  banc:
+    version: "888"
+    dataverse_doi: "doi:10.7910/DVN/7WTH1N"
+    files:
+      - banc_888_meta.feather                       # ~58 MB, per-neuron table
+      - banc_888_edgelist_simple_v3.feather          # ~359 MB, recommended for new work
+      - banc_888_edgelist_simple_v2.feather          # ~305 MB, version used in the BANC paper
+      - banc_888_neurotransmitter_prediction_v2.csv  # ~21 MB
+      - banc_fafb_reviewed_matches.csv.gz            # ~6.6 MB, BANC <-> FlyWire matches
+      - banc_malecns_reviewed_matches.csv.gz         # ~0.2 MB, BANC <-> male CNS matches
+    edgelist: banc_888_edgelist_simple_v3.feather   # which edge list standardise.py uses
+
+download:
+  max_total_gb: 5.0       # refuse to download more than this without --force
+  partial_test_bytes: 1048576   # bytes fetched by --partial (tests a large file)
+
+# Shiu et al. 2024 LIF model parameters (copied from model.py, MIT licence).
+# Units are written out in the key names.
+lif:
+  t_run_ms: 1000
+  n_run: 30            # trials per experiment in the paper
+  v_0_mV: -52.0        # resting potential
+  v_rst_mV: -52.0      # reset potential
+  v_th_mV: -45.0       # spike threshold
+  t_mbr_ms: 20.0       # membrane time constant
+  tau_ms: 5.0          # synaptic time constant
+  t_rfc_ms: 2.2        # refractory period
+  t_dly_ms: 1.8        # synaptic delay
+  w_syn_mV: 0.275      # weight per synapse
+  r_poi_Hz: 150.0      # default Poisson stimulation rate
+  f_poi: 250           # Poisson input weight multiplier
+  dt_ms: 0.1           # Brian2 default clock
+
+# Small settings for CPU testing
+small:
+  t_run_ms: 1000
+  n_run: 2
+  n_proc: 4
+
+standardise:
+  min_syn: 1           # keep edges with at least this many synapses (Shiu used all >0 in Connectivity_783)

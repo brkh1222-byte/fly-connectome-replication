@@ -1,0 +1,50 @@
+{
+ "args": {
+  "datasets": [
+   "flywire",
+   "banc",
+   "male_cns"
+  ],
+  "experiments": [
+   "sugar",
+   "water",
+   "bitter",
+   "ir94e"
+  ],
+  "sides": [
+   "both"
+  ],
+  "rate": 150.0,
+  "n_run": 10,
+  "t_run": 1000.0,
+  "subset": "brain_like",
+  "norm": "raw",
+  "sign": "rule",
+  "device": "cpu",
+  "seed": 0,
+  "tag": ""
+ },
+ "datasets": [
+  {
+   "dataset": "flywire",
+   "n_neurons": 139255,
+   "n_edges": 15091983,
+   "mean_in_syn": 391.32,
+   "weight_scale": 1.0
+  },
+  {
+   "dataset": "banc",
+   "n_neurons": 128743,
+   "n_edges": 10032770,
+   "mean_in_syn": 230.13,
+   "weight_scale": 1.0
+  },
+  {
+   "dataset": "male_cns",
+   "n_neurons": 144183,
+   "n_edges": 21862468,
+   "mean_in_syn": 700.8,
+   "weight_scale": 1.0
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "(i) flywire-banc: n evaluable": 117,
+ "(i) flywire-banc: fraction beating null (a), p<0.05": 0.684,
+ "(i) flywire-banc: median rho": 0.36,
+ "(i) flywire-male_cns: n evaluable": 122,
+ "(i) flywire-male_cns: fraction beating null (a), p<0.05": 0.852,
+ "(i) flywire-male_cns: median rho": 0.462,
+ "(ii) all evaluable types: n paired": 117,
+ "(ii) all evaluable types: median rho(FW-BANC) - rho(FW-maleCNS)": -0.1008,
+ "(ii) all evaluable types: Wilcoxon p (two-sided)": 9.958744775922535e-10,
+ "(iii) without calibration types: n paired": 115,
+ "(iii) without calibration types: median rho(FW-BANC) - rho(FW-maleCNS)": -0.1006,
+ "(iii) without calibration types: Wilcoxon p (two-sided)": 1.747536890230152e-09
+}

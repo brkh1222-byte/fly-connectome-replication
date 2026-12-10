@@ -1,0 +1,57 @@
+scales,dataset,prediction,description,criterion,value,extra,result
+primary (primary_n30),flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,54.62,,pass
+primary (primary_n30),flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,7.08,,pass
+primary (primary_n30),flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.08,MN9 sugar alone 54.62; ratio 0.00,pass
+primary (primary_n30),flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),2.18,MN9 sugar alone 54.62; ratio 0.04,pass
+primary (primary_n30),flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,11.00 / 11.78,,pass
+primary (primary_n30),flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,24.9,,pass
+primary (primary_n30),flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.65,ratio 0.03,pass
+primary (primary_n30),flywire_lfl,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,81.27,,pass
+primary (primary_n30),flywire_lfl,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,63.42,,pass
+primary (primary_n30),flywire_lfl,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),3.15,MN9 sugar alone 81.27; ratio 0.04,pass
+primary (primary_n30),flywire_lfl,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),33.93,MN9 sugar alone 81.27; ratio 0.42,pass
+primary (primary_n30),flywire_lfl,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,16.12 / 16.37,,pass
+primary (primary_n30),flywire_lfl,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,33.18,,pass
+primary (primary_n30),flywire_lfl,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.13,ratio 0.00,pass
+primary (primary_n30),banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+primary (primary_n30),banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+primary (primary_n30),banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+primary (primary_n30),banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+primary (primary_n30),banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+primary (primary_n30),banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,1.23,,pass
+primary (primary_n30),banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+primary (primary_n30),male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+primary (primary_n30),male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+primary (primary_n30),male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+primary (primary_n30),male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+primary (primary_n30),male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,100.55 / 71.07,,pass
+primary (primary_n30),male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,71.72,,pass
+primary (primary_n30),male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+ruleC (ruleC_n10),banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+ruleC (ruleC_n10),banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+ruleC (ruleC_n10),banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+ruleC (ruleC_n10),banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+ruleC (ruleC_n10),banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+ruleC (ruleC_n10),banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.7,,fail
+ruleC (ruleC_n10),banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,not testable
+ruleC (ruleC_n10),male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+ruleC (ruleC_n10),male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+ruleC (ruleC_n10),male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+ruleC (ruleC_n10),male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+ruleC (ruleC_n10),male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,98.25 / 67.00,,pass
+ruleC (ruleC_n10),male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,66.5,,pass
+ruleC (ruleC_n10),male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+raw (raw_n10),banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+raw (raw_n10),banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+raw (raw_n10),banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+raw (raw_n10),banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+raw (raw_n10),banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+raw (raw_n10),banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,8.05,,pass
+raw (raw_n10),banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+raw (raw_n10),male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,60.2,,pass
+raw (raw_n10),male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,70.4,,pass
+raw (raw_n10),male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 60.20; ratio 0.00,pass
+raw (raw_n10),male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 60.20; ratio 0.00,pass
+raw (raw_n10),male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,74.25 / 73.45,,pass
+raw (raw_n10),male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,98.9,,pass
+raw (raw_n10),male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),4.7,ratio 0.05,pass

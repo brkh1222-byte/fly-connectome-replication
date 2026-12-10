@@ -1,0 +1,10 @@
+{
+ "exp": "water_shiu_200Hz_n30",
+ "n_run": 30,
+ "t_run_ms": 1000.0,
+ "r_poi": 200,
+ "r_poi2": 0.0,
+ "wall_s": 121.8,
+ "n_spikes": 228053,
+ "n_active": 377
+}

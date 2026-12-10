@@ -12,3 +12,6 @@ venv/
 *.nwb
 *.npy
 *.avro
+
+# run logs contain local paths/usernames (same rule as the mouse repo)
+*.log

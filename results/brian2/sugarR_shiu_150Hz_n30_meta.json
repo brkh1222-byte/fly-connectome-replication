@@ -1,0 +1,10 @@
+{
+ "exp": "sugarR_shiu_150Hz_n30",
+ "n_run": 30,
+ "t_run_ms": 1000.0,
+ "r_poi": 150,
+ "r_poi2": 0.0,
+ "wall_s": 0.1,
+ "n_spikes": 385754,
+ "n_active": 436
+}

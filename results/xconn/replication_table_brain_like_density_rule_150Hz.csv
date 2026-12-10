@@ -1,0 +1,13 @@
+dataset,experiment,n_stim,readout,n_readout,readout_rates_hz,readout_sd_hz,readout_sides,max_readout_hz,activated,n_active_neurons,wall_s
+flywire,sugar_both,57,MN9,2,"[82.4, 55.2]","[3.53, 4.14]","['right', 'left']",82.4,True,371,63.6
+flywire,water_both,30,MN9,2,"[0.0, 0.0]","[0.0, 0.0]","['right', 'left']",0.0,False,63,58.9
+flywire,bitter_both,42,MN9,2,"[0.0, 0.0]","[0.0, 0.0]","['right', 'left']",0.0,False,79,48.6
+flywire,ir94e_both,23,MN9,2,"[0.0, 0.0]","[0.0, 0.0]","['right', 'left']",0.0,False,444,45.2
+banc,sugar_both,77,MN9,2,"[7.4, 0.3]","[1.56, 0.46]","['left', 'right']",7.4,True,13918,64.7
+banc,water_both,18,MN9,2,"[0.2, 0.0]","[0.6, 0.0]","['left', 'right']",0.2,False,13940,63.1
+banc,bitter_both,45,MN9,2,"[0.0, 0.0]","[0.0, 0.0]","['left', 'right']",0.0,False,11629,49.4
+banc,ir94e_both,22,MN9,2,"[0.0, 0.0]","[0.0, 0.0]","['left', 'right']",0.0,False,73,43.3
+male_cns,sugar_both,34,MN9,2,"[51.0, 0.0]","[4.69, 0.0]","['left', 'right']",51.0,True,403,45.8
+male_cns,water_both,17,MN9,2,"[0.0, 0.0]","[0.0, 0.0]","['left', 'right']",0.0,False,35,45.3
+male_cns,bitter_both,38,MN9,2,"[0.0, 0.0]","[0.0, 0.0]","['left', 'right']",0.0,False,6461,55.1
+male_cns,ir94e_both,19,MN9,2,"[0.1, 0.0]","[0.3, 0.0]","['left', 'right']",0.1,False,6173,54.3

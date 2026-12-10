@@ -1,0 +1,7 @@
+dataset,condition,mn9_id,mn9_side,min_hops_exc_ge5,strongest_path_hops,strongest_path_product,strongest_path_types,mn9_input_syn
+flywire,sugar,720575940660219265,right,3.0,3,4.051174759565913e-05,LB3c > CB0616 > CB0553 > CB0701,5579
+flywire,sugar,720575940618238523,left,2.0,3,4.264330534160483e-05,LB3d > CB0880 > DNge062 > CB0701,5886
+banc,sugar,720575941410682479,left,2.0,3,1.8984383913711046e-05,LB3c > CB0616 > DNge080 > CB0701,2445
+banc,sugar,720575941623285450,right,3.0,3,2.4539385936709504e-05,LB3c > CB0616 > CB0553 > CB0701,3178
+male_cns,sugar,10331,left,2.0,3,2.1373815418670825e-05,LB3d > CB0366 > CB0287 > CB0701,6012
+male_cns,sugar,16949,right,3.0,3,2.3984651816367045e-05,LB3c > CB0616 > CB0553 > CB0701,555

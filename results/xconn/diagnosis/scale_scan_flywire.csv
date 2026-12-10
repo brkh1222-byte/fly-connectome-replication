@@ -1,0 +1,17 @@
+dataset,scale,condition,mn9_rates,mn9_mean,n_active_nonstim,frac_active
+flywire,0.4,sugar,"[0.0, 0.0]",0.0,20,0.00014
+flywire,0.4,water,"[0.0, 0.0]",0.0,11,8e-05
+flywire,0.5,sugar,"[0.0, 0.0]",0.0,32,0.00023
+flywire,0.5,water,"[0.0, 0.0]",0.0,18,0.00013
+flywire,0.6,sugar,"[0.0, 0.0]",0.0,58,0.00042
+flywire,0.6,water,"[0.0, 0.0]",0.0,28,0.0002
+flywire,0.7,sugar,"[0.8, 0.9]",0.85,73,0.00052
+flywire,0.7,water,"[0.0, 0.0]",0.0,42,0.0003
+flywire,0.85,sugar,"[38.7, 31.3]",35.0,235,0.00169
+flywire,0.85,water,"[0.0, 0.0]",0.0,60,0.00043
+flywire,1.0,sugar,"[60.5, 47.1]",53.8,322,0.00231
+flywire,1.0,water,"[10.1, 2.3]",6.2,122,0.00088
+flywire,1.26,sugar,"[72.6, 55.5]",64.05,403,0.00289
+flywire,1.26,water,"[58.9, 40.1]",49.5,463,0.00333
+flywire,1.5,sugar,"[76.3, 57.1]",66.7,487,0.0035
+flywire,1.5,water,"[56.6, 32.8]",44.7,1521,0.01092

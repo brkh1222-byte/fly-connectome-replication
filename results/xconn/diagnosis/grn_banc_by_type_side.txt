@@ -1,0 +1,75 @@
+== flywire (mean output synapses per neuron by type x side)
+               size         mean       
+side           left right   left  right
+canonical_type                         
+LB1a              8     8  120.0   76.0
+LB1b              3     4  402.0  306.0
+LB1c              5     6  329.0  140.0
+LB1d              5     3  163.0   91.0
+LB1e             11    12  328.0  224.0
+LB3a             15    15  194.0   69.0
+LB3b             13    12  220.0   70.0
+LB3c             20    12  295.0  181.0
+LB3d             15    14  320.0  157.0
+LB4b              4     6  344.0  182.0
+== banc (mean output synapses per neuron by type x side)
+               size         mean       
+side           left right   left  right
+canonical_type                         
+LB1a             12    11   35.0   92.0
+LB1b              1     3  200.0  334.0
+LB1c              2     5  176.0  370.0
+LB1d              7     4  139.0  189.0
+LB1e             11    11  119.0  265.0
+LB3a              3    15  110.0  171.0
+LB3b             19    40   37.0  211.0
+LB3c             13     5  106.0  228.0
+LB3d             20    12   26.0  225.0
+LB4b              2     3   60.0  318.0
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File ".venv/lib/python3.14/site-packages/pandas/core/frame.py", line 6754, in reindex
+    return super().reindex(
+           ~~~~~~~~~~~~~~~^
+        labels=labels,
+        ^^^^^^^^^^^^^^
+    ...<8 lines>...
+        copy=copy,
+        ^^^^^^^^^^
+    )
+    ^
+  File ".venv/lib/python3.14/site-packages/pandas/core/generic.py", line 5544, in reindex
+    return self._reindex_axes(
+           ~~~~~~~~~~~~~~~~~~^
+        axes, level, limit, tolerance, method, fill_value
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).__finalize__(self, method="reindex")
+    ^
+  File ".venv/lib/python3.14/site-packages/pandas/core/generic.py", line 5566, in _reindex_axes
+    new_index, indexer = ax.reindex(
+                         ~~~~~~~~~~^
+        labels, level=level, limit=limit, tolerance=tolerance, method=method
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ".venv/lib/python3.14/site-packages/pandas/core/indexes/base.py", line 4450, in reindex
+    raise ValueError("cannot reindex on an axis with duplicate labels")
+ValueError: cannot reindex on an axis with duplicate labels
+== banc meta by type x side: n, fraction with TRACING_ISSUE/UNROOTED status, mean cable (um), mean meta output_connections
+                  n       frac_issue       cable_um         meta_out         
+side           left right       left right     left   right     left    right
+canonical_type                                                               
+LB1a             12    11       0.17  0.00   157.72  260.26   109.08   333.20
+LB1b              1     3       0.00  0.00   379.51  521.03   370.00  1169.00
+LB1c              2     5       0.00  0.00   335.35  556.98   385.00  1204.80
+LB1d              7     4       0.00  0.00   284.01  357.71   326.00   615.25
+LB1e             11    11       0.18  0.00   322.10  428.46   340.82   726.55
+LB3a              3    15       0.00  0.13   232.46  248.09   427.33   399.87
+LB3b             19    40       0.21  0.00   126.73  258.49    89.26   499.92
+LB3c             13     5       0.31  0.00   191.60  302.39   210.69   614.40
+LB3d             20    12       0.45  0.00   103.88  252.07    76.06   632.58
+LB4b              2     3       0.50  0.00   176.82  330.47   273.00   768.33
+nerve x side side                          left  right
+nerve                                    
+left_maxillary-labial_nerve     88      0
+right_maxillary-labial_nerve     0    108

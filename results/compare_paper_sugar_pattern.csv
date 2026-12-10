@@ -1,0 +1,5 @@
+kind,stim_hz,n_paper_listed,n_unchanged_ids_compared,paper_active,ours_active_nonstim,pearson,spearman,top50_overlap
+sugar,50,487,404,336,315,0.9897,0.9815,0.84
+sugar,100,487,404,390,371,0.9974,0.9933,0.9
+sugar,150,487,404,415,416,0.9983,0.9966,0.88
+sugar,200,487,404,435,425,0.9986,0.9964,0.9

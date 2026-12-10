@@ -1,0 +1,9 @@
+side,condition,n_stim,n_stim2,mn9_rates,mn9_mean,n_active_nonstim
+right,sugar,60,0,"[0.0, 0.0]",0.0,70
+right,water,20,0,"[0.0, 0.0]",0.0,18
+right,sugar+bitter,60,23,"[0.0, 0.0]",0.0,96
+right,sugar+ir94e,60,22,"[0.0, 0.0]",0.0,83
+left,sugar,54,0,"[0.0, 0.0]",0.0,10
+left,water,16,0,"[0.0, 0.0]",0.0,9
+left,sugar+bitter,54,22,"[0.0, 0.0]",0.0,27
+left,sugar+ir94e,54,14,"[0.0, 0.0]",0.0,24

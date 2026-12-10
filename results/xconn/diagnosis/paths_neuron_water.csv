@@ -1,0 +1,7 @@
+dataset,condition,mn9_id,mn9_side,min_hops_exc_ge5,strongest_path_hops,strongest_path_product,strongest_path_types,mn9_input_syn
+flywire,water,720575940660219265,right,3.0,3,5.787392513665589e-06,LB3c > CB0616 > CB0553 > CB0701,5579
+flywire,water,720575940618238523,left,2.0,3,1.037704610557765e-05,LB3c > AN_GNG_107 > DNge062 > CB0701,5886
+banc,water,720575941410682479,left,2.0,3,1.8984383913711046e-05,LB3c > CB0616 > DNge080 > CB0701,2445
+banc,water,720575941623285450,right,3.0,3,2.4539385936709504e-05,LB3c > CB0616 > CB0553 > CB0701,3178
+male_cns,water,10331,left,2.0,3,1.3820293885164148e-05,LB3c > CB0616 > DNge080 > CB0701,6012
+male_cns,water,16949,right,3.0,3,2.3984651816367045e-05,LB3c > CB0616 > CB0553 > CB0701,555
