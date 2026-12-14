@@ -195,3 +195,22 @@ Every change to TASKS.md or PROPOSAL.md (or to the plan they describe) is listed
 36. **CPU runs finished** (`scripts/cpu_fallback_run.sh` 2026-12-09 02:35; `scripts/cpu_followup.sh` 2026-12-10 13:18, "ALL DONE"). These were the sweep (24/24 variants), the F6 null (100/100 shuffles), the T4.3 screen (127 types × 3 datasets), evaluation and figures. A reboot on 2026-12-07 ~19:22 was resumed (log line 2).
 37. **First full commit pushed** 2026-12-10 (5bc6444). `*.log` is now git-ignored because run logs contain local paths. One local path was stripped from `results/xconn/diagnosis/grn_banc_by_type_side.txt`.
 38. **paper/notes.md updated** (2026-12-14) with bullet results of null (b) (100 shuffles), the F6 null (100), the T4.3 screen and the T4.1 sweep. Bullets only; the student writes the paper.
+
+## 2026-12-15
+
+39. **AI-drafted paper revised** (`paper/draft_paper_ai.md`, the new editable source; HTML and PDF re-rendered). Done by the AI assistant at the student's request. The student still writes the final paper personally (CLAUDE.md).
+    - **Number audit.** Every number in the draft is mapped to its source file in `paper/numbers_provenance.md`. 18 discrepancies in the 14 Dec draft were fixed (listed in section A of that file). The main ones:
+      - the sweep used 30 trials, not 10;
+      - the sweep's noise values 1–3 are independent Poisson draws, not noise levels;
+      - null (b) p floor is 0.0099;
+      - Shiu's model size is ">125,000 neurons" (v630), not ~139,000;
+      - "validated spike-for-spike" was overstated;
+      - the male CNS window is not "just above" ×0.478;
+      - A2.1 active-type range;
+      - reference details.
+    - **New caveat found in the audit** (from `results/sweep/*/info.json`): in the T4.1 sweep, rule-D re-calibration did not reach the R1 target (±10%) in 11/12 FlyWire and 10/12 male CNS input-fraction variants. The only converged FlyWire input-fraction variant (thr5, noise0) is the only one where FlyWire P1 passes. So FlyWire's normalisation dependence is partly a calibration-convergence effect. Also, 8/100 BANC null (b) shuffles were not R1-matched. Both are now reported in the draft and added to `paper/notes.md` §2c.
+    - **Coverage.** The draft now covers null (b) (100 shuffles), the F6 null (100), the T4.3 screen (RQ3 secondary test: male CNS > BANC; the frozen 7-condition analysis made no RQ3 claim) and the T4.1 sweep (single seed per variant). A status table separates frozen primary, Amendments 1/3, the planned RQ4 sweep, and exploratory work (Amendment 2 and the diagnosis). The draft also states that Amendment 1 was written after the frozen agreement values were known (before the null runs).
+    - **Citations.** Checked against Crossref, DataCite, the arXiv API, Europe PMC and the publisher pages. Dataset citations were added: FlyWire Zenodo, BANC Dataverse, male CNS v1.0, FlyWire annotations, Shiu code. Still [UNVERIFIED]: the author order of Chen & Xi 2025 (bioRxiv and Crossref disagree), the preferred citation format for the male CNS dataset (no DOI found), and the licence of the flywire_annotations repo.
+    - **Figures.** Placeholders were added for `results/figures/fig5_screen_rq3.png` and `fig6_sweep.png`; these figures are being generated on another branch. They were not generated here. Paper figure numbers follow the order of appearance; the mapping to file names is in `paper/numbers_provenance.md` §C.
+    - **New file:** `paper/render_draft.py`, a stdlib-only Markdown → HTML renderer. The PDF is printed with headless Chrome.
+    - TASKS.md: T4.1–T4.3 ticked (finished per item 36), and Phase 5 updated.

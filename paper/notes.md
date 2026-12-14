@@ -141,6 +141,12 @@ These are raw result bullets for the student to work from. **The student writes 
 - The BANC and male CNS taste failures (P1, P2) hold in every variant. The male CNS's only P5 failures are input_fraction with noise 2 (3 variants).
 - BANC P6 is fragile: 6/24 passes, scattered.
 - Each cell is a single seed per variant.
+- *Added 2026-12-15 (paper audit, PC 39):*
+  - 30 trials per condition (`results/sweep/*/DONE.json`).
+  - Noise values 1–3 are independent Poisson draws, not levels.
+  - FlyWire is also re-scaled by rule D in every variant.
+  - **Rule D did not reach the R1 target (±10%) in 11/12 FlyWire and 10/12 male CNS input_fraction variants** (`results/sweep/*/info.json`, `matched` = False; FlyWire R1 3,405–5,913 vs 5,024). The only converged FlyWire input_fraction variant (thr 5, noise 0) is the one where P1 passes. So the normalisation dependence is partly a calibration-convergence effect. All count variants and all BANC variants converged.
+  - Separately, 8/100 null (b) BANC shuffles were not R1-matched (`null_b_rescaled.csv`).
 
 ## 4. Deviations from the original plan (all logged)
 - Licence: MIT, decided by delegation (PC 1).
