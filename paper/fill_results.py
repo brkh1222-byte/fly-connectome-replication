@@ -7,15 +7,21 @@ Every result number printed in paper/main.tex is a macro defined here (\\R...), 
 under results/ (or, for a few set-up facts, from notes/). Nothing is typed in by hand. The source of
 each macro is written as a comment next to it in results_macros.tex.
 
-Amendment 4 (A4) is picked up automatically when its outputs exist:
-  * results/sweep_a4/               the re-run sweep with the fixed calibration (same layout as
-                                    results/sweep/: summary_replication.csv and <variant>/info.json)
-  * results/screen/a4_dependence_check.json
-                                    the dependence-aware re-check of the screen Wilcoxon test
-  * an "Amendment 4" sha256 line in notes/plan_changes.md
-Until they exist, those macros render as \\TBD{A4 pending}. If a4_dependence_check.json exists but a
-key listed in A4_DEP_KEYS below is missing, that macro renders as \\TBD{A4 key ...} and a warning is
-printed: adjust A4_DEP_KEYS to the file's real keys, then re-run.
+Amendment 4 (A4; notes/calibration.md) is picked up automatically:
+  * results/screen/a4_dependence_check.json   A4.3, post-hoc dependence-aware re-check of the screen
+                                              Wilcoxon test (src/a4_dependence_check.py); read with
+                                              its real nested keys ('T0 ...', 'main', 'T4 ...', ...)
+  * results/sweep/a4_calibration_diagnosis.{json,csv}
+                                              A4.1, diagnosis of the first sweep's calibration and
+                                              A4.4, null (b) without unmatched shuffles
+  * an "after Amendment 4: `<sha256>`" line in notes/plan_changes.md
+  * results/sweep_a4/                         A4.2 re-run, written on the iMac by
+                                              `src/sweep.py --calibration a4 --out results/sweep_a4`
+                                              and src/a4_report.py (scripts/imac_a4_run.sh):
+                                              summary_replication.csv, summary_calibration.csv,
+                                              summary_agreement.csv, summary_count_verification.csv
+Until results/sweep_a4/summary_replication.csv exists, the A4.2 macros render as
+\\TBD{A4 pending: iMac run} (table cells: \\TBD{A4}).
 
 Needs pandas. Re-run after any result file changes, then recompile: tectonic -X compile main.tex
 """
@@ -152,6 +158,8 @@ put("HashFrozenFull", r"\nolinkurl{" + grab(r"at freeze: `([0-9a-f]{64})`", pc, 
     "notes/plan_changes.md item 20")
 m = re.search(r"after Amendment 4[^`]*`([0-9a-f]{8})", pc)
 put("HashAfour", r"\texttt{" + m.group(1) + r"\ldots}" if m else TBD_A4, "notes/plan_changes.md (Amendment 4)")
+m = re.search(r"after Amendment 4[^`]*`([0-9a-f]{64})`", pc)
+put("HashAfourFull", r"\nolinkurl{" + m.group(1) + "}" if m else TBD_A4, "notes/plan_changes.md item 41")
 
 # ---------------------------------------------------------------- validation and reproduction
 gv = read(RES / "gpu_validation.md")
@@ -383,53 +391,172 @@ put("SwFwIfPonePassVariant", ", ".join(grab(r"thr(\d)_noise(\d)", v, "sweep", 0)
 dn = json.loads(read(RES / "sweep/count_thr1_noise0_seed0/DONE.json"))
 put("SwTrials", dn.get("n_run", r"\TBD{n\_run}"), "results/sweep/*/DONE.json n_run")
 
-# Amendment 4: re-run sweep with the fixed calibration
+# Amendment 4, A4.2: re-run of the input-fraction sweep with the validity-checked calibration.
+# Layout written by `src/sweep.py --calibration a4 --out results/sweep_a4` and `src/a4_report.py`
+# (see scripts/imac_a4_run.sh): summary_replication.csv, summary_agreement.csv, summary_calibration.csv
+# (variant, dataset, rule, scale, flag, s_D, d_valid, d_reason, s_star, r1_at_s_C, n_r1_evaluations),
+# summary_count_verification.csv (count variants: verified, reproduced_exactly, r1_now, ...), a4_report.json.
+# A4 info.json has no "matched" field (rule D is either valid or replaced by rule C), so the first-sweep
+# helper sweep_tables() is not used here.
+TBD_IMAC = r"\TBD{A4 pending: iMac run}"
 A4S = RES / "sweep_a4"
+A4_SWEEP_NAMES = ([f"Sa{dl}If{pw}" for dl in DS.values() for pw in PW.values()]
+                  + ["SaNIf", "SaNRuleD", "SaNRuleC", "SaNRuleA", "SaDValidFw", "SaDValidBanc", "SaDValidMcns",
+                     "SaRoneCRange", "SaNChanged", "SaRqThreeDir", "SaCtVerified", "SaCtNVerify", "SaFwRefRone"])
 if (A4S / "summary_replication.csv").exists():
-    sweep_tables(A4S, "Sa")
+    r = pd.read_csv(A4S / "summary_replication.csv")
+    r = r[r.scales.str.startswith("input_fraction")]
+    s = "results/sweep_a4/summary_replication.csv"
+    put("SaNIf", r.scales.nunique(), s + " (input-fraction variants)")
+    for d, dl in DS.items():
+        for p, pw in PW.items():
+            h = r[(r.dataset == d) & (r.prediction == p)]
+            n_t, n_p = int((h.result != "not testable").sum()), int((h.result == "pass").sum())
+            put(f"Sa{dl}If{pw}", r"\textendash" if n_t == 0 else f"{n_p}/{n_t}", s)
+    # verdicts that changed from the first sweep (pre-specified summary (2)); same merge as src/a4_report.py
+    f1 = pd.read_csv(RES / "sweep/summary_replication.csv")
+    f1 = f1[f1.scales.str.startswith("input_fraction")]
+    mm = f1.merge(r, on=["scales", "dataset", "prediction"], how="inner", suffixes=("_first", "_a4"))
+    put("SaNChanged", int((mm.result_first != mm.result_a4).sum()), s + " vs results/sweep/summary_replication.csv")
+    cal_ = pd.read_csv(A4S / "summary_calibration.csv")
+    cal_ = cal_[cal_.variant.str.startswith("input_fraction")]
+    s = "results/sweep_a4/summary_calibration.csv"
+    rules = cal_.groupby("variant").rule.agg(lambda x: "".join(sorted(set(x))))
+    put("SaNRuleD", int((rules == "D").sum()), s + " (variants with rule D for all datasets)")
+    put("SaNRuleC", int(rules.str.contains("C").sum()), s + " (variants that switched to rule C)")
+    put("SaNRuleA", int((cal_.rule == "A").sum()), s + " (variant x dataset flagged, rule A)")
+    for d, dl in DS.items():
+        g = cal_[cal_.dataset == d]
+        put(f"SaDValid{dl}", f"{int(g.d_valid.astype(bool).sum())}/{len(g)}", s + " d_valid")
+    rc = cal_[(cal_.rule == "C") & cal_.r1_at_s_C.notna()].r1_at_s_C
+    put("SaRoneCRange", f"{thou(rc.min())}--{thou(rc.max())}" if len(rc) else r"\textendash", s + " r1_at_s_C (rule C)")
+    ag_ = A4S / "summary_agreement.csv"
+    if ag_.exists():  # pre-specified summary (4), same rule as src/a4_report.py rq3_direction()
+        g2 = pd.read_csv(ag_)
+        g2 = g2[g2.variant.str.startswith("input_fraction")]
+        w = g2.pivot_table(index=["variant", "condition"], columns="pair", values="spearman").dropna()
+        dirs = {c: f"{int((g['flywire-male_cns'] > g['flywire-banc']).sum())}/{len(g)}"
+                for c, g in w.groupby(level="condition")}
+        put("SaRqThreeDir", "; ".join(f"{c.replace('_', ' ')} {v}" for c, v in dirs.items()),
+            "results/sweep_a4/summary_agreement.csv (male CNS rho > BANC rho, variants per condition)")
+    else:
+        put("SaRqThreeDir", TBD_IMAC, "results/sweep_a4/summary_agreement.csv (absent)")
+    vf = A4S / "summary_count_verification.csv"
+    if vf.exists():
+        ver = pd.read_csv(vf)
+        s = "results/sweep_a4/summary_count_verification.csv"
+        put("SaCtVerified", int(ver.verified.astype(bool).sum()), s + " verified")
+        put("SaCtNVerify", len(ver), s + " (variant x dataset rows)")
+        ref = ver[(ver.variant == "count_thr1_noise0_seed0") & (ver.dataset == "flywire")]
+        put("SaFwRefRone", thou(ref.r1_now.iloc[0]) if len(ref) else r"\textendash",
+            s + " r1_now, FlyWire count thr1 noise0 (frozen network)")
+    else:
+        for k in ("SaCtVerified", "SaCtNVerify", "SaFwRefRone"):
+            put(k, TBD_IMAC, "results/sweep_a4/summary_count_verification.csv (absent)")
     put("AfourSweepStatus", "available", "results/sweep_a4/")
 else:
-    for d, dl in DS.items():
-        for norm in ("Ct", "If", "All"):
-            for pw in PW.values():
-                put(f"Sa{dl}{norm}{pw}", r"\TBD{A4}", "results/sweep_a4/ (absent)")
-        for norm in ("If", "Ct"):
-            put(f"SaUnm{dl}{norm}", TBD_A4, "results/sweep_a4/ (absent)")
-    for k in ("NVariants", "NIf", "NCt", "FwRoneRange"):
-        put(f"Sa{k}", TBD_A4, "results/sweep_a4/ (absent)")
+    for k in A4_SWEEP_NAMES:
+        put(k, r"\TBD{A4}" if re.fullmatch(r"Sa(Fw|Banc|Mcns)If\w+", k) else TBD_IMAC, "results/sweep_a4/ (absent)")
     put("AfourSweepStatus", "pending", "results/sweep_a4/ (absent)")
 
-# Amendment 4: dependence-aware re-check of the screen Wilcoxon
-# macro name -> candidate keys in a4_dependence_check.json (first match wins), and a formatter.
-A4_DEP_KEYS = {
-    "AfourDepMethod": (["method", "test", "description"], str),
-    "AfourDepN": (["n_independent", "n_effective", "n_units", "n"], lambda v: str(int(v))),
-    "AfourDepDelta": (["median_delta", "median_diff", "estimate", "effect"], lambda v: num(float(v), 3)),
-    "AfourDepCI": (["ci95", "ci", "bootstrap_ci", "ci_95"], lambda v: f"[{num(float(v[0]), 3)}, {num(float(v[1]), 3)}]"),
-    "AfourDepP": (["p", "p_value", "pvalue", "wilcoxon_p", "p_two_sided"], lambda v: sci(float(v)) if float(v) < 1e-3 else f"{float(v):.3f}"),
-}
+# Amendment 4, A4.1: diagnosis of the first sweep's calibration (from the stored search traces; no simulation)
+dg = json.loads(read(RES / "sweep/a4_calibration_diagnosis.json"))
+src = "results/sweep/a4_calibration_diagnosis.json"
+ifs = [dg[f"sweep | input_fraction | {d}"] for d in ("flywire", "male_cns")]
+put("DiagBracketPct", f"{100 * (max(g['unmatched: median final bracket ratio hi/lo'] for g in ifs) - 1):.2f}",
+    src + " median final bracket hi/lo - 1 (FlyWire, male CNS input fraction; larger of the two)")
+jumps = sorted(g["unmatched: median response jump n_hi/n_lo"] for g in ifs)
+put("DiagJumpRange", f"{rnd(jumps[0], 1)}--{rnd(jumps[1], 1)}", src + " median response jump n_hi/n_lo (male CNS, FlyWire)")
+put("DiagFwNonMono", dg["sweep | input_fraction | flywire"]["non-monotone traces"], src)
+put("DiagMcnsKnife", dg["sweep | input_fraction | male_cns"]["categories"].get("knife-edge match", 0), src)
+put("DiagNCtMatched", sum(dg[f"sweep | count | {d}"]["matched"] for d in DS), src + " (count, all datasets)")
+put("DiagNCt", sum(dg[f"sweep | count | {d}"]["n"] for d in DS), src + " (count, all datasets)")
+dc = pd.read_csv(RES / "sweep/a4_calibration_diagnosis.csv")
+jr = dc[(dc.source == "sweep") & (dc.category == "jump")]
+lo_b, hi_b = dg["target band"]
+bel, abv = jr[jr.chosen_n < lo_b].chosen_n, jr[jr.chosen_n > hi_b].chosen_n
+put("DiagBelowRange", f"{thou(bel.min())}--{thou(bel.max())}", "results/sweep/a4_calibration_diagnosis.csv chosen_n (jump, below band)")
+put("DiagAboveRange", f"{thou(abv.min())}--{thou(abv.max())}", "results/sweep/a4_calibration_diagnosis.csv chosen_n (jump, above band)")
+ex = dc[(dc.source == "sweep") & (dc.run == "input_fraction_thr1_noise0_seed0") & (dc.dataset == "flywire")].iloc[0]
+put("DiagExLo", thou(ex.n_lo), "results/sweep/a4_calibration_diagnosis.csv (FlyWire input fraction thr1 noise0, n_lo)")
+put("DiagExHi", thou(ex.n_hi), "results/sweep/a4_calibration_diagnosis.csv (FlyWire input fraction thr1 noise0, n_hi)")
+# A4.4: null (b) without the unmatched / knife-edge BANC shuffles
+nb4 = dg["null_b | count (shuffled) | banc"]
+put("NbUnmatched", len(dg["null (b): unmatched shuffles"]), src + " null (b): unmatched shuffles")
+put("NbKnifeBanc", nb4["categories"].get("knife-edge match", 0), src + " null_b banc knife-edge")
+put("NbKnifeMcns", dg["null_b | count (shuffled) | male_cns"]["categories"].get("knife-edge match", 0), src)
+put("NbNMatchedBanc", dg["null (b): n R1-matched shuffles per pair"]["flywire-banc"], src)
+put("NbNCleanBanc", dg["null (b): n shuffles matched and not knife-edge per pair"]["flywire-banc"], src)
+chg = (dg["null (b): cases whose p < 0.05 verdict changes when unmatched shuffles are dropped"]
+       + dg["null (b): cases whose p < 0.05 verdict changes when unmatched AND knife-edge shuffles are dropped"])
+put("NbNVerdictChanged", len(chg), src + " (verdict changes, both versions)")
+if chg:
+    warnings.append(f"{src}: null (b) verdicts change without unmatched shuffles; main.tex says none do")
+pp = dg["null (b): p as [all 100, R1-matched only, matched and not knife-edge, committed table incl. seeds 1-2]"]
+for c, lab in (("jo_all", "JoAll"), ("jo_ce", "JoCe")):
+    put(f"NbBanc{lab}Seq", r" $\to$ ".join(f"{v:.2f}" for v in pp[f"flywire-banc {c}"][:3]),
+        src + f" flywire-banc {c}: all, matched only, matched and not knife-edge")
+put("NbOtherMaxP", f"{max(max(v[:3]) for k, v in pp.items() if k not in ('flywire-banc jo_all', 'flywire-banc jo_ce')):.3f}",
+    src + " max p over the other 12 pair x condition cases, all three versions")
+
+# Amendment 4, A4.3 (post hoc): dependence-aware re-check of the screen Wilcoxon
+# Reads the real nested keys of results/screen/a4_dependence_check.json (src/a4_dependence_check.py).
+
+
+def p2(p: float) -> str:
+    """p with two significant digits (0.0599 -> 0.060); scientific below 0.001."""
+    p = float(p)
+    if p < 1e-3:
+        return sci(p)
+    import math
+    return rnd(p, 1 - math.floor(math.log10(p)))
+
+
+def ci(v, d=3) -> str:
+    return f"[{num(v[0], d)}, {num(v[1], d)}]"
+
+
+DEP_NAMES = ["DepNTypes", "DepNGeneric", "DepNGenOlf", "DepNGenThermo", "DepNClusters", "DepClusMed", "DepClusWilP",
+             "DepSignNeg", "DepSignP", "DepFlipStat", "DepFlipP", "DepBootCI", "DepBootCIClus", "DepIndepCI",
+             "DepSensFlipP", "DepSensSignP", "DepNModal", "DepModNeg", "DepModP", "DepModMinP"]
 dep = RES / "screen/a4_dependence_check.json"
 if dep.exists():
     dj = json.loads(read(dep))
-    flat = {}
-
-    def walk(o, pre=""):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                walk(v, k)
-        if pre:
-            flat.setdefault(pre, o)
-    walk(dj)
-    for name, (keys, fmt) in A4_DEP_KEYS.items():
-        k = next((k for k in keys if k in flat), None)
-        if k is None:
-            warnings.append(f"{dep.relative_to(ROOT)}: none of {keys} found for \\R{name}")
-            put(name, rf"\TBD{{A4 key {name}}}", str(dep.relative_to(ROOT)))
-        else:
-            put(name, fmt(flat[k]), f"{dep.relative_to(ROOT)} key '{k}'")
-    put("AfourDepStatus", "available", str(dep.relative_to(ROOT)))
+    s = "results/screen/a4_dependence_check.json"
+    t0, mn, gen = dj["T0 pre-specified (reproduced)"], dj["main"], dj["generic-state types (FlyWire >= 2% active)"]
+    t4 = dj["T4 modality clustering (most conservative)"]
+    nocal = dj["without calibration types (as Amendment 3 (iii))"]
+    sens = dj["threshold sensitivity"] + [nocal]
+    # consistency with the pre-specified screen result used elsewhere in the paper
+    if abs(t0["Wilcoxon p (two-sided)"] - ss["(ii) all evaluable types: Wilcoxon p (two-sided)"]) > 1e-12 or t0["n"] != int(ss["(ii) all evaluable types: n paired"]):
+        warnings.append(f"{s}: T0 does not reproduce the pre-specified screen test")
+    put("DepNTypes", t0["n"], s + " 'T0 pre-specified (reproduced)'.n")
+    put("DepNGeneric", gen["n"], s + " 'generic-state types'.n")
+    put("DepNGenOlf", gen["by modality"]["olfactory"], s + " 'generic-state types'.by modality")
+    put("DepNGenThermo", gen["by modality"]["thermo/hygro"], s + " 'generic-state types'.by modality")
+    put("DepNClusters", mn["n_clusters"], s + " main.n_clusters")
+    put("DepClusMed", num(mn["T1 collapsed: median of cluster medians"], 3), s + " main.T1 median of cluster medians")
+    put("DepClusWilP", p2(mn["T1 collapsed: Wilcoxon p (two-sided)"]), s + " main.T1 Wilcoxon p")
+    put("DepSignNeg", mn["T1 collapsed: clusters with BANC lower (delta < 0)"].split("/")[0], s + " main.T1 clusters delta < 0")
+    put("DepSignP", p2(mn["T1 collapsed: exact sign test p (two-sided)"]), s + " main.T1 exact sign test p")
+    put("DepFlipStat", num(mn["T2 cluster sign-flip: observed type-level median delta"], 3), s + " main.T2 observed median")
+    put("DepFlipP", p2(mn["T2 cluster sign-flip: p (two-sided, 100000 flips)"]), s + " main.T2 sign-flip p")
+    put("DepBootCI", ci(mn["T3 cluster bootstrap 95% CI, type-level median (10000)"]), s + " main.T3 type-level median")
+    put("DepBootCIClus", ci(mn["T3 cluster bootstrap 95% CI, median of cluster medians (10000)"]),
+        s + " main.T3 median of cluster medians")
+    ind = es["E2a bootstrap 95% CI of median delta (all paired types; n=117; 10000 resamples)"]
+    put("DepIndepCI", ci(ind), "results/exploratory/summary.json E2a (types treated as independent, n=117)")
+    fl = [v["T2 cluster sign-flip: p (two-sided, 100000 flips)"] for v in sens]
+    sg = [v["T1 collapsed: exact sign test p (two-sided)"] for v in sens]
+    put("DepSensFlipP", f"{p2(min(fl))}--{p2(max(fl))}", s + " threshold sensitivity (1%, 3%) + without calibration types, T2 p")
+    put("DepSensSignP", f"{rnd(min(sg), 2)}--{rnd(max(sg), 2)}", s + " threshold sensitivity (1%, 3%) + without calibration types, T1 sign p")
+    put("DepNModal", len(t4["modality medians"]), s + " T4 modality medians")
+    put("DepModNeg", t4["modalities with delta < 0"], s + " T4")
+    put("DepModP", p2(t4["exact sign-flip p (two-sided, mean of modality medians, 2^6 patterns)"]), s + " T4 exact sign-flip p")
+    put("DepModMinP", p2(2 / 2 ** len(t4["modality medians"])), s + " T4 note: smallest possible p = 2/2^k")
+    put("AfourDepStatus", "available", s)
 else:
-    for name in A4_DEP_KEYS:
+    for name in DEP_NAMES:
         put(name, TBD_A4, "results/screen/a4_dependence_check.json (absent)")
     put("AfourDepStatus", "pending", "results/screen/a4_dependence_check.json (absent)")
 

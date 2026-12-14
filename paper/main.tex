@@ -47,8 +47,8 @@
 
 % Undated software and data entries: cite by name (apalike would print the year "n.d." as "nd").
 \defcitealias{shiu_code}{Shiu et al., code}
-\defcitealias{malecns_data}{FlyEM, HHMI Janelia et al., male CNS v1.0}
-\defcitealias{flywire_annotations}{flyconnectome, flywire\_annotations}
+\defcitealias{malecns_data}{FlyEM, HHMI Janelia et al., 2026, male CNS v1.0}
+\defcitealias{flywire_annotations}{flyconnectome, flywire\_annotations v3.2.0}
 
 \title{Do whole-brain fly connectome simulations replicate across individuals?}
 \author{Berkh Jadamba\\[4pt]
@@ -81,13 +81,17 @@ across matched cell types agreed only modestly (Spearman $\rho$ = \RRhoRangeAll)
 type-label permutation null in \RNBeatA\ of \RNComparisons\ comparisons and an activity-matched
 shuffle null in \RNBeatB. In a pre-specified
 screen of \RScrNTypes\ sensory cell types, FlyWire agreed more with the male CNS than with BANC
-(median $\Delta\rho$ = \RScrDelta, $n$ = \RScrNPaired; Wilcoxon $p$ = \RScrP), but about half of
-these types drive the network into the same generic state, so this $p$-value overstates the
-evidence; a dependence-aware re-test gave $p$ = \RAfourDepP. Individual, sex and reconstruction
+(median $\Delta\rho$ = \RScrDelta, $n$ = \RScrNPaired; Wilcoxon $p$ = \RScrP). Because \RGenN\ of
+these types drive the network into the same generic state, this $p$-value overstates the
+evidence: in post-hoc analyses that count that group once, the direction held, but the evidence
+was moderate (cluster sign-flip $p$ = \RDepFlipP; \RDepSignNeg\ of \RDepNClusters\ independent
+clusters favoured the male CNS, sign test $p$ = \RDepSignP). Individual, sex and reconstruction
 pipeline differ at once between these datasets, so the difference cannot be attributed to sex
 or to individuality. Across a \RSwNVariants-variant robustness sweep, the taste failures held in
-every variant, whereas FlyWire's own sugar prediction held in all synapse-count variants but in
-only \RSwFwIfPone\ input-fraction variants, most of which did not reach their calibration target.
+every variant, and FlyWire's own sugar prediction held in all synapse-count variants. Under
+input-fraction weights the calibration failed in most variants, because the reference response
+jumps abruptly with the weight scale; these variants are being re-run with a corrected,
+pre-specified calibration.
 Exploratory analyses found weaker first-hop taste connections and incompletely reconstructed
 left-side taste neurons in BANC, and a narrow weight window (\(\times\)0.65--0.70) in which the
 male CNS reproduces all seven predictions. Whole-brain LIF predictions therefore depend strongly
@@ -111,7 +115,7 @@ Ir94e GRNs suppressed this; and Johnston's organ (JO) mechanosensory neurons act
 antennal-grooming neurons. Several of these predictions were then tested by optogenetic
 activation and behavioural experiments \citep{shiu2024}. Follow-up modelling studies have
 compressed the model \citep{an2026}, studied the suppression of feeding during escape
-\citep{chenxi2025}\TBD{citation check}, and added odour learning \citep{asis2026}. All of them
+\citep{chenxi2025}, and added odour learning \citep{asis2026}. All of them
 use FlyWire only.
 
 All of these predictions come from one reconstructed brain. Connectivity at the level of cell
@@ -135,7 +139,8 @@ also differs in sex. We asked five research questions (RQ):
 
 Throughout, we separate three kinds of analysis. \emph{Frozen primary} analyses were written
 down, dated and hashed before any calibrated cross-connectome run. \emph{Amendments} were added
-later, but written down and hashed before their own runs. \emph{Exploratory} analyses were chosen
+later, but written down and hashed before their own runs; the exception is two post-hoc checks
+in Amendment~4, which are labelled as such. \emph{Exploratory} analyses were chosen
 after seeing the results and generate hypotheses only (Table~\ref{tab:status}).
 
 % ---------------------------------------------------------------------------
@@ -151,8 +156,8 @@ data were accessed through account-based services such as flywire.ai, Codex or C
   edges and \RNFwSyn\ synapses in Shiu et al.'s v783 connectivity file \citepalias{shiu_code}.
 \item \textbf{BANC v888} \citep{bates2026,banc_data}: \RNBancNeurons\ proofread neurons. We used
   the version~3 edge list, which counts synapses of at least 10 voxels.
-\item \textbf{Male CNS v1.0} (\citealp{berg2026}; \citetalias{malecns_data})\TBD{citation check}: \RNMcnsNeurons\
-  bodies with status ``Traced''.
+\item \textbf{Male CNS v1.0} (\citealp{berg2026}; \citetalias{malecns_data}), released on
+  8 June 2026: \RNMcnsNeurons\ bodies with status ``Traced''.
 \end{itemize}
 Each dataset was converted to a common neuron table (identifier, cell type, side, superclass,
 neurotransmitter, sign) and a common edge table (presynaptic neuron, postsynaptic neuron, synapse
@@ -168,8 +173,9 @@ and all others as excitatory. On FlyWire this rule agrees with the per-neuron si
 v783 connectivity file for \RSignAgreePct\% of neurons; Shiu's exact signs cannot be rebuilt from
 the allowed sources.
 
-Neurons were matched across datasets by a canonical type, the FlyWire v783 cell type
-(\citealp{schlegel2024}; \citetalias{flywire_annotations})\TBD{citation check}. For BANC this is its FlyWire type
+Neurons were matched across datasets by a canonical type, the FlyWire v783 cell type from release v3.2.0 of the
+\texttt{flywire\_annotations} repository (\citealp{schlegel2024}; \citetalias{flywire_annotations};
+full attribution in the Statements). For BANC this is its FlyWire type
 match. For the male CNS it is the \texttt{flywireType} label; where the FlyWire label was coarser
 than the male CNS's own type, or was a list, the more specific male CNS type was used. Typed
 coverage of brain and optic neurons was \RCovBanc\ (BANC) and \RCovMcns\ (male CNS). MN9 is
@@ -262,7 +268,7 @@ null models were used:
   1001--1100; 10 trials each), each re-scaled with rule D to FlyWire's R1 target. It asks whether
   wiring matters once activity levels are matched. For \RNBancUnmatched\ of the \RNShufB\ BANC
   shuffles the scale search did not reach the target within $\pm$10\%, and the closest scale was
-  used.
+  used (checked post hoc in Amendment~4, Section~\ref{sec:a4-methods}).
 \end{itemize}
 Amendment~1 was written after the frozen agreement values were known, but before either null was
 run. One-sided $p = (1 + \#\{\text{null} \ge \text{observed}\}) / (1 + n)$; with \RNShufB\
@@ -292,16 +298,52 @@ re-scaled with rule D to the frozen R1 target. All seven frozen conditions were 
 \RSwTrials\ trials each, with one simulation seed per variant. The planned ``density''
 normalisation is subsumed by count normalisation plus rule-D re-scaling.
 
-\subsection{Amendment~4: fixed sweep calibration and dependence-aware screen test}
+\subsection{Amendment~4: sweep calibration and post-hoc sensitivity checks}
 \label{sec:a4-methods}
 
-Two problems found in the audit of the results above were addressed in Amendment~4 (sha256
-\RHashAfour), written after these results were known and before its own runs. First, the rule-D
-search did not converge in most input-fraction variants of the sweep (Section~\ref{sec:sweep});
-the calibration search was fixed and the input-fraction variants are re-run with it. Second, the
-screen's Wilcoxon test treats sensory types as independent, although many of them drive the same
-network state (Section~\ref{sec:screen}); the test is repeated in a way that accounts for this
-dependence. \TBD{A4 pending: method details from paper/a4\_text\_for\_paper.md}
+Amendment~4 (sha256 \RHashAfour) was written on 15 December 2026, after the sweep, null~(b) and
+screen results above were known, and before any of its own simulations. Its parts differ in
+status. The sweep re-run (A4.2) is pre-specified, but it re-runs a design that was chosen after
+seeing the data, so it is not a blind test. The screen and null~(b) checks (A4.3, A4.4) are post
+hoc: they were written and run on the same day, after the results were seen.
+
+\paragraph{Sweep calibration (A4.1, A4.2).} The first sweep re-scaled each network by a
+log-bisection of the scale (at most 12 steps) that stopped when the R1 response was within
+$\pm$10\% of the target and otherwise silently used the closest scale it had tried. Its stored
+search traces show why this failed under input-fraction weights: the R1 response jumped across
+the whole target band within a scale interval of about \RDiagBracketPct\%, so no scale gave a
+response inside the band (Section~\ref{sec:sweep}). The frozen plan defines rule D only if the R1
+response rises with the scale around the target and the scale is below runaway, and prescribes
+rule C otherwise; the sweep code never checked these conditions. Amendment~4 makes the check
+explicit (local-monotonicity check). A rule-D scale $s_D$ is valid only if (i) the R1 response
+rises from $s_D/1.02$ to $s_D\times1.02$ and stays within $\pm$25\% of the target at both points,
+and (ii) at $s_D\times1.02$ the network is below the 5\% runaway level. If rule D is not valid for
+every dataset of a variant, all three datasets use the frozen fallback, rule C: each network is
+scaled to the same fraction of its own runaway onset (located by bisection to within 0.2\%) as
+the frozen FlyWire network. A dataset without a runaway onset would use rule A and be flagged.
+The \RSwNIf\ input-fraction variants are re-run with this procedure (30 trials, all seven
+conditions, the same seeds and stimulus sets as before). The \RDiagNCt\ calibrations of the count
+variants are checked with the same validity criteria, without re-running their conditions.
+Before simulating, the re-downloaded connectomes must reproduce the committed dataset summaries,
+cell-type counts and stimulus-set sizes exactly.
+
+\paragraph{Dependence-aware checks of the screen test (A4.3, post hoc).} The pre-specified
+Wilcoxon test treats the \RDepNTypes\ paired types as independent, but \RDepNGeneric\ of them
+evoked nearly the same network state in FlyWire (Section~\ref{sec:screen}). We therefore treated
+these \RDepNGeneric\ types as one cluster and every other type as its own cluster
+(\RDepNClusters\ clusters), and computed (i) a Wilcoxon signed-rank test and an exact sign test
+on the cluster medians; (ii) a cluster sign-flip permutation test of the pre-specified statistic,
+the median $\Delta\rho$ over all types (100,000 random sign flips, with the \RDepNGeneric\ types
+flipping together); and (iii) a cluster-bootstrap 95\% confidence interval of that median
+(10,000 resamples of clusters). As the most conservative version, each sensory modality was
+treated as one cluster (exact sign-flip test over all $2^{\RDepNModal}$ sign patterns). The
+generic-state threshold (FlyWire $\ge$2\% of neurons active) was varied to 1\% and 3\%, and the
+analysis was repeated without the two calibration types.
+
+\paragraph{Null~(b) without unmatched shuffles (A4.4, post hoc).} The null~(b) $p$-values were
+recomputed without the \RNbUnmatched\ BANC shuffles whose scale search had not reached the target,
+and again without these and the shuffles whose match lay on the edge of a jump in the R1 response
+(``knife-edge'' matches).
 
 \subsection{Exploratory analyses}
 
@@ -327,7 +369,7 @@ Frozen primary & rule-D scales; P1--P7; $\rho$ and top-20 agreement; F6 null & 5
 Amendment 1 & null (a) primary, null (b) secondary & 5 Dec 2026, after the frozen agreement values, before the null runs (\RHashAone) & 1,000 permutations; \RNShufB\ shuffles $\times$ 10 trials \\
 Amendment 3 & F6 null run on CPU; screen of \RScrNTypes\ types & 7 Dec 2026, before the runs (\RHashAthree) & 10 trials \\
 Planned (RQ4) & \RSwNVariants-variant sweep & grid fixed in code on 6 Dec 2026, before the full run & \RSwTrials\ trials, 1 seed per variant \\
-Amendment 4 & fixed sweep calibration (input-fraction re-run); dependence-aware screen test & after the results above, before its runs (\RHashAfour) & \TBD{A4 pending} \\
+Amendment 4 & A4.2: re-run of the \RSwNIf\ input-fraction sweep variants with a validity-checked calibration (pre-specified re-run of a design chosen after seeing data). A4.3, A4.4: screen dependence and null (b) checks (post hoc) & 15 Dec 2026, after the sweep, null (b) and screen results; A4.2 before its runs (\RHashAfour) & A4.2: 30 trials, 1 seed per variant; A4.3, A4.4: no new simulations \\
 Exploratory & diagnosis, scale scans, Amendment 2, screen post-hoc & after the frozen results (A2 hashed before its runs, \RHashAtwo) & 10--30 trials \\
 \bottomrule
 \end{tabularx}
@@ -408,7 +450,9 @@ no claim on RQ3.
 \RNBeatB\ of \RNComparisons\ cases ($p$ = \RPbFloor, the floor). The exceptions were FlyWire--BANC
 JO-all ($p$ = \RPbBancJoAll) and JO-C/E ($p$ = \RPbBancJoCe). In the taste conditions the null (b)
 $\rho$ was strongly negative (medians \RNullBTasteMedians), so beating it is a weak test there:
-FlyWire--male CNS water, with $\rho$ = \RRhoMcnsWater, ``beats'' null (b).
+FlyWire--male CNS water, with $\rho$ = \RRhoMcnsWater, ``beats'' null (b). Dropping the shuffles
+whose calibration did not reach its target changed none of these verdicts (post hoc;
+Section~\ref{sec:sweep}).
 
 \paragraph{F6.} The frozen F6 null was largely uninformative. Shuffled networks at the frozen
 scale were often too silent for $\rho$ to be defined: \RFsixUndefSugar\ of \RFsixN\ shuffles for
@@ -478,13 +522,26 @@ active, close to the R1 calibration level). These types give almost identical di
 test counts roughly one observation \RGenN\ times. In the remaining \RSpecN\ specific-response
 types (FlyWire $<$2\% of neurons active) the direction holds (median $\Delta\rho$ \RSpecDelta,
 male CNS higher in \RSpecFrac\%, Wilcoxon $p$ = \RSpecP), but the bootstrap 95\% confidence
-interval of the median is \RSpecCI. Counting the generic types once ($n$ = \RCollN) gives median
-\RCollDelta, $p$ = \RCollP. These subsets were chosen after seeing the data (\RNSubsets\ subsets
-tried), so they are hypothesis-generating only.
+interval of the median is \RSpecCI. These subsets were chosen after seeing the data
+(\RNSubsets\ subsets tried), so they are hypothesis-generating only. Amendment~4 turned the
+generic-state observation into the dependence-aware checks of the next paragraph.
 
-\paragraph{Dependence-aware re-test (Amendment~4).} \RAfourDepMethod. Over \RAfourDepN\
-independent units, the median $\Delta\rho$ was \RAfourDepDelta\ (95\% CI \RAfourDepCI;
-$p$ = \RAfourDepP). \TBD{A4 pending: wording from paper/a4\_text\_for\_paper.md}
+\paragraph{Dependence-aware checks (Amendment~4, post hoc).} These checks were added after the
+results above were seen; the pre-specified result stands as reported. Counting the \RDepNGeneric\
+generic-state types as a single observation leaves \RDepNClusters\ independent clusters. Their
+median $\Delta\rho$ is \RDepClusMed\ (Wilcoxon $p$ = \RDepClusWilP), but only \RDepSignNeg\ of
+the \RDepNClusters\ clusters have $\Delta\rho < 0$ (exact sign test $p$ = \RDepSignP). A cluster
+sign-flip permutation test of the pre-specified statistic (median $\Delta\rho$ = \RDepFlipStat)
+gives $p$ = \RDepFlipP. The cluster-bootstrap 95\% confidence interval of the median is
+\RDepBootCI, against \RDepIndepCI\ when types are treated as independent. With generic-state
+thresholds of 1\% or 3\%, or without the two calibration types, the results were similar
+(sign-flip $p$ = \RDepSensFlipP; sign test $p$ = \RDepSensSignP). In the most conservative
+version, with one cluster per sensory modality, all \RDepNModal\ modality medians were negative
+(\RDepModNeg; exact sign-flip $p$ = \RDepModP, the smallest value possible with \RDepNModal\
+clusters). The direction of the effect, with the male CNS agreeing with FlyWire more than BANC
+does, therefore holds in every dependence-aware version. The evidence for it is moderate,
+however: the dependence-aware permutation tests give $p$ = \RDepFlipP\ and \RDepModP, not \RScrP,
+and only a modest majority of independent clusters points this way.
 
 \begin{figure}[ht]
 \centering
@@ -507,28 +564,60 @@ robust: its only P5 failures were the \RSwMcnsPfiveNFail\ input-fraction variant
 \RSwMcnsPfiveFailNoise, in which aDN2 stayed below 1~Hz. BANC P6 passed in only \RSwBancAllPsix\
 variants, scattered across the grid.
 
-The sweep also showed that FlyWire's own predictions depend on modelling choices. P1 passed in
-\RSwFwCtPone\ synapse-count variants but in only \RSwFwIfPone\ input-fraction variants
-(\RSwFwIfPonePassVariant); P2 in \RSwFwCtPtwo\ and \RSwFwIfPtwo; and P7 in \RSwFwCtPseven\ count
-variants and \RSwFwIfPseven\ input-fraction variants, because under input fraction JO-F drove
-aBN1 too strongly.
+In the first run of the sweep, FlyWire's own predictions appeared to depend on the
+normalisation. P1 passed in \RSwFwCtPone\ synapse-count variants but in only \RSwFwIfPone\
+input-fraction variants (\RSwFwIfPonePassVariant); P2 in \RSwFwCtPtwo\ and \RSwFwIfPtwo; and P7
+in \RSwFwCtPseven\ count variants and \RSwFwIfPseven\ input-fraction variants, because under input
+fraction JO-F drove aBN1 too strongly. These input-fraction results are not valid tests, however,
+because their calibration failed (next paragraph). Following Amendment~4, we do not interpret
+them until the re-run is complete.
 
-There is a caveat. In \RSwUnmFwIf\ of \RSwNIf\ input-fraction variants for FlyWire, and
-\RSwUnmMcnsIf\ of \RSwNIf\ for the male CNS, the rule-D search did not reach the R1 target within
-$\pm$10\%, and the closest scale was used. FlyWire's R1 response in these variants ranged from
-\RSwFwRoneRange\ neurons, against a target of \RRoneTarget. The one input-fraction variant in
-which FlyWire P1 passed is also the only one in which FlyWire's calibration converged. FlyWire's
-dependence on normalisation is therefore partly a dependence on whether the calibration worked.
-All count variants and all BANC variants were matched. Each variant used one simulation seed,
-and each noise setting is a single Poisson resampling, so single outcomes, especially those near
-the 1~Hz threshold, should not be over-interpreted.
+\paragraph{Calibration failure under input-fraction weights (Amendment~4 diagnosis).} In
+\RSwUnmFwIf\ of \RSwNIf\ input-fraction variants for FlyWire, and \RSwUnmMcnsIf\ of \RSwNIf\ for
+the male CNS, the rule-D search did not reach the R1 target within $\pm$10\%. The stored search
+traces show why. In every miss the search had narrowed to a scale interval of about
+\RDiagBracketPct\% across which the R1 response jumped all-or-none, by a median factor of
+\RDiagJumpRange, straight across the target band (for example from \RDiagExLo\ to \RDiagExHi\
+responding neurons for FlyWire with synapse threshold 1 and no noise). The old code then
+silently used the closest scale it had tried, which lay below the jump in some variants
+(\RDiagBelowRange\ responding neurons) and above it in others (\RDiagAboveRange), against a target
+of \RRoneTarget. In \RDiagFwNonMono\ FlyWire variants the response was not even monotonic near the
+jump, and the \RDiagMcnsKnife\ male CNS ``matches'' lay on the edge of such a jump. The one
+input-fraction variant in which FlyWire P1 passed is also the only one in which FlyWire's
+calibration converged, so FlyWire's apparent dependence on normalisation may be partly a
+dependence on whether the calibration worked. All \RDiagNCt\ count-normalised calibrations and
+all BANC calibrations reached the band, with no sign of a jump in the stored search points; these
+points are too far apart to exclude one, so Amendment~4 checks the count scales directly. Each
+variant used one simulation seed, and each noise setting is a single Poisson resampling, so
+single outcomes, especially those near the 1~Hz threshold, should not be over-interpreted.
 
-\paragraph{Re-run with the fixed calibration (Amendment~4).} The input-fraction variants are
-being re-run with the fixed calibration search (Section~\ref{sec:a4-methods}). In the re-run,
-rule D did not converge in \RSaUnmFwIf\ (FlyWire), \RSaUnmBancIf\ (BANC) and \RSaUnmMcnsIf\
-(male CNS) of \RSaNIf\ input-fraction variants. FlyWire P1 passed in \RSaFwIfPone, P2 in
-\RSaFwIfPtwo\ and P7 in \RSaFwIfPseven\ input-fraction variants (Table~\ref{tab:sweep}, bottom).
+The same calibration search was used for null~(b), where \RNbUnmatched\ of the \RNShufB\ BANC
+shuffles were unmatched and \RNbKnifeBanc\ more were knife-edge matches (male CNS: none unmatched,
+\RNbKnifeMcns\ knife-edge). Recomputing the null~(b) $p$-values without them (post hoc, A4.4;
+\RNbNMatchedBanc\ and \RNbNCleanBanc\ BANC shuffles left) changed no $p < 0.05$ verdict:
+FlyWire--BANC JO-all and JO-C/E stayed non-significant ($p$ = \RNbBancJoAllSeq\ and
+\RNbBancJoCeSeq), and every other $p$ stayed at or below \RNbOtherMaxP.
+
+\paragraph{Re-run with the corrected calibration (Amendment~4).} The \RSwNIf\ input-fraction
+variants are being re-run with the validity-checked calibration (Section~\ref{sec:a4-methods}).
+\newcommand{\pendingword}{pending}%
+\ifx\RAfourSweepStatus\pendingword
+The re-run had not finished when this version was written; its results will replace the
+first-run input-fraction results in any statement about normalisation
+(Table~\ref{tab:sweep}, bottom). \TBD{A4 pending: iMac run}
+\else
+In the re-run, rule D was valid for all three datasets in \RSaNRuleD\ of \RSaNIf\ variants
+(per dataset: FlyWire \RSaDValidFw, BANC \RSaDValidBanc, male CNS \RSaDValidMcns); the other
+\RSaNRuleC\ variants used rule C, under which the R1 response was \RSaRoneCRange\ neurons
+(target \RRoneTarget; \RSaNRuleA\ calibrations flagged as rule A). FlyWire P1 passed in
+\RSaFwIfPone, P2 in \RSaFwIfPtwo\ and P7 in \RSaFwIfPseven\ input-fraction variants
+(Table~\ref{tab:sweep}, bottom), and \RSaNChanged\ variant $\times$ dataset $\times$ prediction
+verdicts changed from the first run. $\rho$(FW--male CNS) exceeded $\rho$(FW--BANC) in the
+following numbers of variants, per condition: \RSaRqThreeDir. Of the \RSaCtNVerify\ count-variant
+calibrations, \RSaCtVerified\ passed the Amendment~4 checks, and the frozen FlyWire network gave
+an R1 response of \RSaFwRefRone\ (frozen value \RRoneTarget).
 \TBD{A4 pending: interpretation once results/sweep\_a4/ exists}
+\fi
 
 \begin{table}[ht]
 \centering
@@ -537,7 +626,8 @@ rule D did not converge in \RSaUnmFwIf\ (FlyWire), \RSaUnmBancIf\ (BANC) and \RS
 edge-noise settings per normalisation), counted over the variants in which the prediction was
 testable. \textendash: never testable. \RSwTrials\ trials per condition, one seed per variant.
 Top: planned sweep (\texttt{results/sweep/summary\_replication.csv}; calibration status per
-variant in \texttt{results/sweep/*/info.json}). Bottom: Amendment~4 re-run of the input-fraction
+variant in \texttt{results/sweep/*/info.json}); its input-fraction rows are not valid tests,
+because their calibration failed (Section~\ref{sec:sweep}). Bottom: Amendment~4 re-run of the input-fraction
 variants with the fixed calibration (\texttt{results/sweep\_a4/}).}
 \label{tab:sweep}
 \footnotesize
@@ -574,7 +664,8 @@ normalisation $\times$ synapse threshold \{1, 3, 5\} $\times$ edge noise \{none,
 resamplings\}, each re-calibrated with rule D; one simulation seed per variant, \RSwTrials\
 trials. Darker blue means a larger pass fraction; grey means never testable (P3/P4 need
 sugar-evoked MN9; P7 needs P6 to pass). Under input-fraction weights the rule-D calibration did
-not converge in most variants (Section~\ref{sec:sweep}).}
+not converge in most variants, so these input-fraction results are not valid tests; they are
+being re-run under Amendment~4 (Section~\ref{sec:sweep}).}
 \label{fig:sweep}
 \end{figure}
 
@@ -668,16 +759,19 @@ detection (BANC counts only synapses of at least 10 voxels), proofreading comple
 condition these factors cannot be separated. The screen has further limits: \RScrNOrn\ of its
 \RScrNTypes\ types are ORN types; it used one stimulation rate and 10 trials; and its Wilcoxon
 test treats sensory types as independent although they share downstream circuits, so its
-$p$-value overstates the evidence. No confidence interval for the difference was pre-specified;
-the post-hoc bootstrap interval for the specific-response types includes zero, and the
-dependence-aware test of Amendment~4 is reported above. The result fits reports that
+$p$-value overstates the evidence. No confidence interval for the difference was pre-specified,
+and the post-hoc bootstrap interval for the specific-response types includes zero. Post-hoc
+dependence-aware checks (Amendment~4) kept the direction in every version, but reduced the
+evidence to $p$ = \RDepFlipP\ (cluster sign-flip) and \RDepModP\ (one cluster per modality), with
+\RDepSignNeg\ of \RDepNClusters\ independent clusters favouring the male CNS. The result fits reports that
 reconstruction differences can rival individual differences in a single circuit
 \citep{yad2026}.
 
-\paragraph{RQ4 (robustness).} The sweep shows that even the reference model's taste predictions
-depend on the choice of weight normalisation. At least part of this dependence comes from the
-reference-matching calibration failing to converge under input-fraction weights; the Amendment~4
-re-run tests how much. Weight transfer between datasets is therefore a central modelling choice,
+\paragraph{RQ4 (robustness).} In the first run of the sweep, even the reference model's taste
+predictions appeared to depend on the choice of weight normalisation. Under input-fraction
+weights, however, the reference-matching calibration failed, because the reference response
+jumps all-or-none with the weight scale. Whether the dependence remains with a valid calibration
+is tested by the Amendment~4 re-run. Weight transfer between datasets is therefore a central modelling choice,
 not a detail. The male CNS's all-pass window at $\times$0.65--0.70 (exploratory) makes the same
 point: one global scale fitted to an olfactory reference does not set the gain of the taste
 pathway.
@@ -692,14 +786,22 @@ per-dataset correction beyond the scale.
 (iv) Cell-type matching is coarse in places; JO neurons are matched at group level only.
 (v) The comparison uses a brain-like subset of two whole-CNS datasets, so loops through the
 ventral nerve cord are cut.
-(vi) The sweep used one seed per variant and a single Poisson draw per noise setting, and the
-rule-D re-calibration of the planned sweep did not converge in most input-fraction variants.
+(vi) The sweep used one seed per variant and a single Poisson draw per noise setting. Its first
+calibration did not reach its target in most input-fraction variants, because the reference
+response jumps rather than rising smoothly under this normalisation. Amendment~4 re-runs these
+variants, falling back to rule C where rule D is not valid; rule C matches each network's
+distance to runaway, not its reference response, so input-fraction networks may be less active
+under R1 than count networks.
 (vii) Null (b) is a weak bar in the taste conditions, and F6 was largely degenerate.
 (viii) Amendment~1 was written after the frozen agreement values were seen, although before the
-null models were run; Amendment~4 was written after all results above were known.
+null models were run. Amendment~4 was written after all results above were known: its re-run
+is pre-specified but not blind, and its dependence and null~(b) checks are post hoc.
 (ix) The exploratory results (Section~\ref{sec:explore} and the screen post-hoc analyses) were
 chosen after seeing the data.
-(x) The screen's RQ3 test has the caveats listed above.
+(x) The screen's RQ3 test has the caveats listed above. The dependence checks handle only the
+near-duplicate group that is visible in the committed summaries (the \RGenN\ generic-state
+types); smaller groups of similar responses among the other \RSpecN\ types cannot be identified,
+because the per-type rate vectors were not kept.
 
 \paragraph{Future work.} Calibrate per pathway on independent stimuli; add pre-specified
 confidence intervals and multi-seed runs for the RQ3 difference and the sweep; test more
@@ -719,15 +821,22 @@ as properties of the species.
 \paragraph{Data and code availability.} The connectome data are public, all under CC~BY~4.0:
 FlyWire v783 on Zenodo (doi:\href{https://doi.org/10.5281/zenodo.10676866}{\nolinkurl{10.5281/zenodo.10676866}}; \citealt{flywire_data});
 BANC v888 on Harvard Dataverse (doi:\href{https://doi.org/10.7910/DVN/7WTH1N}{\nolinkurl{10.7910/DVN/7WTH1N}}; \citealt{banc_data});
-and the male CNS v1.0 from the Janelia public bucket
-(\nolinkurl{gs://flyem-male-cns/v1.0/}; \citetalias{malecns_data})\TBD{citation check}. FlyWire cell
-types come from \citet{schlegel2024}. The model of \citet{shiu2024} was re-implemented from its
+and the male CNS v1.0, released on 8 June 2026, from the Janelia public bucket
+(\nolinkurl{gs://flyem-male-cns/v1.0/}; landing page \url{https://male-cns.janelia.org};
+\citealp{berg2026}; \citetalias{malecns_data}); it has no dataset DOI. FlyWire cell types come
+from release v3.2.0 of the \texttt{flywire\_annotations} repository
+\citepalias{flywire_annotations}, cited as its README asks for this version
+\citep{berg2026,schlegel2024,tastekin2026,matsliah2024,dorkenwald2024}. That repository has no
+licence file or licence statement; the first version of these annotations was published under
+CC~BY~4.0 as supplementary data of \citet{schlegel2024}. We used the file as input only and do
+not redistribute it; only derived per-type labels appear in the committed result files. The model of \citet{shiu2024} was re-implemented from its
 published equations, with reference to the authors' MIT-licensed code \citepalias{shiu_code}; no code
 was copied from GPL-licensed sources. All code (MIT licence), the frozen analysis plan and its
 amendments, the result files and the scripts that build this manuscript are in the project
 repository (\url{https://github.com/brkh1222-byte/fly-connectome-replication}), archived on
 Zenodo (\TBD{Zenodo DOI}). Every number in the paper is generated from the committed result
-files by \texttt{paper/fill\_results.py}.
+files by \texttt{paper/fill\_results.py}. Per-neuron rate files are too large for the repository;
+they are kept outside it and are available from the author on request.
 
 \paragraph{Ethics.} This is a computational study of publicly released connectome data. No
 animals or human participants were involved, and no new data were collected.
@@ -738,8 +847,10 @@ metrics were frozen on 5 December 2026, before any calibrated cross-connectome r
 \texttt{notes/plan\_changes.md}). Amendments~1 (null models; \RHashAone) and~3 (F6 null and the
 stimulation screen; \RHashAthree) were written and hashed before their runs. Amendment~2
 (\RHashAtwo) was hashed before its runs but is exploratory, because it was chosen after seeing the
-data. Amendment~4 (fixed sweep calibration and dependence-aware screen test; \RHashAfour) was
-written after the results reported here and before its own runs. All deviations from the plan are
+data. Amendment~4 (validity-checked sweep calibration with a re-run of the input-fraction variants,
+and post-hoc sensitivity checks; sha256 \RHashAfourFull) was written on 15 December 2026, after
+the results reported here. Its re-run was specified before any of its simulations; its screen dependence and
+null~(b) checks were run on the day they were written and are post hoc. All deviations from the plan are
 logged in \texttt{notes/plan\_changes.md}.
 
 \paragraph{Software.} Python 3.14.7; PyTorch 2.11.0 (CPU); Brian2 2.11.0 \citep{stimberg2019},

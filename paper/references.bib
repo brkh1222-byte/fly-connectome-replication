@@ -1,9 +1,10 @@
 % references.bib -- every field below is taken from paper/draft_paper_ai.md, whose references were
 % checked on 2026-12-15 against Crossref, DataCite, the arXiv API, Europe PMC or the publisher's
 % page (audit table: paper/numbers_provenance.md, section D). No field was filled from memory.
-% Three entries still need a manual check; they carry \TBD{citation check} in their note field and
-% next to their citation in main.tex: chenxi2025 (author order), malecns_data (preferred dataset
-% citation; no DOI found), flywire_annotations (no licence file; cite with schlegel2024).
+% The three entries that needed a manual check (chenxi2025, malecns_data, flywire_annotations) were
+% resolved on 2026-12-15 (notes/citation_check.md). tastekin2026 and matsliah2024 were added for
+% flywire_annotations v3.2.0, whose README asks for them; their fields were checked against
+% Crossref on 2026-12-15.
 
 @article{shiu2024,
   author  = {Shiu, P. K. and others},
@@ -55,6 +56,26 @@
   doi     = {10.1016/j.cell.2026.08.015}
 }
 
+@article{tastekin2026,
+  author  = {Tastekin, I. and others},
+  title   = {The complete gustatory connectome of adult {{\textit{Drosophila}}} reveals how taste guides feeding, foraging, and social behavior},
+  journal = {Cell},
+  year    = {2026},
+  volume  = {189},
+  pages   = {5527--5551.e5},
+  doi     = {10.1016/j.cell.2026.08.016}
+}
+
+@article{matsliah2024,
+  author  = {Matsliah, A. and others},
+  title   = {Neuronal parts list and wiring diagram for a visual system},
+  journal = {Nature},
+  year    = {2024},
+  volume  = {634},
+  pages   = {166--180},
+  doi     = {10.1038/s41586-024-07981-1}
+}
+
 @article{stimberg2019,
   author  = {Stimberg, M. and Brette, R. and Goodman, D. F. M.},
   title   = {Brian 2, an intuitive and efficient neural simulator},
@@ -85,9 +106,11 @@
   title        = {Whole-brain connectomics of {{\textit{Drosophila}}} reveals a robust, distributed architecture for the suppression of feeding during escape},
   howpublished = {bioRxiv preprint, doi:\href{https://doi.org/10.64898/2025.12.14.694122}{\nolinkurl{10.64898/2025.12.14.694122}}},
   year         = {2025},
-  doi          = {10.64898/2025.12.14.694122},
-  note         = {\TBD{citation check: author order; the bioRxiv page lists Chen, Xi, the Crossref record lists Xi first}}
+  doi          = {10.64898/2025.12.14.694122}
 }
+% chenxi2025: author order as in the preprint's own byline and on the bioRxiv page (Chen, W.-Q.;
+% Xi, W.). Crossref and the bioRxiv API list Xi first (submission metadata, corresponding author).
+% Re-check this entry by hand if a reference manager re-imports it from Crossref.
 
 @misc{asis2026,
   author       = {Asis, D. F.},
@@ -115,19 +138,19 @@
 }
 
 @misc{malecns_data,
-  author       = {{FlyEM, HHMI Janelia, and collaborators}},
+  author       = {{FlyEM Project Team, HHMI Janelia; Department of Zoology, University of Cambridge; MRC Laboratory of Molecular Biology; Google Research}},
   title        = {Male {CNS} connectome, version 1.0},
-  howpublished = {Flat connectome files at \url{gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/}; \url{https://male-cns.janelia.org/download/}},
-  year         = {n.d.},
-  note         = {CC BY 4.0. No dataset DOI was found; cited together with Berg et al. (2026). \TBD{citation check: preferred dataset citation format}}
+  howpublished = {Released 8 June 2026. \url{gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/}; \url{https://male-cns.janelia.org/download/}},
+  year         = {2026},
+  note         = {CC BY 4.0. No dataset DOI and no separate citation statement exist; cite with Berg et al. (2026)}
 }
 
 @misc{flywire_annotations,
   author       = {{flyconnectome}},
-  title        = {{FlyWire} cell-type annotations (flywire\_annotations), commit a83b2776},
+  title        = {{FlyWire} cell-type annotations (flywire\_annotations), release v3.2.0 (commit a83b2776)},
   howpublished = {\url{https://github.com/flyconnectome/flywire_annotations}},
-  year         = {n.d.},
-  note         = {Accompanies Schlegel et al. (2024). \TBD{citation check: the repository has no licence file; cite with Schlegel et al.}}
+  year         = {2026},
+  note         = {Cite with Berg et al. (2026), Schlegel et al. (2024), Tastekin et al. (2026), Matsliah et al. (2024) and Dorkenwald et al. (2024). The repository has no licence file; the first version of the annotations was published with Schlegel et al. (2024) under CC BY 4.0. Used as input only, not redistributed}
 }
 
 @misc{shiu_code,
