@@ -189,3 +189,9 @@ Every change to TASKS.md or PROPOSAL.md (or to the plan they describe) is listed
     - The running `scripts/cpu_fallback_run.sh` (PID 73867, caffeinate 73869) is not interrupted. Null (b) is done (100/100 shuffles, mean 1,164 s each); the sweep is at 8/24 variants (about 44 min per variant).
     - `scripts/cpu_followup.sh` (PID 6065, caffeinate 6067; log `results/cpu_followup_run.log`) waits for it. Then it runs the F6 null, the T4.3 screen, evaluation and figures.
     - It uses the same nice level, 6-thread cap and hash checks, and is resumable through `DONE` markers and per-type files.
+
+## 2026-12-08 to 2026-12-14 (catch-up)
+
+36. **CPU runs finished** (`scripts/cpu_fallback_run.sh` 2026-12-09 02:35; `scripts/cpu_followup.sh` 2026-12-10 13:18, "ALL DONE"). These were the sweep (24/24 variants), the F6 null (100/100 shuffles), the T4.3 screen (127 types × 3 datasets), evaluation and figures. A reboot on 2026-12-07 ~19:22 was resumed (log line 2).
+37. **First full commit pushed** 2026-12-10 (5bc6444). `*.log` is now git-ignored because run logs contain local paths. One local path was stripped from `results/xconn/diagnosis/grn_banc_by_type_side.txt`.
+38. **paper/notes.md updated** (2026-12-14) with bullet results of null (b) (100 shuffles), the F6 null (100), the T4.3 screen and the T4.1 sweep. Bullets only; the student writes the paper.

@@ -53,19 +53,33 @@ These are raw result bullets for the student to work from. **The student writes 
 
   - Top-20 overlap: 0.20–0.50 (BANC) and 0.10–0.50 (male CNS).
   - Neither pair is consistently higher. **No RQ3 claim.**
-- Frozen F6 null (degree-preserving shuffle at the frozen scale; 3 shuffles, CPU):
-  - Shuffled networks are almost silent, so null ρ ranges from −0.22 to −0.82 or is undefined.
-  - Uninformative (PC 23).
+- Frozen F6 null (degree-preserving shuffle at the frozen scale):
+  - First test, 3 shuffles: shuffled networks are almost silent, so null ρ ranges from −0.22 to −0.82 or is undefined. Uninformative (PC 23).
+  - **Full run, 100 shuffles (Amendment 3, A3.1; `results/xconn/null_t32_summary.csv`):** the observed ρ is above every defined null ρ in all 14 pair × condition cases.
+    - Many shuffles are still too silent for ρ to be defined: FW–BANC sugar 99/100 undefined, water 92, sugar+bitter 41, jo_f 33, sugar+ir94e 18. Male CNS: jo_f 19, all others 0.
+    - Null ρ max is mostly negative (e.g. FW–male CNS sugar −0.13 vs observed 0.35). The exception is FW–BANC jo_f: null max 0.20 vs observed 0.22.
+    - Still largely uninformative for BANC taste, because the shuffled networks do not respond.
 
 ## 2. Amendments (pre-specified before their runs; coordinator decisions under delegated authority)
 - **Amendment 1** (sha256 5ed91799…; PC 26), the null models:
   - **Null (a), PRIMARY:** type-label permutation within superclass, 1000 permutations, run in full (`results/xconn/null_a_labelperm.csv`; fig2; PC 27).
     - FW–BANC beats null (a) (p < 0.05) in 4/7 conditions: sugar, water, sugar+bitter, sugar+Ir94e. It does not in any grooming condition.
     - FW–male CNS beats it in 5/7: sugar, sugar+Ir94e, jo_all, jo_ce, jo_f. It does not in water or sugar+bitter.
-  - **Null (b), SECONDARY:** degree-preserving shuffles re-scaled to the R1 reference. CPU test only: 2 shuffles × 4 conditions (PC 28).
-    - Shuffle scales: BANC 2.87–3.08, male CNS 1.45–1.49.
-    - The observed ρ exceeded both null values in all 8 cases. Indicative only.
-    - 100 shuffles are planned on the H100.
+  - **Null (b), SECONDARY:** degree-preserving shuffles re-scaled to the R1 reference.
+    - CPU test first: 2 shuffles × 4 conditions (PC 28); observed ρ above both null values in all 8 cases.
+    - **Full run, 100 shuffles on CPU (seeds 1001–1100, all 7 conditions; `results/xconn/null_b_rescaled.csv`; the 2 test shuffles, seeds 1–2, are excluded).** Shuffle scales: BANC 2.67–3.67, male CNS 1.36–1.60. One-sided p = (1 + #null ≥ obs)/101; 0.0099 is the floor.
+
+      | condition | FW–BANC obs ρ | null median / max | p | FW–male CNS obs ρ | null median / max | p |
+      |---|---|---|---|---|---|---|
+      | sugar | 0.222 | −0.59 / −0.34 | 0.0099 | 0.353 | −0.78 / −0.60 | 0.0099 |
+      | water | 0.403 | −0.82 / −0.33 | 0.0099 | 0.013 | −0.81 / −0.64 | 0.0099 |
+      | sugar+bitter | 0.259 | −0.81 / 0.03 | 0.0099 | −0.006 | −0.61 / −0.32 | 0.0099 |
+      | sugar+ir94e | 0.272 | −0.77 / 0.11 | 0.0099 | 0.080 | −0.78 / −0.38 | 0.0099 |
+      | jo_all | 0.053 | 0.01 / 0.07 | 0.21 | 0.191 | 0.02 / 0.06 | 0.0099 |
+      | jo_ce | 0.004 | −0.02 / 0.05 | 0.39 | 0.218 | 0.00 / 0.03 | 0.0099 |
+      | jo_f | 0.217 | −0.80 / 0.05 | 0.0099 | 0.344 | −0.70 / −0.43 | 0.0099 |
+
+    - So 12/14 cases beat null (b). The two that do not are FW–BANC jo_all and jo_ce. Null (b) ρ is strongly negative in taste conditions, so beating it is a weak bar there (e.g. FW–male CNS water ρ = 0.01 "beats" it).
 - **Amendment 2 (EXPLORATORY)** (sha256 9003af9a…; PC 30): see section 3. **The frozen primary result stands.**
 
 ## 3. EXPLORATORY results (post-freeze; hypothesis-generating only)
@@ -100,6 +114,34 @@ These are raw result bullets for the student to work from. **The student writes 
   - Taste agreement is similar to the frozen run (e.g. water ρ = 0.44 right / 0.49 both; sugar 0.23 / 0.20, all p ≤ 0.002 against null (a)).
   - So the left-side reconstruction gap does not explain BANC's MN9 failure on its own.
 
+## 2b. Amendment 3 runs (pre-specified 2026-12-07, before running; calibration.md sha256 ab86b96d…; PC 34)
+- **A3.1 F6 null, 100 shuffles:** see section 1.
+- **A3.2 T4.3 stimulation screen** (127 matched sensory types, both sides, 100 Hz, 10 trials, frozen scales; `results/screen/screen_summary.json`, `screen_agreement.csv`):
+  - No type was flagged runaway in any dataset (0/254 type × pair rows).
+  - (i) Fraction of evaluable types where ρ beats null (a) (p < 0.05):
+    - FW–BANC 0.684 of 117 types, median ρ 0.36;
+    - FW–male CNS 0.852 of 122 types, median ρ 0.46.
+  - (ii) RQ3 screen test, ρ(FW–BANC) − ρ(FW–male CNS), paired over 117 types: median −0.101, Wilcoxon two-sided p = 1.0 × 10⁻⁹. **FlyWire agrees more with the male CNS than with BANC across sensory types.**
+  - (iii) Without the 2 calibration types (ORN_DM6, ORN_VA1v): n = 115, median −0.101, p = 1.7 × 10⁻⁹.
+  - Note for the write-up: the frozen 7-condition agreement (section 1) made no RQ3 claim. This pre-specified screen is a broader secondary test, and it points to male CNS > BANC. Both should be reported; the student decides how to frame them.
+
+## 2c. T4.1 robustness sweep (24 variants, CPU; `results/sweep/summary_replication.csv`; PC 31)
+- Grid: normalisation {count, input_fraction} × synapse threshold {1, 3, 5} × Poisson edge noise {0, 1, 2, 3} × seed 0. Each variant is re-calibrated with rule D.
+- Passes per prediction (out of testable variants):
+
+  | dataset | P1 | P2 | P3 | P4 | P5 | P6 | P7 |
+  |---|---|---|---|---|---|---|---|
+  | FlyWire | 13/24 | 13/24 | 13/13 | 12/13 | 24/24 | 24/24 | 8/24 |
+  | BANC | 0/24 | 0/24 | – | – | 0/24 | 6/24 | 6/6 |
+  | male CNS | 0/24 | 0/24 | – | – | 21/24 | 24/24 | 24/24 |
+
+- FlyWire's own taste predictions depend on the normalisation:
+  - P1 passes in all 12 count variants, but in only 1 of 12 input_fraction variants (thr 5, noise 0).
+  - P7 passes in 8 of 12 count variants and 0 of 12 input_fraction variants.
+- The BANC and male CNS taste failures (P1, P2) hold in every variant. The male CNS's only P5 failures are input_fraction with noise 2 (3 variants).
+- BANC P6 is fragile: 6/24 passes, scattered.
+- Each cell is a single seed per variant.
+
 ## 4. Deviations from the original plan (all logged)
 - Licence: MIT, decided by delegation (PC 1).
 - Shiu's v630 IDs were translated without CAVE: unchanged IDs kept, gaps filled with types (PC 3).
@@ -120,6 +162,6 @@ These are raw result bullets for the student to work from. **The student writes 
 - Smoke-test leftovers, which have no scientific use: `results/xconn/t32/smoke/`, `*smoke_exact*`, `results/sweep/input_fraction_thr5_noise1_seed0/` (PC 25, PC 31).
 
 ## 5. Not done yet
-- H100: re-run validation on CUDA, run null (b) with 100 shuffles, the F6 null with 100 shuffles, and the T4.1 sweep (`scripts/h100_run.sh`, time estimates in its header).
-- T4.3, the stimulation screen over all matched sensory types.
+- Done on CPU since 2026-12-07 (no H100): null (b) 100 shuffles, F6 null 100 shuffles, T4.1 sweep, T4.3 screen (sections 1, 2, 2b, 2c). CUDA validation dropped (PC 33).
 - Bootstrap confidence intervals for the RQ3 difference.
+- TASKS T4.1–T4.3 still show as open and should be ticked. CLAUDE.md still says "remote H100" (PC 33; the student should update it).
