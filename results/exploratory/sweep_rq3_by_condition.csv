@@ -1,0 +1,9 @@
+condition,n_variants,mcns_higher,median_rho_banc,median_rho_mcns
+jo_all,24,24,-0.091,0.087
+jo_ce,24,23,-0.01,0.112
+jo_f,24,20,-0.143,0.087
+sugar,24,23,0.274,0.392
+sugar+bitter,24,1,0.204,-0.103
+sugar+ir94e,24,0,0.186,-0.213
+water,24,12,0.202,0.154
+ALL,168,103,0.081,0.079

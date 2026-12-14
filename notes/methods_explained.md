@@ -89,3 +89,35 @@ The same PyTorch model is built from each standardised connectome. Read the docs
 - Stimulation is bilateral by default, because left/right labels may not agree across datasets.
 
 `agreement.py` averages firing rates per canonical type. It then compares FlyWire with BANC and FlyWire with the male CNS, using the Spearman rank correlation and the top-k overlap of the most active types. These single runs are descriptive only. Seeds, edge-noise bootstraps and shuffled-connectome nulls (Phase 4) are needed before any claim.
+
+## 7. Post-hoc exploratory analyses of the screen and the sweep (`src/explore_posthoc.py`, 2026-12-15)
+
+**Status: EXPLORATORY.** These analyses were chosen *after* seeing the results. They can suggest explanations, but they cannot confirm them. Never report their p-values as if they were planned tests. No new simulations were run; the script takes about a second.
+
+**What "post-hoc" costs you.** If you look at the data and then pick a test, you can always find *something* with p < 0.05. Sixteen subsets and twenty correlations were tried here, so a few "significant" p-values are expected by chance alone. Read the numbers as effect sizes plus rough uncertainty, not as discoveries.
+
+**7.1 Per-type features.** For each of the 127 screened sensory types we collect:
+- **Match quality:** |log2(n_other / n_FlyWire)|, where n is the number of neurons of that type. A value of 0 means the same count as in FlyWire; 1 means twice or half as many. This is only a rough proxy: equal counts do not prove a good match.
+- **Modality:** the most common `cell_class` of the type's FlyWire neurons in the Schlegel et al. (2024) annotation table (olfactory, gustatory, mechanosensory, thermo/hygro, visual, unknown).
+- **Evaluation-set size:** how many matched types are active (> 1 Hz) in either dataset. This sets how many points the Spearman ρ is computed over.
+
+**7.2 Spearman correlation between a feature and ρ.** This asks: do types with a larger feature value tend to have a higher (or lower) agreement? It uses ranks, so a few extreme types cannot dominate.
+
+**7.3 Paired difference and the Wilcoxon signed-rank test.** For each type, Δ = ρ(FW–BANC) − ρ(FW–male CNS). Pairing removes everything the two comparisons share for that type (for example, how strongly FlyWire responds). The Wilcoxon signed-rank test asks whether positive and negative Δ values are balanced around 0, giving more weight to large differences. Its key assumption is that **the types are independent observations**. Section 7.5 shows why that assumption fails here.
+
+**7.4 Bootstrap confidence interval of the median.** Draw 117 types *with replacement* from the 117 types, take the median Δ, and repeat 10,000 times. The middle 95% of those medians is the "percentile bootstrap" 95% CI. It shows how much the median could move if we had seen a different sample of types. It also assumes independent types.
+
+**7.5 The "generic state" (an important finding).** In FlyWire, the fraction of non-stimulated neurons that respond to a screened type is bimodal. It is either below 0.6% or 3.2–3.6% (R1-6 alone sits between, at 1.8%). 54 of the 117 paired types (49 olfactory, 5 thermo/hygro) are in the high mode. These types all give almost the same downstream pattern, with about 1,100–1,500 types in the evaluation set, and almost the same Δ (interquartile range −0.103 to −0.098). The high mode is close to the level that rule D calibrates every dataset to (R1 reference: 5,024 neurons, about 3.6%). This makes sense: rule D was matched using two ORN types at 100 Hz, and the screen also stimulates at 100 Hz. So these 54 types are effectively **one** observation repeated 54 times. This inflates n in the Wilcoxon test and makes the bootstrap CI look far too narrow. The fix tried here is to count them once (their median) and test the remaining "specific-response" types separately. The 2% cut-off was chosen by looking at the data, so it is post-hoc too.
+
+**7.6 Linear model with a bootstrap CI (adjusting for nuisance differences).** We fit Δ = b0 + b1·(match-quality difference) + b2·log2(evaluation-set size BANC / male CNS) by ordinary least squares. The covariates are 0 for a type matched equally well in both datasets and with equally large evaluation sets, so b0 is the expected Δ for such a type. The 95% CI comes from resampling types (2,000 times). This is a descriptive adjustment, not a causal model, and it shares the independence problem of 7.5.
+
+**7.7 BANC left/right reconstruction index.** The screen stimulated *both* sides of each type, so we cannot compare left-stimulated with right-stimulated types. Instead, for each type we measure how much weaker BANC's left neurons are than its right neurons, using the BANC metadata table:
+- log2(mean output connections left / right);
+- log2(mean cable length left / right);
+- the left-minus-right fraction of neurons flagged TRACING_ISSUE/UNROOTED.
+
+Negative values mean "left weaker". The BANC neurons and canonical types are rebuilt exactly as in `standardise.py` and `match_types.py`. As a check, the rebuilt neuron count equals the screen's BANC `n_stim` for all 127 types. Two caveats:
+- these indices describe the *stimulated* type only, but missing synapses anywhere downstream also affect ρ;
+- `output_connections` comes from the BANC team's table, not from the edge list we simulate (v3), so it is a relative completeness index, not our model's input.
+
+**7.8 Sweep check (E4).** For each frozen condition, we count in how many of the 24 sweep variants ρ(FW–male CNS) > ρ(FW–BANC). The variants share data and seed, so they are not independent replicates. This shows consistency only.

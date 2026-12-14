@@ -214,3 +214,50 @@ Every change to TASKS.md or PROPOSAL.md (or to the plan they describe) is listed
     - **Figures.** Placeholders were added for `results/figures/fig5_screen_rq3.png` and `fig6_sweep.png`; these figures are being generated on another branch. They were not generated here. Paper figure numbers follow the order of appearance; the mapping to file names is in `paper/numbers_provenance.md` §C.
     - **New file:** `paper/render_draft.py`, a stdlib-only Markdown → HTML renderer. The PDF is printed with headless Chrome.
     - TASKS.md: T4.1–T4.3 ticked (finished per item 36), and Phase 5 updated.
+
+40. **Close-out of Phase 4, final figures, EXPLORATORY post-hoc analyses, and a plan for next runs.** No simulations were run. The frozen `notes/calibration.md` was not touched.
+    - **TASKS:** T4.1, T4.2 and T4.3 are ticked, with dated notes. T4.4 has a note added.
+    - **Figures** (`src/make_figures.py`), re-made from the final data:
+      - fig1–fig4 came out byte-identical to the committed versions; `cpu_followup.sh` had already re-made them on 2026-12-10.
+      - New: `fig5_screen_rq3.png` (T4.3 per-type ρ FW–BANC vs FW–male CNS, paired, with the pre-specified Wilcoxon; right panel exploratory by modality) and `fig6_sweep.png` (T4.1 passes per prediction × dataset, also split by normalisation).
+      - fig2 and fig4 now fall back to their saved CSVs (`fig2_data.csv`, `fig4_data.csv`) when the git-ignored rate/connectome files are absent, which is the case now.
+    - **Environment and data:** a `.venv` was created inside this worktree (git-ignored; numpy, scipy, pandas, pyarrow, matplotlib). Three raw data files were *read* (not copied, not modified) from the older Desktop checkout `data/raw/`:
+      - FlyWire `Supplemental_file1_neuron_annotations.tsv` (Schlegel et al. 2024), used only for modality labels and left/right counts. Its type counts equal the screen's FlyWire `n_stim` for the types checked;
+      - BANC `banc_888_meta.feather` (Harvard Dataverse);
+      - male CNS `body-annotations-male-cns-v1.0-minconf-0.5.feather` (Janelia GCS).
+
+      No code or results were taken from that checkout.
+    - **EXPLORATORY results** (`src/explore_posthoc.py` → `results/exploratory/`; methods in `notes/methods_explained.md` §7). Chosen after seeing the data and hypothesis-generating only. 16 subsets and 20 correlations were tried.
+      - *Check:* the pre-specified A3.2 (ii) test is reproduced from the committed table (n = 117, median Δ −0.101, p = 1.0 × 10⁻⁹). Δ = ρ(FW–BANC) − ρ(FW–male CNS).
+      - *Generic state.* 54 of the 117 paired types (49 olfactory, 5 thermo/hygro) drive FlyWire into almost the same state: 3.2–3.6% of neurons active, close to the R1 calibration level. They have nearly identical Δ (IQR −0.103 to −0.098; male CNS higher in 54/54). All other types are below 0.6% active, except R1-6 at 1.8%. So the pre-specified test counts what is roughly one observation 54 times. This also explains why the bootstrap 95% CI of the median Δ is so narrow ([−0.103, −0.099]).
+      - *Specific-response types only* (FlyWire < 2% active, n = 63): median Δ −0.187, male CNS higher in 61.9%, Wilcoxon p = 4.0 × 10⁻⁴, but the bootstrap 95% CI of the median is [−0.287, 0.003]. Counting the generic types once (n = 64): median −0.186, p = 3.5 × 10⁻⁴. **The male CNS > BANC direction survives, but the evidence is much weaker than the pre-specified p suggests.**
+      - *Match quality, size and modality.* Per-type ρ is only weakly related to:
+        - the neuron-count match: FW–BANC Spearman −0.11, p = 0.23; FW–male CNS −0.01, p = 0.94;
+        - type size (log neuron count): FW–BANC 0.17, p = 0.07; FW–male CNS −0.18, p = 0.050.
+
+        Δ correlates with log2 of the evaluation-set size ratio BANC/male CNS (Spearman −0.31, p = 6 × 10⁻⁴). Other checks:
+        - Types well matched in both datasets (counts within ×1.5, n = 59): median Δ −0.100, p = 6.1 × 10⁻⁵.
+        - OLS adjusting for count mismatch and evaluation-set size: intercept −0.155 (bootstrap 95% CI −0.212 to −0.102).
+        - Median Δ is negative in every modality: olfactory −0.10, gustatory −0.15, mechanosensory −0.36, thermo/hygro −0.09, unknown −0.39, visual (n = 1) −1.20.
+        - Beating null (a), BANC vs male CNS: gustatory 16/33 vs 24/33; mechanosensory 6/15 vs 15/18.
+      - *BANC left-side gap.* The screen stimulated both sides, so left- and right-stimulated types cannot be compared. Instead, a per-type BANC left/right index was built from the metadata (BANC counts rebuilt exactly: 127/127 match the screen's `n_stim`).
+        - The left deficit is mostly gustatory (median log2 output left/right −0.47) and mechanosensory (−1.19); olfactory is balanced (+0.04).
+        - Types with a *stronger* left deficit have a *less* negative Δ: Spearman −0.20, p = 0.04, all types; −0.29, p = 0.03, specific types. This is the opposite of what the gap hypothesis predicts.
+        - In contrast, among specific types, the 9 balanced types have median Δ +0.003 (p = 0.57), while the 46 left-weaker types have −0.191 (p = 2.6 × 10⁻⁴).
+        - **Inconclusive:** the left gap is not supported as the driver, but it is not excluded either (small n, and the analyses point in opposite directions).
+      - *Sweep (E4).* Across the 24 variants, the male CNS agrees more than BANC in sugar 23/24, jo_all 24/24, jo_ce 23/24 and jo_f 20/24. BANC agrees more in sugar+bitter (male CNS higher in only 1/24) and sugar+ir94e (0/24). Water is 12/24. Overall 103/168 variant × condition cases. The variants are not independent.
+    - **Plan for next runs:** `notes/next_steps.md` (not launched). In order:
+      1. A split-half noise ceiling for the screen, about 3.5–8.5 h (FlyWire).
+      2. A multi-seed sweep for the grooming conditions, about 15–48 h.
+      3. The full multi-seed sweep, about 33–102 h.
+      4. A 30-trial screen, about 12–36 h.
+
+      All estimates come from logged timings.
+    - **Inconsistencies found** (recorded here, not silently fixed):
+      - (a) **The per-neuron rate files of all CPU runs and `data/std/` are not on this machine.** They are git-ignored, and a search under the home folder found none. Only the committed summaries remain, so any re-evaluation that needs per-neuron rates (e.g. bootstrap CIs for the frozen 7-condition agreement) needs new simulations. `sweep.py` and `screen.py` would also re-simulate everything if started now. Before any new run, the data must be downloaded again: the Desktop copy's FlyWire connections file is incomplete (`.part`).
+      - (b) PC 35's "about 44 min per variant" held only for the first 8 sweep variants. The last 16 took 1.8–2.0 h each: every run was about 2.4× slower for all datasets, from 2026-12-07 16:35 on. The cause is not logged.
+      - (c) The sweep's `count_thr1_noise0_seed0` variant is not exactly the frozen run for BANC and the male CNS. Its own rule-D re-calibration landed at ×0.7551 / ×0.4729, against the frozen ×0.751 / ×0.478. Examples: BANC P6 1.32 vs 1.23 Hz; male CNS P5 99.9/70.1 vs 100.6/71.1 Hz. FlyWire is identical.
+      - (d) `paper/notes.md` §5 says CLAUDE.md still mentions a remote H100. The current CLAUDE.md already says there is no H100.
+      - (e) `paper/notes.md` §4 lists `results/sweep/input_fraction_thr5_noise1_seed0/` as a smoke-test leftover. It is now a full 30-trial variant (`DONE.json` 2026-12-08 22:42).
+      - (f) Amendment 3's cost estimate says "nice 15"; the scripts used `nice -n 10`. This was not changed, because calibration.md is frozen.
+      - (g) The A3.2 "runaway" flag (> 5% active) never triggered, but 54 types sit at about 3.5% (see "Generic state" above).

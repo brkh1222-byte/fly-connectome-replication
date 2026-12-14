@@ -1,0 +1,42 @@
+{
+ "status": "EXPLORATORY post-hoc (2026-12-15); hypothesis-generating only; not pre-specified",
+ "raw_inputs_found": {
+  "fw_ann": true,
+  "banc_meta": true,
+  "mcns_ann": true
+ },
+ "E3 BANC count check: types whose rebuilt BANC count equals the screen's n_stim": "127/127",
+ "check: pre-specified (ii) reproduced": {
+  "n": 117,
+  "median_delta": -0.101,
+  "frac_mcns_higher": 0.795,
+  "wilcoxon_p": 9.958744775922535e-10
+ },
+ "E2a bootstrap 95% CI of median delta (all paired types; n=117; 10000 resamples)": [
+  -0.103,
+  -0.099
+ ],
+ "E2a bootstrap 95% CI of median delta (without calibration types; n=115; 10000 resamples)": [
+  -0.103,
+  -0.099
+ ],
+ "E2a bootstrap 95% CI of median delta (specific-response types only (not generic state); n=63; 10000 resamples)": [
+  -0.287,
+  0.003
+ ],
+ "E2 generic-state types: n paired, IQR of delta": [
+  54,
+  [
+   -0.103,
+   -0.098
+  ]
+ ],
+ "files": [
+  "screen_by_modality.csv",
+  "screen_correlates.csv",
+  "screen_rq3_model.csv",
+  "screen_rq3_subsets.csv",
+  "screen_type_features.csv",
+  "sweep_rq3_by_condition.csv"
+ ]
+}
