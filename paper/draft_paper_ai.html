@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Do whole-brain connectome simulations replicate across individual flies? (AI-drafted)</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.42; color: #111; max-width: 175mm; margin: 0 auto; }
+  h1 { font-size: 17pt; line-height: 1.25; margin: 0 0 6pt; }
+  h2 { font-size: 12.5pt; margin: 16pt 0 4pt; }
+  h3 { font-size: 11pt; margin: 10pt 0 2pt; font-style: italic; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  .authors { margin: 4pt 0 10pt; }
+  .notice { border: 1.5px solid #b45309; background: #fff7ed; padding: 7pt 9pt; margin: 8pt 0 12pt; font-size: 9.5pt; }
+  .abstract { background: #f5f5f5; padding: 8pt 10pt; margin-bottom: 10pt; }
+  table { border-collapse: collapse; margin: 6pt auto 8pt; font-size: 9.2pt; }
+  th, td { border-bottom: 1px solid #bbb; padding: 2.5pt 6pt; text-align: center; }
+  th { border-bottom: 1.5px solid #333; }
+  td:first-child, th:first-child { text-align: left; }
+  .cap { font-size: 9.2pt; margin: 2pt 0 10pt; text-align: justify; }
+  figure { margin: 8pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; }
+  .tbl { page-break-inside: avoid; }
+  .refs p { font-size: 9.5pt; padding-left: 14pt; text-indent: -14pt; text-align: left; }
+  .expl { color: #7c2d12; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Do whole-brain connectome simulations replicate across individual flies? Testing the Shiu et&nbsp;al. (2024) <i>Drosophila</i> model on FlyWire, BANC and the male CNS</h1>
+<div class="authors">[Author name], [school / affiliation]. Mentor: [name, to be confirmed]. Draft of 14&nbsp;December 2026.</div>
+
+<div class="notice"><b>AI-drafted manuscript: read before using.</b> This draft was written by an AI assistant (Claude, Anthropic) at the author's request, from the project's own code, logs and result files. The project rules (CLAUDE.md) say the student writes the paper. The author waived this for this draft. Before this text is submitted anywhere (a competition, school, journal or preprint server):
+(1) check that venue's rules on AI-written text and disclose AI use as it requires;
+(2) make sure you understand and can defend every sentence, and rewrite it in your own words where needed;
+(3) check every number against the result files cited in brackets.
+Five references were checked against publisher or PubMed records on 14&nbsp;December 2026. The authors of reference [7] could not be confirmed and must be checked by hand. "Pre-specified" means written down, dated and hashed before the run. "Exploratory" means chosen after seeing results.</div>
+
+<div class="abstract"><b>Abstract.</b>
+Shiu et&nbsp;al. (2024) built a leaky integrate-and-fire (LIF) model of the whole adult <i>Drosophila</i> brain from the FlyWire connectome, with a single free parameter. It predicted the neurons that drive feeding and antennal grooming, and several predictions were confirmed experimentally. A connectome comes from one animal, so it is unknown whether such predictions are properties of the species' wiring or of one reconstruction. We re-implemented the model in PyTorch and validated it spike-for-spike against the original Brian2 code. We then ran the same simulations on two other complete connectomes: BANC v888 (female, brain and nerve cord) and the male CNS v1.0. A per-dataset weight scale was fixed in advance from an olfactory reference stimulus that is not part of any tested prediction. Seven predictions were tested.
+On FlyWire all seven passed. On the male CNS the grooming predictions replicated (3/3), but sugar and water failed to drive the feeding motor neuron MN9. On BANC only the grooming-specificity predictions passed (P6 marginally at 1.2&nbsp;Hz); taste and the aDN predictions failed. Agreement of firing-rate patterns across matched cell types was modest (Spearman ρ&nbsp;=&nbsp;−0.01 to 0.40) but above a type-label permutation null in 9 of 14 comparisons. In a pre-specified screen of 127 sensory cell types, FlyWire agreed more closely with the male CNS than with BANC (median Δρ&nbsp;=&nbsp;−0.10, p&nbsp;=&nbsp;1×10<sup>−9</sup>). Taste failures held across all 24 variants of a robustness sweep. Exploratory analyses traced the BANC taste failure partly to weaker first-hop connections and incompletely reconstructed left-side taste neurons. They also showed that the male CNS reproduces all seven predictions in a narrow window of weight scales just above the pre-specified one. Whole-brain LIF predictions therefore depend strongly on the reconstruction and on the weight calibration, not only on cell-type-level wiring.</div>
+
+<h2>1. Introduction</h2>
+<p>Connectome-constrained models ask how much of a behaviour follows from wiring alone. Shiu et&nbsp;al. [1] modelled all ~139,000 neurons of the FlyWire female adult brain [2] as LIF units. Each synapse's sign came from the predicted neurotransmitter and its weight was proportional to the synapse count. The only free parameter was a weight per synapse (0.275&nbsp;mV). Stimulating sugar-sensing gustatory receptor neurons (GRNs) activated the motor neuron MN9, which drives proboscis extension. Bitter and Ir94e GRNs suppressed this, and Johnston's organ (JO) mechanosensory neurons activated antennal-grooming neurons. Several of these predictions were confirmed with optogenetics.</p>
+<p>All of these predictions come from one reconstructed brain. Cell-type-level connectivity is largely stereotyped across animals, but edge weights vary substantially [3]. Two new connectomes now make a direct test possible. BANC is a second female central nervous system, brain and ventral nerve cord [4]. The male CNS is the first complete male central nervous system [5]. These datasets differ from FlyWire in individual, in sex (male CNS), and in reconstruction pipeline: imaging, synapse detection, proofreading and typing. We asked:</p>
+<ol style="margin-top:0">
+<li><b>Replication:</b> do the Shiu et&nbsp;al. feeding and grooming predictions hold on BANC and the male CNS?</li>
+<li><b>Agreement:</b> how similar are firing-rate patterns across matched cell types?</li>
+<li><b>Individual vs sex:</b> is FlyWire–BANC agreement higher than FlyWire–male CNS agreement?</li>
+<li><b>Robustness:</b> which modelling choices change the answers?</li>
+<li><b>Null:</b> is cross-connectome agreement above that of appropriate null models?</li>
+</ol>
+
+<h2>2. Methods</h2>
+<h3>2.1 Data</h3>
+<p>We used FlyWire v783 [2] (Zenodo 10.5281/zenodo.10676866; 139,255 proofread neurons, 54.49&nbsp;M synapses). We used BANC v888 [4] (Harvard Dataverse 10.7910/DVN/7WTH1N; 150,802 proofread neurons) and the male CNS v1.0 [5] (Janelia public bucket; 165,122 traced bodies). All three are CC&nbsp;BY&nbsp;4.0. Because the author is under 18, no data were accessed through flywire.ai, Codex or CAVE. Each dataset was converted to a common neuron table (id, cell type, side, superclass, neurotransmitter, sign) and edge table (pre, post, synapse count). Summing the FlyWire region-level edges reproduces exactly the 15,091,983 edges and 54,492,922 synapses used by Shiu et&nbsp;al. FlyWire covers only the brain. To compare like with like, BANC and the male CNS were restricted to a "brain-like" subset: brain, optic lobe and neck-crossing neurons. Mean input synapses per neuron in this subset were 391 (FlyWire), 230 (BANC) and 701 (male CNS).</p>
+<h3>2.2 Signs and cell-type matching</h3>
+<p>As in [1], neurons predicted to release GABA or glutamate were inhibitory and all others excitatory. On FlyWire this rule agrees with the signs in Shiu's v783 connectivity file for 95.6% of presynaptic neurons. Neurons were matched across datasets by a canonical type, the FlyWire cell-type name. BANC used its FlyWire type match. The male CNS used its <code>flywireType</code>, replaced by its own more specific type where the FlyWire label was coarser or a list. Typed coverage of brain and optic neurons was 0.92 (BANC) and 0.95 (male CNS). MN9 is FlyWire type CB0701, and the male CNS type MN9 maps to CB0701 independently. JO neurons were matched at group level (JO-C/E, JO-F).</p>
+<h3>2.3 Model and validation</h3>
+<p>Each neuron is an LIF unit with the parameters of [1]: rest −52&nbsp;mV, threshold −45&nbsp;mV, membrane time constant 20&nbsp;ms, synaptic time constant 5&nbsp;ms, refractory period 2.2&nbsp;ms, delay 1.8&nbsp;ms, weight 0.275&nbsp;mV × signed synapse count. Stimulated neurons received Poisson input. We re-implemented the model in PyTorch with exact integration and event-driven sparse updates, and compared it against the original Brian2 [6] code. Brian2 discards synaptic input that arrives while a neuron is refractory, including on the spike step. Once our code copied this rule, the two simulators produced identical spike trains on random networks (e.g. 89,621 spikes across 1,000 neurons in 300&nbsp;ms). On the full FlyWire brain (sugar, 150&nbsp;Hz, 30 trials), the PyTorch–Brian2 difference in mean rates was smaller than Brian2's own trial-to-trial difference (noise-normalised error ratio 0.93; Pearson r&nbsp;=&nbsp;0.9998). Shiu's Brian2 model on FlyWire v783 reproduced the published water results and partly matched sugar: MN9 62.4 vs 65.7&nbsp;Hz at 100&nbsp;Hz, with the pattern Spearman ρ&nbsp;≥&nbsp;0.98.</p>
+<h3>2.4 Weight calibration (pre-specified)</h3>
+<p>Synapse counts are not comparable across datasets, because the labs used different synapse detectors and thresholds. With FlyWire's weight, the male CNS went into runaway activity (~14,000 active neurons in every experiment). Shiu's weight was calibrated on sugar → MN9, a prediction under test, so it cannot be recalibrated the same way. Before any agreement analysis, we fixed a rule that uses only stimuli outside the tested pathways. For each dataset, the weight scale <i>s</i> (with <i>w</i>&nbsp;=&nbsp;0.275&nbsp;mV&nbsp;×&nbsp;<i>s</i>) was chosen so that its response to a reference stimulus R1 matched FlyWire's at <i>s</i>&nbsp;=&nbsp;1. R1 is all olfactory receptor neurons of glomeruli DM6 and VA1v at 100&nbsp;Hz, and the response is the number of non-stimulated neurons above 1&nbsp;Hz ("rule D"). The resulting scales were FlyWire ×1, BANC ×0.751 and male CNS ×0.478. A second reference (a random 1% of neurons) gave scales within 5%. The scales sit below each dataset's runaway onset (&gt;&nbsp;5% of neurons active under R1: BANC 0.90, male CNS 0.57). Equal-distance-to-runaway scaling ("rule C": BANC 0.716, male CNS 0.453) and raw weights were pre-specified sensitivity analyses. Matching mean input per neuron ("rule A") pointed the wrong way for BANC (×1.70, runaway). The calibration, conditions, criteria and metrics were frozen on 5&nbsp;December 2026 (sha256 recorded) before any calibrated cross-connectome run.</p>
+<h3>2.5 Predictions and pass criteria</h3>
+<p>Seven predictions were taken from [1] with their stimulation rates (Table&nbsp;1). They were run with 30 trials × 1&nbsp;s at the primary scales. Stimulus sets on FlyWire were Shiu's exact neuron lists. On BANC and the male CNS they were all neurons of the same (type, side) pairs, and the JO groups on the left side. A prediction "passed" if: P1, P2: MN9&nbsp;≥&nbsp;1&nbsp;Hz; P3, P4: MN9 under sugar plus inhibitor ≤&nbsp;0.8&nbsp;×&nbsp;MN9 under sugar alone (the 20% criterion of [1]), not testable if sugar alone gave &lt;&nbsp;1&nbsp;Hz; P5: aDN1 and aDN2 ≥&nbsp;1&nbsp;Hz; P6: aBN1&nbsp;≥&nbsp;1&nbsp;Hz; P7: aBN1 under JO-F &lt;&nbsp;0.2&nbsp;×&nbsp;aBN1 under JO-C/E.</p>
+<h3>2.6 Agreement metrics and null models</h3>
+<p>For each condition, rates were averaged per canonical type. Agreement between FlyWire and each other dataset was measured by Spearman ρ over types present in both and active (&gt;&nbsp;1&nbsp;Hz) in either, and by top-20 overlap. Stimulated types, and all JO types in grooming conditions, were excluded. Three nulls were used.
+<b>Null (a)</b>, primary, added in Amendment&nbsp;1 before its run: 1,000 permutations of type labels within superclass. It asks whether the identity of the responding types matters.
+<b>Null (b)</b>, secondary: 100 degree-preserving edge shuffles of BANC or the male CNS, each re-calibrated with rule D. It asks whether wiring matters once activity levels are matched.
+<b>The frozen null F6</b>: 100 degree-preserving shuffles at the frozen scale.
+p&nbsp;=&nbsp;(1&nbsp;+&nbsp;#null&nbsp;≥&nbsp;observed)&nbsp;/&nbsp;(1&nbsp;+&nbsp;n).</p>
+<h3>2.7 Screen and robustness sweep</h3>
+<p><b>Screen</b> (Amendment&nbsp;3, pre-specified 7&nbsp;December 2026): every sensory cell type present in all three datasets (127 types) was stimulated at 100&nbsp;Hz on both sides, 10 trials, at the frozen scales. For each pair, we computed the fraction of types whose agreement beat null (a), and a two-sided Wilcoxon signed-rank test of ρ(FW–BANC)&nbsp;−&nbsp;ρ(FW–male CNS). The test was repeated without the two calibration types.
+<b>Sweep</b>: normalisation (synapse count or input fraction) × synapse threshold (1, 3, 5) × Poisson edge noise (0–3) gave 24 variants, each re-calibrated with rule D, 10 trials, one seed.</p>
+<h3>2.8 Exploratory analyses</h3>
+<p>After the frozen results were known, we examined the taste failures (labelled <span class="expl">exploratory</span>). We traced sugar → MN9 paths, compared BANC left and right GRN reconstructions, scanned weight scales, and pre-registered two follow-up runs before running them (Amendment&nbsp;2): the male CNS at ×0.65 and ×0.70, and BANC with right-side or both-side stimuli.</p>
+
+<h2>3. Results</h2>
+<h3>3.1 Replication of the seven predictions</h3>
+<p>All seven predictions passed on FlyWire (Fig.&nbsp;1, Table&nbsp;1). None of the taste predictions replicated on either other connectome. Sugar and water GRN stimulation left MN9 silent (0.0&nbsp;Hz) on both BANC and the male CNS, so P3 and P4 were not testable. Grooming replicated on the male CNS: JO stimulation drove aDN1/aDN2 (100.6/71.1&nbsp;Hz) and JO-C/E drove aBN1 (71.7&nbsp;Hz), while JO-F did not. On BANC, aDN1 and aDN2 stayed silent. P6 passed only marginally (aBN1 1.2&nbsp;Hz) and P7 passed. Rule-C scaling gave the same pattern, except that BANC P6 failed (0.7&nbsp;Hz). With raw weights, BANC still failed taste. The male CNS passed everything with raw weights, but in runaway (~2,900 active types).</p>
+<div class="tbl"><table>
+<tr><th>Prediction (stimulus, readout)</th><th>FlyWire</th><th>BANC</th><th>male CNS</th></tr>
+<tr><td>P1 sugar GRNs 100&nbsp;Hz → MN9</td><td>54.6&nbsp;Hz ✓</td><td>0 ✗</td><td>0 ✗</td></tr>
+<tr><td>P2 water GRNs 160&nbsp;Hz → MN9</td><td>7.1&nbsp;Hz ✓</td><td>0 ✗</td><td>0 ✗</td></tr>
+<tr><td>P3 bitter 200&nbsp;Hz inhibits sugar-evoked MN9</td><td>ratio 0.00 ✓</td><td>n.t.</td><td>n.t.</td></tr>
+<tr><td>P4 Ir94e 200&nbsp;Hz inhibits sugar-evoked MN9</td><td>ratio 0.04 ✓</td><td>n.t.</td><td>n.t.</td></tr>
+<tr><td>P5 JO-C/E+JO-F 160&nbsp;Hz → aDN1, aDN2</td><td>11.0 / 11.8 ✓</td><td>0 / 0 ✗</td><td>100.6 / 71.1 ✓</td></tr>
+<tr><td>P6 JO-C/E 150&nbsp;Hz → aBN1</td><td>24.9 ✓</td><td>1.23 ✓ (marginal)</td><td>71.7 ✓</td></tr>
+<tr><td>P7 JO-F 150&nbsp;Hz does not drive aBN1</td><td>✓</td><td>✓</td><td>✓</td></tr>
+</table>
+<div class="cap"><b>Table 1.</b> Frozen primary replication, 30 trials, scales FlyWire ×1, BANC ×0.751, male CNS ×0.478. n.t.: not testable, because sugar alone did not drive MN9. Source: <code>results/xconn/replication_table.csv</code>.</div></div>
+
+<figure><img src="../results/figures/fig1_replication_matrix.png">
+<div class="cap"><b>Figure 1.</b> Replication of the seven predictions per connectome. Left: frozen primary analysis (FlyWire with Shiu's exact lists and with like-for-like sets; BANC; male CNS). Right: <span class="expl">exploratory</span> post-freeze runs (Amendment&nbsp;2): BANC with right-side or both-side stimuli, and the male CNS at ×0.65 and ×0.70. Each cell shows the pass/fail result and the mean readout rate.</div></figure>
+
+<h3>3.2 Agreement of activity patterns</h3>
+<p>Firing-rate patterns across matched types agreed only modestly (Table&nbsp;2, Fig.&nbsp;2). FlyWire–BANC ρ ranged from 0.00 to 0.40 and FlyWire–male CNS ρ from −0.01 to 0.35. Top-20 overlaps were 0.20–0.50 and 0.10–0.50. Against null (a), FlyWire–BANC agreement was significant in the four taste conditions but in none of the grooming conditions. FlyWire–male CNS agreement was significant for sugar, sugar+Ir94e and all three grooming conditions, but not for water or sugar+bitter. Neither pair was consistently higher across the seven frozen conditions, so the frozen analysis supports no conclusion on RQ3. Against null (b), the observed ρ exceeded all 100 re-calibrated shuffles in 12 of 14 cases (p&nbsp;=&nbsp;0.0099, the floor). The exceptions were FlyWire–BANC jo_all (p&nbsp;=&nbsp;0.21) and jo_ce (p&nbsp;=&nbsp;0.39). In taste conditions, null (b) ρ was strongly negative (medians −0.59 to −0.82), so exceeding it is a weak test there. The frozen null F6 was largely uninformative. Shuffled networks at the frozen scale were often too silent for ρ to be defined (e.g. 99/100 shuffles for FlyWire–BANC sugar). Where ρ was defined, the observed value exceeded every null value.</p>
+<div class="tbl"><table>
+<tr><th>Condition</th><th>FW–BANC ρ</th><th>p null (a)</th><th>p null (b)</th><th>FW–male CNS ρ</th><th>p null (a)</th><th>p null (b)</th></tr>
+<tr><td>sugar</td><td>0.22</td><td>0.001</td><td>0.010</td><td>0.35</td><td>0.001</td><td>0.010</td></tr>
+<tr><td>water</td><td>0.40</td><td>0.001</td><td>0.010</td><td>0.01</td><td>0.66</td><td>0.010</td></tr>
+<tr><td>sugar+bitter</td><td>0.26</td><td>0.020</td><td>0.010</td><td>−0.01</td><td>0.33</td><td>0.010</td></tr>
+<tr><td>sugar+Ir94e</td><td>0.27</td><td>0.001</td><td>0.010</td><td>0.08</td><td>0.009</td><td>0.010</td></tr>
+<tr><td>JO all</td><td>0.05</td><td>0.17</td><td>0.21</td><td>0.19</td><td>0.001</td><td>0.010</td></tr>
+<tr><td>JO-C/E</td><td>0.00</td><td>0.43</td><td>0.39</td><td>0.22</td><td>0.001</td><td>0.010</td></tr>
+<tr><td>JO-F</td><td>0.22</td><td>0.12</td><td>0.010</td><td>0.34</td><td>0.007</td><td>0.010</td></tr>
+</table>
+<div class="cap"><b>Table 2.</b> Agreement (Spearman ρ of type-mean rates) at the frozen scales, with one-sided p against null (a) (1,000 label permutations) and null (b) (100 re-calibrated degree-preserving shuffles; floor 0.0099). Sources: <code>results/xconn/agreement_t32.csv</code>, <code>null_a_labelperm.csv</code>, <code>null_b_rescaled.csv</code>.</div></div>
+
+<figure><img src="../results/figures/fig2_agreement_vs_null_a.png">
+<div class="cap"><b>Figure 2.</b> Observed agreement (dots) against null (a) (grey bars: 5–95% of 1,000 permutations; tick: median), for FlyWire vs BANC (left) and FlyWire vs the male CNS (right).</div></figure>
+
+<h3>3.3 Screen of 127 sensory cell types</h3>
+<p>The pre-specified screen gave the broader comparison that the seven conditions could not. No stimulated type caused runaway. Agreement beat null (a) for 68.4% of 117 evaluable types for FlyWire–BANC (median ρ&nbsp;0.36), and for 85.2% of 122 types for FlyWire–male CNS (median ρ&nbsp;0.46). Paired over 117 types, ρ(FW–BANC) was lower than ρ(FW–male CNS): median difference −0.101, Wilcoxon p&nbsp;=&nbsp;1.0×10<sup>−9</sup>. Excluding the two olfactory calibration types changed nothing (n&nbsp;=&nbsp;115, −0.101, p&nbsp;=&nbsp;1.7×10<sup>−9</sup>). Across sensory types, the male connectome reproduced FlyWire's activity patterns better than the second female connectome did. This is the opposite of what individual similarity alone would predict.</p>
+
+<h3>3.4 Robustness sweep</h3>
+<div class="tbl"><table>
+<tr><th>Dataset</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th></tr>
+<tr><td>FlyWire</td><td>13/24</td><td>13/24</td><td>13/13</td><td>12/13</td><td>24/24</td><td>24/24</td><td>8/24</td></tr>
+<tr><td>BANC</td><td>0/24</td><td>0/24</td><td>–</td><td>–</td><td>0/24</td><td>6/24</td><td>6/6</td></tr>
+<tr><td>male CNS</td><td>0/24</td><td>0/24</td><td>–</td><td>–</td><td>21/24</td><td>24/24</td><td>24/24</td></tr>
+</table>
+<div class="cap"><b>Table 3.</b> Passes per prediction across 24 sweep variants (out of the variants where the prediction was testable). Source: <code>results/sweep/summary_replication.csv</code>.</div></div>
+<p>The taste failures of BANC and the male CNS held in every variant (Table&nbsp;3). The sweep also showed that FlyWire's own predictions depend on modelling choices. P1 passed in all 12 synapse-count variants but in only 1 of 12 input-fraction variants. P7 passed in 8 of 12 synapse-count variants and in no input-fraction variant. Grooming predictions on the male CNS were robust: P5 failed only with input fraction and edge noise level 2. BANC P6 passed in only 6 of 24 scattered variants. Each variant used a single seed.</p>
+
+<h3>3.5 Why does taste fail? (exploratory)</h3>
+<p><span class="expl">These analyses were chosen after the frozen results were seen and are hypothesis-generating only.</span> The ten strongest type-level sugar → MN9 routes in FlyWire have all their intermediate types present in both other datasets. The main route LB3c → CB0616 → CB0553 → MN9 exists in all three. In BANC, however, the first hop (GRN → CB0616) carries a smaller input fraction (0.08–0.10 vs 0.17–0.19), and MN9 receives fewer synapses (2,445–3,178 vs ~5,600–5,900). BANC left-side labellar GRNs also look incompletely reconstructed (Fig.&nbsp;4). For example, LB3b neurons have 37 vs 211 output synapses (left vs right) and LB3d 26 vs 225, cable lengths are shorter, and 21–50% carry tracing-issue flags, against 0% on the right. Stimulating right-side or both-side GRNs in BANC still left MN9 silent (Fig.&nbsp;1), so the reconstruction gap does not explain the failure on its own.</p>
+<p>The male CNS behaves differently. MN9 is silent at ≤&nbsp;×0.6, but sugar drives it at ×0.65 (4.5&nbsp;Hz) and ×0.70 (14.0&nbsp;Hz) while fewer than 0.5% of neurons are active (Fig.&nbsp;3). At these two scales all seven predictions pass (Fig.&nbsp;1). Agreement with FlyWire stays near the frozen values for sugar (ρ&nbsp;=&nbsp;0.29, 0.24). The sugar+inhibitor and JO conditions activate 2,000–2,400 types, so agreement there collapses. The frozen rule excludes these scales because they sit above the male CNS R1 runaway onset (0.57). The R1 reference therefore seems to over-excite the male CNS relative to the taste pathway.</p>
+
+<figure><img src="../results/figures/fig3_mn9_vs_scale.png">
+<div class="cap"><b>Figure 3.</b> <span class="expl">Exploratory</span> weight-scale scan, 10 trials. Top: MN9 rate under sugar (solid) and water (dashed). Bottom: percentage of non-stimulated neurons active. Solid line: frozen scale. Dotted line: runaway onset under the R1 reference.</div></figure>
+<figure><img src="../results/figures/fig4_banc_grn_completeness.png">
+<div class="cap"><b>Figure 4.</b> <span class="expl">Exploratory</span>: BANC labellar GRNs, left vs right side. Top: output synapses per neuron (black tick: FlyWire mean for the same side label). Bottom: cable length, labelled with the percentage of neurons carrying tracing-issue or unrooted flags.</div></figure>
+
+<h2>4. Discussion</h2>
+<p>A model that reproduces feeding and grooming behaviour on one connectome did not reproduce its taste predictions on two others, under a calibration fixed in advance and across 24 modelling variants. Grooming predictions transferred to the male CNS but mostly not to BANC. Activity patterns over matched types agreed only modestly, though above label-permutation and activity-matched shuffle nulls in most comparisons. These results suggest that whole-brain LIF predictions are not simply properties of cell-type-level wiring. They depend on how strongly specific pathways are reconstructed, and on how one weight scale is transferred between datasets.</p>
+<p>The screen result, that the male CNS agrees with FlyWire better than BANC does, should not be read as "sex matters less than individuality". The three datasets differ in individual, in sex and in reconstruction pipeline at the same time, and with one connectome per condition these factors cannot be separated. BANC's left-side GRN gaps show that reconstruction completeness alone can change model outputs. This fits reports that reconstruction differences can rival individual differences in a single circuit [7]. The FlyWire sweep result points the same way: the reference model's own taste predictions depend on the choice of weight normalisation.</p>
+<p><b>Limitations.</b>
+(i) One weight scale per dataset: the reference stimulus fixes overall excitability, not pathway-specific gain (Fig.&nbsp;3).
+(ii) Synapse counts come from different detectors, and edge weights are used without per-dataset correction beyond the scale.
+(iii) Signs are predicted from neurotransmitters, and the sign rule agrees with Shiu's signs for 95.6% of FlyWire neurons.
+(iv) Cell-type matching is coarse in places; JO neurons are matched at group level only.
+(v) The comparison is restricted to a brain-like subset of two whole-CNS datasets, so descending and ascending loops through the nerve cord are cut.
+(vi) The sweep used one seed per variant.
+(vii) Null (b) is a weak bar in taste conditions, and F6 was degenerate.
+(viii) The exploratory results (§3.5) were chosen after seeing the data.
+Future work could calibrate per pathway on independent stimuli, test more individual connectomes as they appear, and use functional recordings in BANC- or male-CNS-like animals to decide which model output is right.</p>
+
+<h2>5. Pre-specification, data and code</h2>
+<p>The calibration rule, conditions, criteria and metrics were frozen on 5&nbsp;December 2026 (<code>notes/calibration.md</code>, sha256 recorded in <code>notes/plan_changes.md</code>), before any calibrated cross-connectome run. Amendments 1 and 3 were written before their runs. Amendment 2 is explicitly exploratory. All deviations are logged in <code>notes/plan_changes.md</code>. Code: github.com/brkh1222-byte/fly-connectome-replication (MIT licence; the model was re-implemented from the equations in [1], with no code copied from GPL sources). All compute ran on an 8-core iMac CPU.</p>
+
+<h2>Use of AI tools</h2>
+<p>An AI assistant (Claude, Anthropic) helped write the analysis code, ran the computations under the author's supervision and delegated decisions, and drafted this manuscript at the author's request. The author is responsible for checking and revising the text before any submission.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] Shiu, P. K. et al. A <i>Drosophila</i> computational brain model reveals sensorimotor processing. <i>Nature</i> 634, 210–219 (2024). doi:10.1038/s41586-024-07763-9</p>
+<p>[2] Dorkenwald, S. et al. Neuronal wiring diagram of an adult brain. <i>Nature</i> 634, 124–138 (2024). doi:10.1038/s41586-024-07558-y. Data: Zenodo doi:10.5281/zenodo.10676866.</p>
+<p>[3] Schlegel, P. et al. Whole-brain annotation and multi-connectome cell typing of <i>Drosophila</i>. <i>Nature</i> 634, 139–152 (2024). doi:10.1038/s41586-024-07686-5</p>
+<p>[4] Bates, A. S. et al. Distributed control circuits across a brain-and-cord connectome. <i>Nature</i> 656, 957–970 (2026). doi:10.1038/s41586-026-10735-w. Data: Harvard Dataverse doi:10.7910/DVN/7WTH1N.</p>
+<p>[5] Berg, S. et al. Sexual dimorphism in the complete <i>Drosophila</i> male central nervous system connectome. <i>Cell</i> 189, 5504–5526 (2026). doi:10.1016/j.cell.2026.08.015</p>
+<p>[6] Stimberg, M., Brette, R. &amp; Goodman, D. F. M. Brian 2, an intuitive and efficient neural simulator. <i>eLife</i> 8, e47314 (2019). doi:10.7554/eLife.47314</p>
+<p>[7] [Authors to verify]. Reconstruction differences rival individual differences in the fly compass connectome and break trained circuit models. arXiv:2610.29205 (2026).</p>
+</div>
+</body>
+</html>
