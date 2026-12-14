@@ -326,7 +326,7 @@ An AI assistant (Claude, Anthropic) helped write the analysis code. It ran the c
 
 [8] An, D. How sparse can a fly-brain model be? Connection strength, wiring placement, network state and task jointly determine function-preserving compression of the *Drosophila* connectome. bioRxiv (2026). doi:10.64898/2026.09.19.752860
 
-[9] Chen, W.-Q. & Xi, W. Whole-brain connectomics of *Drosophila* reveals a robust, distributed architecture for the suppression of feeding during escape. bioRxiv (2025). doi:10.64898/2025.12.14.694122 [UNVERIFIED author order: the bioRxiv page lists Chen, Xi; the Crossref record lists Xi first.]
+[9] Chen, W.-Q. & Xi, W. Whole-brain connectomics of *Drosophila* reveals a robust, distributed architecture for the suppression of feeding during escape. bioRxiv (2025). doi:10.64898/2025.12.14.694122
 
 [10] Asis, D. F. Specific, cumulative and reversible odour learning in a whole-brain connectome model of *Drosophila*. arXiv:2611.09930 (2026).
 
@@ -336,9 +336,9 @@ An AI assistant (Claude, Anthropic) helped write the analysis code. It ran the c
 
 [D2] Bates, A. S. et al. Publication version: Distributed control circuits across a brain-and-cord connectome (dataset, version 3.0; BANC v888 files). Harvard Dataverse (2026). doi:10.7910/DVN/7WTH1N. CC BY 4.0.
 
-[D3] Male CNS connectome, version 1.0 (FlyEM, HHMI Janelia, and collaborators). Flat connectome files at gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/; https://male-cns.janelia.org/download/. CC BY (the site links to CC BY 4.0). No dataset DOI was found; cite together with [5]. [UNVERIFIED: preferred dataset citation format]
+[D3] Male CNS connectome, version 1.0 (FlyEM Project Team, HHMI Janelia; Department of Zoology, University of Cambridge; MRC Laboratory of Molecular Biology; Google Research). Released 8 June 2026. Flat connectome files, gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/ (https://male-cns.janelia.org/download/). CC BY 4.0. No dataset DOI exists; the release is described in [5].
 
-[D4] FlyWire cell-type annotations, github.com/flyconnectome/flywire_annotations, commit a83b2776 (accompanying [3]). [UNVERIFIED: the repository has no licence file; cite [3].]
+[D4] FlyWire cell-type annotations, version 3.2.0 (github.com/flyconnectome/flywire_annotations, tag v3.2.0 = commit a83b2776; file supplemental_files/Supplemental_file1_neuron_annotations.tsv). As the repository asks for this version, cite [5], [3], [2], Tastekin, I. et al. The complete gustatory connectome of adult *Drosophila* reveals how taste guides feeding, foraging, and social behavior. *Cell* 189, 5527–5551.e5 (2026). doi:10.1016/j.cell.2026.08.016, and Matsliah, A. et al. Neuronal parts list and wiring diagram for a visual system. *Nature* 634, 166–180 (2024). doi:10.1038/s41586-024-07981-1. The repository has no licence file or licence statement; the first version of these annotations was published as supplementary data of [3] (CC BY 4.0). The file was used as input only and is not redistributed.
 
 [S1] Shiu, P. K. et al. Drosophila_brain_model (code), github.com/philshiu/Drosophila_brain_model, commit 91bdd1e. MIT licence.
 :::

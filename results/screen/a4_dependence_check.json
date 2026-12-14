@@ -1,0 +1,130 @@
+{
+ "status": "POST-HOC (Amendment 4, A4.3), written 2026-12-15 after the screen results were known. Sensitivity check only; the pre-specified Amendment 3 (ii) result is reported unchanged.",
+ "inputs": [
+  "results/screen/screen_agreement.csv",
+  "results/exploratory/screen_type_features.csv"
+ ],
+ "delta": "rho(FlyWire-BANC) - rho(FlyWire-male CNS) per stimulated type; negative = male CNS agrees more",
+ "T0 pre-specified (reproduced)": {
+  "n": 117,
+  "median_delta": -0.1008,
+  "types with delta < 0": "93/117",
+  "Wilcoxon p (two-sided)": 9.958744775922535e-10
+ },
+ "generic-state types (FlyWire >= 2% active)": {
+  "n": 54,
+  "delta IQR": [
+   -0.103,
+   -0.0976
+  ],
+  "delta median": -0.1001,
+  "by modality": {
+   "olfactory": 49,
+   "thermo/hygro": 5
+  }
+ },
+ "main": {
+  "clustering": "generic-state types = 1 cluster (FlyWire >= 2% active)",
+  "n_types": 117,
+  "n_clusters": 64,
+  "largest_cluster_size": 54,
+  "T1 collapsed: median of cluster medians": -0.1863,
+  "T1 collapsed: clusters with BANC lower (delta < 0)": "40/64",
+  "T1 collapsed: Wilcoxon p (two-sided)": 0.000346478516806577,
+  "T1 collapsed: exact sign test p (two-sided)": 0.05994118956699923,
+  "T2 cluster sign-flip: observed type-level median delta": -0.1008,
+  "T2 cluster sign-flip: p (two-sided, 100000 flips)": 0.0019199808001919981,
+  "T3 cluster bootstrap 95% CI, type-level median (10000)": [
+   -0.249,
+   -0.051
+  ],
+  "T3 cluster bootstrap 95% CI, median of cluster medians (10000)": [
+   -0.266,
+   -0.0445
+  ]
+ },
+ "threshold sensitivity": [
+  {
+   "clustering": "generic threshold 1%",
+   "n_types": 117,
+   "n_clusters": 63,
+   "largest_cluster_size": 55,
+   "T1 collapsed: median of cluster medians": -0.1859,
+   "T1 collapsed: clusters with BANC lower (delta < 0)": "39/63",
+   "T1 collapsed: Wilcoxon p (two-sided)": 0.0005740447287309682,
+   "T1 collapsed: exact sign test p (two-sided)": 0.07692583360960925,
+   "T2 cluster sign-flip: observed type-level median delta": -0.1008,
+   "T2 cluster sign-flip: p (two-sided, 100000 flips)": 0.0029299707002929973,
+   "T3 cluster bootstrap 95% CI, type-level median (10000)": [
+    -0.2448,
+    -0.0446
+   ],
+   "T3 cluster bootstrap 95% CI, median of cluster medians (10000)": [
+    -0.2562,
+    -0.0445
+   ]
+  },
+  {
+   "clustering": "generic threshold 3%",
+   "n_types": 117,
+   "n_clusters": 64,
+   "largest_cluster_size": 54,
+   "T1 collapsed: median of cluster medians": -0.1863,
+   "T1 collapsed: clusters with BANC lower (delta < 0)": "40/64",
+   "T1 collapsed: Wilcoxon p (two-sided)": 0.000346478516806577,
+   "T1 collapsed: exact sign test p (two-sided)": 0.05994118956699923,
+   "T2 cluster sign-flip: observed type-level median delta": -0.1008,
+   "T2 cluster sign-flip: p (two-sided, 100000 flips)": 0.001869981300186998,
+   "T3 cluster bootstrap 95% CI, type-level median (10000)": [
+    -0.2505,
+    -0.0509
+   ],
+   "T3 cluster bootstrap 95% CI, median of cluster medians (10000)": [
+    -0.2702,
+    -0.021
+   ]
+  }
+ ],
+ "without calibration types (as Amendment 3 (iii))": {
+  "clustering": "generic = 1 cluster; ORN_DM6/ORN_VA1v removed",
+  "n_types": 115,
+  "n_clusters": 64,
+  "largest_cluster_size": 52,
+  "T1 collapsed: median of cluster medians": -0.1863,
+  "T1 collapsed: clusters with BANC lower (delta < 0)": "40/64",
+  "T1 collapsed: Wilcoxon p (two-sided)": 0.000346478516806577,
+  "T1 collapsed: exact sign test p (two-sided)": 0.05994118956699923,
+  "T2 cluster sign-flip: observed type-level median delta": -0.1006,
+  "T2 cluster sign-flip: p (two-sided, 100000 flips)": 0.001839981600183998,
+  "T3 cluster bootstrap 95% CI, type-level median (10000)": [
+   -0.2505,
+   -0.0509
+  ],
+  "T3 cluster bootstrap 95% CI, median of cluster medians (10000)": [
+   -0.2702,
+   -0.0275
+  ]
+ },
+ "T4 modality clustering (most conservative)": {
+  "modality medians": {
+   "gustatory": -0.1511,
+   "mechanosensory": -0.3604,
+   "olfactory": -0.1004,
+   "thermo/hygro": -0.0919,
+   "unknown": -0.3862,
+   "visual": -1.1998
+  },
+  "modality sizes": {
+   "olfactory": 53,
+   "gustatory": 33,
+   "mechanosensory": 15,
+   "unknown": 8,
+   "thermo/hygro": 7,
+   "visual": 1
+  },
+  "modalities with delta < 0": "6/6",
+  "exact sign-flip p (two-sided, mean of modality medians, 2^6 patterns)": 0.03125,
+  "note": "smallest possible p with 6 clusters is 2/64 = 0.031"
+ },
+ "caveat": "Only near-duplicates that are visible in the committed files (the generic-state group) are handled. Smaller groups of similar responses among the 63 specific types cannot be identified, because the per-type rate vectors (results/screen/<dataset>/*.parquet) are not in git and are not on this machine."
+}

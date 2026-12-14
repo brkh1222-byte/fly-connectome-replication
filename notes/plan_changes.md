@@ -261,3 +261,52 @@ Every change to TASKS.md or PROPOSAL.md (or to the plan they describe) is listed
       - (e) `paper/notes.md` §4 lists `results/sweep/input_fraction_thr5_noise1_seed0/` as a smoke-test leftover. It is now a full 30-trial variant (`DONE.json` 2026-12-08 22:42).
       - (f) Amendment 3's cost estimate says "nice 15"; the scripts used `nice -n 10`. This was not changed, because calibration.md is frozen.
       - (g) The A3.2 "runaway" flag (> 5% active) never triggered, but 54 types sit at about 3.5% (see "Generic state" above).
+
+41. **Amendment 4 (2026-12-15): fix the sweep calibration; post-hoc checks; citations; housekeeping.** Done by the AI assistant at the student's request (coordinator task). No connectome simulation was run on this machine. Only the frozen file's *appended* Amendment 4 section is new; no existing line of `notes/calibration.md` was changed.
+    - **Amendment 4 appended to `notes/calibration.md`.** It was written after the sweep, null (b) and screen results were known, before any A4 run, and says so.
+      - **sha256 of notes/calibration.md after Amendment 4: `35907efd32a9934733b56cfda7d981ea77c585ec142ca9f076aafdc0f3388363`.** The part before the Amendment 4 header still hashes to the Amendment 3 value `ab86b96d…`; all earlier hashes can be re-checked the same way (`scripts/imac_a4_run.sh` does). Local copy: `data/calibration_amendment4_2026-12-15.md` (git-ignored).
+    - **A4.1 diagnosis** (`src/a4_diagnose_calibration.py` → `results/sweep/a4_calibration_diagnosis.{csv,json}`), from the stored search traces:
+      - the input-fraction misses (FlyWire 11/12, male CNS 10/12) used all 12 steps and narrowed to a 0.15% bracket;
+      - across that bracket the R1 response jumps ×2.4–2.6 (medians), across the whole ±10% band. So the search range and step count were not the cause; the response is near-discontinuous;
+      - the old code then used the closest point, on either side of the jump. 4 FlyWire traces are non-monotone. The 2 male CNS "matches" are knife-edge;
+      - count calibrations: 36/36 matched, but none has a stored point within 2%, so smoothness is unchecked;
+      - null (b): 8/100 BANC unmatched (6 jump, 2 step cap) and 18 BANC + 1 male CNS knife-edge;
+      - the frozen plan required D to rise smoothly and stay below runaway, otherwise rule C; the sweep code never checked this.
+    - **A4.2 (pre-specified, to run on the iMac).**
+      - New `src/calib_a4.py`: rule D with validity checks (±2% scale must stay within ±25% of the target, rising, below 5% runaway). If D is not valid for every dataset of a variant, all three datasets use rule C = s\*/s\*_ref (runaway onset by bisection; s\*_ref measured on frozen FlyWire). Rule A is the flagged last resort. It has a self-test.
+      - Re-run of the 12 input-fraction variants × 3 datasets × 7 conditions × 30 trials into `results/sweep_a4/`.
+      - R1-only check of the 36 count scales (`--verify_scales_from results/sweep`), which also tests reproducibility (frozen FlyWire must give 5,024 ± 2%).
+      - Pre-specified summaries (1)–(5) in `src/a4_report.py` → `a4_report.json` and `results/figures/fig7_sweep_a4.png`.
+    - **`src/sweep.py` changes:**
+      - `--calibration {v1,a4}`; `--out`. a4 refuses to write into `results/sweep`;
+      - summary tables are rebuilt from all finished variants in `--out` (no more overwriting);
+      - per-dataset checkpoints with atomic writes;
+      - per-neuron rates in `results_local/sweep_a4_rates/` (new `.gitignore` entry `results_local/`, with a README inside);
+      - `--verify_scales_from`; `--evaluate_only`.
+
+      v1 behaviour is unchanged: `--evaluate_only` on a copy of `results/sweep` reproduced both summary CSVs byte-for-byte.
+    - **Data check before simulating** (`src/a4_verify_data.py`): the rebuilt `dataset_summary.csv`, the 127 × 3 screen type counts, the R1 set sizes and the first sweep's stimulus-set sizes must all match.
+    - **`scripts/imac_a4_run.sh`** (`--check`, `--smoke`, `--start`, `--status`, `--stop`, `--run`): venv → hash checks → download (Zenodo, Janelia GCS, Harvard Dataverse via `src/get_*.py`) → standardise/match + verify → count check → A4 sweep → report. It runs under `nohup caffeinate -i nice -n 10` with 6 threads and is resumable at every step. Student guide: `notes/imac_run_instructions.md`.
+      - Tested here: `--smoke` PASS (synthetic 2,000-neuron networks; both the rule-D and the rule-C path; count-check path; report; kill-and-resume mid-variant).
+      - `--check`: venv, hashes and all three sources reachable (sizes listed, nothing downloaded).
+      - Not tested here: the real download and the real-data run (no data on this MacBook, by instruction).
+      - Estimate: about 14–33 h in total.
+    - **A4.3 POST-HOC screen dependence check** (`src/a4_dependence_check.py` → `results/screen/a4_dependence_check.json`), with the 54 generic-state types as one cluster:
+      - collapsed n = 64: median −0.186, Wilcoxon p = 3.5 × 10⁻⁴; sign test 40/64, p = 0.060;
+      - cluster sign-flip of the pre-specified median: p = 0.0019;
+      - cluster-bootstrap CI [−0.249, −0.051];
+      - modality clusters: 6/6 negative, p = 0.031;
+      - 1%/3% thresholds and without the calibration types: similar.
+    - **A4.4 POST-HOC null (b) sensitivity** (`results/xconn/a4_null_b_matched_only.csv`): no verdict changes without the unmatched or knife-edge shuffles. Found on the way: `null_b_rescaled.csv` includes seeds 1–2 of the round-3 test (102 rows for 4 conditions). The paper's p-values correspond to seeds 1001–1100 (correct).
+    - **Citations resolved** (`notes/citation_check.md`; `paper/numbers_provenance.md` §D addendum; only [9], [D3], [D4] edited in `paper/draft_paper_ai.md`; HTML/PDF not re-rendered):
+      - [9]: keep Chen, Xi (the preprint byline). Crossref and the bioRxiv API list Xi first, from the submission metadata.
+      - [D3]: no dataset DOI or "how to cite" exists. Cite Berg 2026 plus a versioned data entry (released 8 Jun 2026, bucket path, CC BY 4.0).
+      - [D4]: the pinned commit is v3.2.0. Its README asks to cite Berg, Schlegel, Tastekin 2026, Matsliah 2024 and Dorkenwald. The repository has no licence; the first version is CC BY 4.0 as part of Schlegel 2024.
+    - **Paper text** for the LaTeX agent: `paper/a4_text_for_paper.md` (Methods/Results/Limitations, status-table row, citation fixes, dependence numbers; `[A4: …]` placeholders for the iMac results).
+    - **Housekeeping (item 40 d–f, b, c)**, recorded as appended corrections. Nothing was rewritten:
+      - `paper/notes.md` §6: CLAUDE.md has no H100; `input_fraction_thr5_noise1_seed0` is a full variant; baseline ×0.7551/×0.4729; 44 min only for the first 8 variants;
+      - `notes/calibration.md` A4.5: nice 10, not 15; the baseline scales;
+      - `notes/next_steps.md`: update section;
+      - `TASKS.md`: new T4.5;
+      - `notes/methods_explained.md` §8.
+    - **Correction to item 35:** "about 44 min per variant" applied to the first 8 variants only; the last 16 took 1.8–2.0 h each (item 40b).

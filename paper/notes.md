@@ -179,3 +179,21 @@ These are raw result bullets for the student to work from. **The student writes 
 - Not explained by type-match quality: types matched within ×1.5 in both datasets (n = 59) give median Δρ −0.100, p = 6.1 × 10⁻⁵. Median Δρ is negative in every modality.
 - BANC left-side gap as the explanation: **inconclusive.** The gap is mainly in gustatory and mechanosensory types; olfactory types are left/right balanced. A stronger left deficit goes with a *less* negative Δρ (Spearman −0.20, p = 0.04).
 - Sweep: the male CNS agrees with FlyWire more than BANC does in sugar (23/24 variants) and grooming (20–24/24). BANC agrees more in sugar+bitter and sugar+Ir94e (23–24/24). So RQ3 depends on the condition.
+
+## 6. Corrections and Amendment 4 (2026-12-15; plan_changes item 41). The bullets above are kept as written.
+- **§5 correction:** "CLAUDE.md still says 'remote H100'" is out of date. The current CLAUDE.md already says there is no H100 (checked 2026-12-15). Nothing for the student to change there. Also in §5: TASKS T4.1–T4.3 were ticked on 2026-12-15 (PC 39–40).
+- **§4 correction:** `results/sweep/input_fraction_thr5_noise1_seed0/` is **not** a smoke-test leftover. It is one of the 24 full sweep variants (30 trials, `DONE.json` 2026-12-08 22:42). The only smoke-test leftovers are `results/xconn/t32/smoke/` and `results/xconn/*smoke_exact*`.
+- **Sweep baseline:** the count/thr1/noise0 variant is close to, but not identical with, the frozen primary run. Its own rule-D bisection gave BANC ×0.7551 and male CNS ×0.4729 (frozen ×0.751 / ×0.478). Example differences: BANC P6 1.32 vs 1.23 Hz; male CNS P5 99.9/70.1 vs 100.6/71.1 Hz. FlyWire is identical (PC 40c).
+- **Speed:** "about 44 min per variant" (PC 35) held only for the first 8 sweep variants. The last 16 took 1.8–2.0 h each (PC 40b).
+- **nice level:** Amendment 3 says "nice 15"; the scripts ran at `nice -n 10` (corrected of record in calibration.md A4.5).
+- **§2c, calibration (Amendment 4 diagnosis, `results/sweep/a4_calibration_diagnosis.json`):** the input-fraction misses are not a search-range or step-count problem. The R1 response jumps by ×2.4–2.6 within a 0.15% change of scale, across the whole ±10% band. The 2 male CNS "matches" are knife-edge. "All count variants and all BANC variants converged" is true, but no stored search point lies within 2% of the chosen scale, so smoothness there is unchecked. A4 checks the 36 count scales on the iMac.
+- **§2c, status:** the input-fraction rows of the first sweep are now "calibration invalid (Amendment 4)". Do not use them for claims about normalisation until the A4 re-run (`results/sweep_a4/`) is done.
+- **Null (b), post-hoc (A4.4):** dropping the 8 unmatched (and also the 18 knife-edge) BANC shuffles changes no verdict (jo_all p 0.21 → 0.18 → 0.17; jo_ce 0.39 → 0.35 → 0.31). The committed `null_b_rescaled.csv` also holds seeds 1–2 of the round-3 test (102 rows for 4 conditions). The reported p-values use seeds 1001–1100 only, as Amendment 1 specifies; they are correct.
+- **Screen, post-hoc dependence check (A4.3, `results/screen/a4_dependence_check.json`):**
+  - with the 54 generic-state types as one cluster (64 clusters): median of cluster medians −0.186, Wilcoxon p = 3.5 × 10⁻⁴, but only 40/64 negative (sign test p = 0.060);
+  - cluster sign-flip test of the pre-specified median (−0.101): p = 0.0019;
+  - cluster-bootstrap 95% CI [−0.249, −0.051];
+  - modality clusters: 6/6 negative, p = 0.031 (minimum possible).
+
+  So: the same direction, moderate evidence, not p = 10⁻⁹.
+- **Citations:** [9], [D3] and [D4] are resolved (`notes/citation_check.md`). [D4] now also needs Tastekin et al. 2026 and Matsliah et al. 2024, which the annotation repository (v3.2.0) asks users to cite.

@@ -59,3 +59,9 @@ All numbers come from the committed `info.json`, `DONE`, `DONE.json` and `result
 ## Analyses that need no simulation (can be done any time)
 - Report the screen RQ3 test both ways: as pre-specified (n = 117) and with the 54 generic-state types counted once (exploratory, plan_changes item 39).
 - A bootstrap CI for the frozen 7-condition agreement is **not** possible from the committed files: it needs the per-neuron rate files, which are missing (problem 1 above).
+
+## Update 2026-12-15 (plan_changes item 41)
+- Problem 2 above is fixed for `sweep.py`: `--out` sets the output folder, and the summary tables are rebuilt from all finished variants in that folder, so they can no longer be overwritten by a later call with fewer variants. Per-neuron rates of new runs go to `results_local/` (git-ignored, clearly named; back it up). `screen.py` still has no `--out`/`--seed_offset`; add them before run 1 or run 4 below.
+- Problem 1 (missing data) is handled by `scripts/imac_a4_run.sh` steps 3–4: download from the allowed sources, then a strict check against the committed summaries (`src/a4_verify_data.py`).
+- **New, first in line:** the Amendment-4 re-run of the 12 input-fraction sweep variants (about 14–33 h on the iMac; `notes/imac_run_instructions.md`). Runs 2 and 3 below (multi-seed sweeps) should wait for it. Any multi-seed sweep must use `--calibration a4`.
+- The analysis "screen RQ3 test with the 54 generic-state types counted once" (listed under "Analyses that need no simulation") is done: `results/screen/a4_dependence_check.json` (Amendment 4, A4.3, post-hoc).

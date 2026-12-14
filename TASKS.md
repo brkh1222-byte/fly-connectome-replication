@@ -50,6 +50,8 @@ Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md
 - [x] **T4.4** Make the figures.
   *Done 2026-12-06 (CPU data):* `results/figures/fig1`–`fig4` via `src/make_figures.py`. Re-make them after the CPU heavy runs finish.
   *2026-12-15:* re-made from the final data. fig1–fig4 came out byte-identical to the committed versions (the follow-up job had already re-made them on 2026-12-10). Added fig5_screen_rq3.png (T4.3 screen, RQ3) and fig6_sweep.png (T4.1 pass counts). fig2 and fig4 are now redrawn from their saved CSVs when the git-ignored rate/connectome files are absent.
+- [ ] **T4.5** Amendment 4 (`notes/calibration.md`, 2026-12-15): re-run the 12 input-fraction sweep variants with validity-checked calibration, and check the 36 count calibrations.
+  *Prepared 2026-12-15:* code, smoke test and iMac script are ready (`scripts/imac_a4_run.sh`, `notes/imac_run_instructions.md`). The post-hoc parts A4.3 (screen dependence check) and A4.4 (null (b) sensitivity) are done. **To do: the student runs it on the iMac (about 14–33 h).**
 
 ## Phase 5: Write-up
 - [x] **T5.1** Write `paper/notes.md` with bullet results.
