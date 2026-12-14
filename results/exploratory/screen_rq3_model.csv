@@ -1,0 +1,8 @@
+term,coef,ci_lo,ci_hi,n
+intercept,-0.1549,-0.2115,-0.102,117
+mis_diff,-0.073,-0.1605,0.0132,117
+neval_diff,-0.0861,-0.2811,0.0329,117
+(with lr_out) intercept,-0.1667,-0.2201,-0.1119,108
+(with lr_out) mis_diff,-0.0824,-0.1788,0.023,108
+(with lr_out) neval_diff,-0.058,-0.2465,0.0502,108
+(with lr_out) lr_out,-0.0457,-0.1164,0.0304,108

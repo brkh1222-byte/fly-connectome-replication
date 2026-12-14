@@ -165,3 +165,11 @@ These are raw result bullets for the student to work from. **The student writes 
 - Done on CPU since 2026-12-07 (no H100): null (b) 100 shuffles, F6 null 100 shuffles, T4.1 sweep, T4.3 screen (sections 1, 2, 2b, 2c). CUDA validation dropped (PC 33).
 - Bootstrap confidence intervals for the RQ3 difference.
 - TASKS T4.1–T4.3 still show as open and should be ticked. CLAUDE.md still says "remote H100" (PC 33; the student should update it).
+
+## 3b. EXPLORATORY post-hoc analyses (2026-12-15; PC 39; `results/exploratory/`; hypothesis-generating only)
+- Figures: fig5 (`fig5_screen_rq3.png`, T4.3 screen RQ3) and fig6 (`fig6_sweep.png`, T4.1 pass counts). Their left panel and fig6 show planned results; fig5's right panel is exploratory.
+- **Screen "generic state":** 54/117 paired types (49 olfactory, 5 thermo/hygro) put FlyWire in nearly the same state, with about 3.5% of neurons active (the R1 calibration level). They give nearly identical Δρ (IQR −0.103 to −0.098). The pre-specified Wilcoxon (n = 117, p = 1.0 × 10⁻⁹) counts them as 54 independent types.
+- Specific-response types only (n = 63): median Δρ −0.187, male CNS higher in 62%, Wilcoxon p = 4.0 × 10⁻⁴, bootstrap 95% CI of the median [−0.287, 0.003]. The male CNS > BANC direction holds, but the evidence is weaker than the pre-specified p suggests.
+- Not explained by type-match quality: types matched within ×1.5 in both datasets (n = 59) give median Δρ −0.100, p = 6.1 × 10⁻⁵. Median Δρ is negative in every modality.
+- BANC left-side gap as the explanation: **inconclusive.** The gap is mainly in gustatory and mechanosensory types; olfactory types are left/right balanced. A stronger left deficit goes with a *less* negative Δρ (Spearman −0.20, p = 0.04).
+- Sweep: the male CNS agrees with FlyWire more than BANC does in sugar (23/24 variants) and grooming (20–24/24). BANC agrees more in sugar+bitter and sugar+Ir94e (23–24/24). So RQ3 depends on the condition.

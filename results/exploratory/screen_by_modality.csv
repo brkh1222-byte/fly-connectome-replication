@@ -1,0 +1,7 @@
+modality,n_types,n_paired,median_rho_banc,median_rho_mcns,beat_null_a_banc,beat_null_a_mcns,median_delta,frac_mcns_higher,wilcoxon_p
+gustatory,36,33,0.297,0.453,16/33,24/33,-0.151,0.606,0.03701
+mechanosensory,19,15,0.187,0.476,6/15,15/18,-0.36,0.667,0.04126
+olfactory,53,53,0.36,0.461,50/53,51/53,-0.1,0.943,4.487e-09
+thermo/hygro,7,7,0.366,0.465,7/7,7/7,-0.092,0.714,0.07812
+unknown,9,8,0.14,0.529,1/8,7/8,-0.386,0.875,0.01562
+visual,3,1,-0.816,0.142,0/1,0/3,-1.2,1,

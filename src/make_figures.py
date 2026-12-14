@@ -17,6 +17,14 @@ Figures
    EXPLORATORY scan, 10 trials.
 4. fig4_banc_grn_completeness.png: BANC labellar GRNs left vs right, output synapses per neuron and
    cable length per type, with FlyWire's output for reference.
+5. fig5_screen_rq3.png: T4.3 screen. Left: per-type rho FW-BANC vs FW-male CNS (paired; identity line) with the
+   pre-specified Wilcoxon result. Right (EXPLORATORY): the paired difference split by FlyWire cell class
+   (needs results/exploratory/screen_type_features.csv from src/explore_posthoc.py).
+6. fig6_sweep.png: T4.1 sweep. Passes / testable variants per prediction x dataset over the 24 variants,
+   also split by normalisation.
+
+Git-ignored inputs (per-neuron rate files, connectome files) may be absent. fig2 and fig4 are then redrawn from
+the summary CSVs saved next to them (fig2_data.csv, fig4_data.csv) by the last full run.
 
 Usage: python src/make_figures.py
 """
@@ -106,18 +114,31 @@ def fig1():
 
 
 def fig2():
-    prim = load("primary_n30")
-    fw = pd.read_parquet(X / "t32/primary_n30/rates_flywire.parquet")
-    sc = type_superclass()
     conds = ["sugar", "water", "sugar+bitter", "sugar+ir94e", "jo_all", "jo_ce", "jo_f"]
+    rates = X / "t32/primary_n30/rates_flywire.parquet"
+    saved = None
+    if not rates.exists():
+        # The per-neuron rate files are git-ignored and may be absent. Then the figure is redrawn from the
+        # null-(a) summary that the last full run saved (fig2_data.csv); the numbers are the same.
+        saved = pd.read_csv(FIG / "fig2_data.csv").set_index(["pair", "condition"])
+        print("fig2: rate files absent; redrawing from fig2_data.csv", flush=True)
+    else:
+        prim = load("primary_n30")
+        fw = pd.read_parquet(rates)
+        sc = type_superclass()
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
     rows = []
     for ax, other in zip(axes, ["banc", "male_cns"]):
-        od = pd.read_parquet(X / f"t32/primary_n30/rates_{other}.parquet")
+        if saved is None:
+            od = pd.read_parquet(X / f"t32/primary_n30/rates_{other}.parquet")
         for i, c in enumerate(conds):
-            o_rho, _, nr, _ = label_perm_null(fw, prim, "flywire", od, prim, other, c, sc, return_samples=True)
-            q5, q50, q95 = np.nanpercentile(nr, [5, 50, 95])
-            p = (1 + (nr[~np.isnan(nr)] >= o_rho).sum()) / (1 + (~np.isnan(nr)).sum())
+            if saved is None:
+                o_rho, _, nr, _ = label_perm_null(fw, prim, "flywire", od, prim, other, c, sc, return_samples=True)
+                q5, q50, q95 = np.nanpercentile(nr, [5, 50, 95])
+                p = (1 + (nr[~np.isnan(nr)] >= o_rho).sum()) / (1 + (~np.isnan(nr)).sum())
+            else:
+                r = saved.loc[(other, c)]
+                o_rho, q5, q50, q95, p = r.observed, r.null_q5, r.null_q50, r.null_q95, r.p
             rows.append(dict(pair=other, condition=c, observed=o_rho, null_q5=q5, null_q50=q50, null_q95=q95, p=p))
             ax.plot([i, i], [q5, q95], color="#9c9c9c", lw=6, solid_capstyle="butt")
             ax.plot([i - 0.18, i + 0.18], [q50, q50], color=INK2, lw=1.5)
@@ -134,7 +155,8 @@ def fig2():
     fig.tight_layout()
     fig.savefig(FIG / "fig2_agreement_vs_null_a.png", dpi=200)
     plt.close(fig)
-    pd.DataFrame(rows).to_csv(FIG / "fig2_data.csv", index=False)
+    if saved is None:
+        pd.DataFrame(rows).to_csv(FIG / "fig2_data.csv", index=False)
 
 
 def fig3():
@@ -185,6 +207,19 @@ def fig3():
 
 def fig4():
     types = ["LB3a", "LB3b", "LB3c", "LB3d", "LB4b", "LB1a", "LB1b", "LB1c", "LB1d", "LB1e"]
+    need = [ROOT / "data/raw/banc/banc_888_meta.feather"] + [ROOT / f"data/std/{d}/{f}.parquet" for d in
+                                                              ("flywire", "banc") for f in ("neurons", "edges", "canonical_types")]
+    if all(p.exists() for p in need):
+        b, f = fig4_data(types)
+    else:
+        # connectome files are git-ignored; redraw from the per-type summary saved by the last full run
+        print("fig4: connectome files absent; redrawing from fig4_data.csv", flush=True)
+        d = pd.read_csv(FIG / "fig4_data.csv", index_col=[0, 1, 2])
+        b, f = d.loc["banc"], d.loc["flywire"][["out", "n"]]
+    fig4_draw(types, b, f)
+
+
+def fig4_data(types):
     meta = pd.read_feather(ROOT / "data/raw/banc/banc_888_meta.feather")
     meta["id"] = pd.to_numeric(meta["root_id"], errors="coerce").astype("Int64")
     meta = meta.drop_duplicates("id").set_index("id")
@@ -205,6 +240,10 @@ def fig4():
                                                              issue=("issue", "mean"), n=("id", "size"))
     f = res["flywire"].groupby(["canonical_type", "side"]).agg(out=("out", "mean"), n=("id", "size"))
     pd.concat({"banc": b, "flywire": f}).to_csv(FIG / "fig4_data.csv")
+    return b, f
+
+
+def fig4_draw(types, b, f):
     x = np.arange(len(types))
     w = 0.38
     fig, axes = plt.subplots(2, 1, figsize=(9, 5.6), sharex=True)
@@ -242,9 +281,134 @@ def fig4():
     plt.close(fig)
 
 
+def fig5():
+    """T4.3 screen, RQ3: per-type rho FW-BANC vs FW-male CNS, paired, with the pre-specified Wilcoxon test (A3.2 (ii))."""
+    scr = ROOT / "results/screen"
+    s = pd.read_csv(scr / "screen_agreement.csv")
+    summ = json.loads((scr / "screen_summary.json").read_text())
+    ev = s[(~s.no_response) & (~s.runaway) & s.spearman.notna()]
+    w = ev.pivot(index="type", columns="pair", values="spearman").dropna()
+    w.columns = ["banc", "male_cns"] if list(w.columns) == ["flywire-banc", "flywire-male_cns"] else w.columns
+    d = w["banc"] - w["male_cns"]
+    feat = ROOT / "results/exploratory/screen_type_features.csv"  # written by src/explore_posthoc.py
+    mod = pd.read_csv(feat, index_col=0)["modality"] if feat.exists() else None
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.0), gridspec_kw=dict(width_ratios=[1, 1.15], wspace=0.45))
+    ax = axes[0]
+    ax.plot([-1, 1], [-1, 1], color=INK2, lw=1, ls=(0, (3, 2)), zorder=1)
+    gen = None
+    if feat.exists():
+        gen = pd.read_csv(feat, index_col=0)["generic_state"].reindex(w.index).fillna(False).astype(bool)
+    if gen is None:
+        ax.scatter(w["banc"], w["male_cns"], s=22, color=COL["male_cns"], edgecolor="white", lw=0.8, zorder=3)
+    else:
+        ax.scatter(w.loc[~gen, "banc"], w.loc[~gen, "male_cns"], s=22, color=COL["male_cns"], edgecolor="white",
+                   lw=0.8, zorder=3, label=f"specific response ({int((~gen).sum())} types)")
+        ax.scatter(w.loc[gen, "banc"], w.loc[gen, "male_cns"], s=30, facecolor="none", edgecolor=INK, lw=0.9,
+                   zorder=4, label=f"generic ~3.5%-active state ({int(gen.sum())} types;\nexploratory label, see "
+                                   "notes/methods_explained.md)")
+        ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.07), frameon=False, fontsize=6.5)
+    ax.set_xlim(-1, 1)
+    ax.set_ylim(-1, 1)
+    ax.set_aspect("equal")
+    ax.grid(color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Spearman rho, FlyWire vs BANC")
+    ax.set_ylabel("Spearman rho, FlyWire vs male CNS")
+    ax.text(-0.95, 0.93, "above the line:\nmale CNS agrees more", fontsize=7.5, color=INK, va="top")
+    ax.text(0.95, -0.40, "below the line:\nBANC agrees more", fontsize=7.5, color=INK, ha="right", va="top")
+    for t in d.abs().sort_values(ascending=False).index[:3]:
+        ax.annotate(t, (w.loc[t, "banc"], w.loc[t, "male_cns"]), xytext=(4, -9), textcoords="offset points",
+                    fontsize=7, color=INK2)
+    n = summ["(ii) all evaluable types: n paired"]
+    ax.set_title(f"PRE-SPECIFIED (Amendment 3, A3.2 ii): {n} types evaluable in both pairs;\n"
+                 f"median rho(FW-BANC) - rho(FW-male CNS) = "
+                 f"{summ['(ii) all evaluable types: median rho(FW-BANC) - rho(FW-maleCNS)']:+.3f}, Wilcoxon two-sided\n"
+                 f"p = {summ['(ii) all evaluable types: Wilcoxon p (two-sided)']:.1e}; "
+                 f"{(d < 0).sum()}/{len(d)} types above the line", fontsize=8, color=INK, loc="left")
+    ax = axes[1]
+    if mod is not None:
+        m = mod.reindex(d.index).fillna("unknown")
+        order = m.value_counts().index.tolist()
+        rng = np.random.default_rng(0)
+        for i, g in enumerate(order):
+            v = d[m == g]
+            ax.scatter(v.to_numpy(), i + rng.uniform(-0.18, 0.18, len(v)), s=16, color=COL["banc"], edgecolor="white",
+                       lw=0.6, zorder=3)
+            ax.plot([v.median()] * 2, [i - 0.3, i + 0.3], color=INK, lw=2, zorder=4)
+            ax.text(1.02, i, f"n={len(v)}, median {v.median():+.2f}", fontsize=7, color=INK, va="center",
+                    transform=ax.get_yaxis_transform())
+        ax.set_yticks(range(len(order)))
+        ax.set_yticklabels(order)
+        ax.set_ylim(len(order) - 0.5, -0.5)
+        ax.axvline(0, color=INK2, lw=1)
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.set_xlabel("rho(FW-BANC) - rho(FW-male CNS) per type\n(left of 0: male CNS agrees more; tick = median)")
+        ax.set_title("EXPLORATORY (post-hoc, 2026-12-15):\nthe same paired differences split by FlyWire cell class",
+                     fontsize=8, color=INK, loc="left")
+    else:
+        ax.axis("off")
+    fig.suptitle("T4.3 stimulation screen (127 matched sensory types, 100 Hz, 10 trials, frozen scales)",
+                 fontsize=9, x=0.01, ha="left", color=INK)
+    fig.subplots_adjust(left=0.08, right=0.86, top=0.80, bottom=0.14, wspace=0.45)
+    fig.savefig(FIG / "fig5_screen_rq3.png", dpi=200)
+    plt.close(fig)
+
+
+def fig6():
+    """T4.1 sweep: passes per prediction x dataset across the 24 variants (single seed per variant)."""
+    r = pd.read_csv(ROOT / "results/sweep/summary_replication.csv")
+    r["norm"] = np.where(r.scales.str.startswith("input_fraction"), "input_fraction", "count")
+    preds = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+    desc = r.drop_duplicates("prediction").set_index("prediction")["description"]
+    cols = []
+    for ds in ["flywire", "banc", "male_cns"]:
+        for norm, lab in (("all", "all 24"), ("count", "count"), ("input_fraction", "input\nfraction")):
+            cols.append((ds, norm, lab))
+    blues = matplotlib.colors.LinearSegmentedColormap.from_list(
+        "seqblue", ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"])
+    fig, ax = plt.subplots(figsize=(10.5, 4.9))
+    gap = 0.35
+    for j, (ds, norm, lab) in enumerate(cols):
+        x = j + gap * (j // 3)
+        g = r[r.dataset == ds] if norm == "all" else r[(r.dataset == ds) & (r.norm == norm)]
+        for i, p in enumerate(preds):
+            h = g[g.prediction == p]
+            n_test = int((h.result != "not testable").sum())
+            n_pass = int((h.result == "pass").sum())
+            if n_test == 0:
+                ax.add_patch(plt.Rectangle((x + 0.03, i + 0.03), 0.94, 0.94, color=NT_BG, lw=0))
+                ax.text(x + 0.5, i + 0.5, f"not\ntestable", ha="center", va="center", fontsize=6.5, color=INK2)
+                continue
+            frac = n_pass / n_test
+            ax.add_patch(plt.Rectangle((x + 0.03, i + 0.03), 0.94, 0.94, color=blues(frac), lw=0))
+            txt = f"{n_pass}/{n_test}"
+            ax.text(x + 0.5, i + 0.5, txt, ha="center", va="center", fontsize=8,
+                    color="white" if frac > 0.55 else INK, weight="bold" if norm == "all" else "normal")
+        ax.text(x + 0.5, -0.12, lab, ha="center", va="bottom", fontsize=7.5, color=INK)
+        if norm == "all":
+            ax.text(x + 1.5, -0.75, NAME[ds], ha="center", va="bottom", fontsize=9, color=INK, weight="bold")
+    ax.set_xlim(0, len(cols) + gap * 2)
+    ax.set_ylim(len(preds), -1.05)
+    ax.set_yticks([i + 0.5 for i in range(len(preds))])
+    ax.set_yticklabels([f"{p}  {desc.get(p, '')}" for p in preds], fontsize=8, color=INK)
+    ax.set_xticks([])
+    for sp_ in ax.spines.values():
+        sp_.set_visible(False)
+    ax.tick_params(length=0)
+    fig.suptitle("T4.1 robustness sweep: passes / testable variants per prediction. 24 variants = normalisation "
+                 "{count, input fraction}\nx synapse threshold {1, 3, 5} x edge noise {none, 3 Poisson draws}, each "
+                 "re-calibrated with rule D; ONE simulation seed per variant, 30 trials.\nDarker blue = larger pass "
+                 "fraction; gray = never testable (P3/P4 need sugar-evoked MN9; P7 needs P6 to pass)",
+                 fontsize=8.5, x=0.01, ha="left", color=INK)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig6_sweep.png", dpi=200)
+    plt.close(fig)
+
+
 def main() -> int:
     FIG.mkdir(parents=True, exist_ok=True)
-    for fn in (fig1, fig2, fig3, fig4):
+    for fn in (fig1, fig2, fig3, fig4, fig5, fig6):
         fn()
         print("done", fn.__name__, flush=True)
     return 0
