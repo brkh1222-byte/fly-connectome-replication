@@ -1,0 +1,57 @@
+pair,condition,shuffles,n_shuffles,n_rho_defined,observed_rho,null_rho_max,p_one_sided
+flywire-banc,jo_all,all 100 shuffles (seeds 1001-1100),100,100,0.0527,0.0745,0.2079
+flywire-banc,jo_all,R1-matched shuffles only,92,92,0.0527,0.0695,0.1828
+flywire-banc,jo_all,matched and not knife-edge,74,74,0.0527,0.0695,0.1733
+flywire-banc,jo_all,as committed table (incl. seeds 1-2 where present),102,102,0.0527,0.0745,0.2039
+flywire-banc,jo_ce,all 100 shuffles (seeds 1001-1100),100,100,0.0038,0.0486,0.3861
+flywire-banc,jo_ce,R1-matched shuffles only,92,92,0.0038,0.0486,0.3548
+flywire-banc,jo_ce,matched and not knife-edge,74,74,0.0038,0.047,0.3067
+flywire-banc,jo_ce,as committed table (incl. seeds 1-2 where present),102,102,0.0038,0.0486,0.3786
+flywire-banc,jo_f,all 100 shuffles (seeds 1001-1100),100,100,0.217,0.0503,0.0099
+flywire-banc,jo_f,R1-matched shuffles only,92,92,0.217,0.0503,0.0108
+flywire-banc,jo_f,matched and not knife-edge,74,74,0.217,-0.4356,0.0133
+flywire-banc,jo_f,as committed table (incl. seeds 1-2 where present),100,100,0.217,0.0503,0.0099
+flywire-banc,sugar,all 100 shuffles (seeds 1001-1100),100,100,0.2222,-0.3426,0.0099
+flywire-banc,sugar,R1-matched shuffles only,92,92,0.2222,-0.4148,0.0108
+flywire-banc,sugar,matched and not knife-edge,74,74,0.2222,-0.4148,0.0133
+flywire-banc,sugar,as committed table (incl. seeds 1-2 where present),102,102,0.2222,-0.3426,0.0097
+flywire-banc,sugar+bitter,all 100 shuffles (seeds 1001-1100),100,100,0.259,0.0325,0.0099
+flywire-banc,sugar+bitter,R1-matched shuffles only,92,92,0.259,0.0325,0.0108
+flywire-banc,sugar+bitter,matched and not knife-edge,74,74,0.259,-0.3654,0.0133
+flywire-banc,sugar+bitter,as committed table (incl. seeds 1-2 where present),100,100,0.259,0.0325,0.0099
+flywire-banc,sugar+ir94e,all 100 shuffles (seeds 1001-1100),100,100,0.2719,0.113,0.0099
+flywire-banc,sugar+ir94e,R1-matched shuffles only,92,92,0.2719,0.113,0.0108
+flywire-banc,sugar+ir94e,matched and not knife-edge,74,74,0.2719,0.0355,0.0133
+flywire-banc,sugar+ir94e,as committed table (incl. seeds 1-2 where present),100,100,0.2719,0.113,0.0099
+flywire-banc,water,all 100 shuffles (seeds 1001-1100),100,100,0.4034,-0.326,0.0099
+flywire-banc,water,R1-matched shuffles only,92,92,0.4034,-0.326,0.0108
+flywire-banc,water,matched and not knife-edge,74,74,0.4034,-0.326,0.0133
+flywire-banc,water,as committed table (incl. seeds 1-2 where present),102,102,0.4034,-0.326,0.0097
+flywire-male_cns,jo_all,all 100 shuffles (seeds 1001-1100),100,100,0.1908,0.0586,0.0099
+flywire-male_cns,jo_all,R1-matched shuffles only,100,100,0.1908,0.0586,0.0099
+flywire-male_cns,jo_all,matched and not knife-edge,99,99,0.1908,0.0586,0.01
+flywire-male_cns,jo_all,as committed table (incl. seeds 1-2 where present),102,102,0.1908,0.0586,0.0097
+flywire-male_cns,jo_ce,all 100 shuffles (seeds 1001-1100),100,100,0.2185,0.0326,0.0099
+flywire-male_cns,jo_ce,R1-matched shuffles only,100,100,0.2185,0.0326,0.0099
+flywire-male_cns,jo_ce,matched and not knife-edge,99,99,0.2185,0.0326,0.01
+flywire-male_cns,jo_ce,as committed table (incl. seeds 1-2 where present),102,102,0.2185,0.0326,0.0097
+flywire-male_cns,jo_f,all 100 shuffles (seeds 1001-1100),100,100,0.3435,-0.4302,0.0099
+flywire-male_cns,jo_f,R1-matched shuffles only,100,100,0.3435,-0.4302,0.0099
+flywire-male_cns,jo_f,matched and not knife-edge,99,99,0.3435,-0.4302,0.01
+flywire-male_cns,jo_f,as committed table (incl. seeds 1-2 where present),100,100,0.3435,-0.4302,0.0099
+flywire-male_cns,sugar,all 100 shuffles (seeds 1001-1100),100,100,0.3528,-0.5955,0.0099
+flywire-male_cns,sugar,R1-matched shuffles only,100,100,0.3528,-0.5955,0.0099
+flywire-male_cns,sugar,matched and not knife-edge,99,99,0.3528,-0.5955,0.01
+flywire-male_cns,sugar,as committed table (incl. seeds 1-2 where present),102,102,0.3528,-0.5955,0.0097
+flywire-male_cns,sugar+bitter,all 100 shuffles (seeds 1001-1100),100,100,-0.0056,-0.3155,0.0099
+flywire-male_cns,sugar+bitter,R1-matched shuffles only,100,100,-0.0056,-0.3155,0.0099
+flywire-male_cns,sugar+bitter,matched and not knife-edge,99,99,-0.0056,-0.3155,0.01
+flywire-male_cns,sugar+bitter,as committed table (incl. seeds 1-2 where present),100,100,-0.0056,-0.3155,0.0099
+flywire-male_cns,sugar+ir94e,all 100 shuffles (seeds 1001-1100),100,100,0.0801,-0.3823,0.0099
+flywire-male_cns,sugar+ir94e,R1-matched shuffles only,100,100,0.0801,-0.3823,0.0099
+flywire-male_cns,sugar+ir94e,matched and not knife-edge,99,99,0.0801,-0.3823,0.01
+flywire-male_cns,sugar+ir94e,as committed table (incl. seeds 1-2 where present),100,100,0.0801,-0.3823,0.0099
+flywire-male_cns,water,all 100 shuffles (seeds 1001-1100),100,100,0.0126,-0.6442,0.0099
+flywire-male_cns,water,R1-matched shuffles only,100,100,0.0126,-0.6442,0.0099
+flywire-male_cns,water,matched and not knife-edge,99,99,0.0126,-0.6442,0.01
+flywire-male_cns,water,as committed table (incl. seeds 1-2 where present),102,102,0.0126,-0.6442,0.0097

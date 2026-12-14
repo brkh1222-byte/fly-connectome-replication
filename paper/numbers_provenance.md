@@ -148,3 +148,21 @@ Once the regenerated figures land, check each caption against the new figure, th
 | [D3] male CNS v1.0 | male-cns.janelia.org (download page and home page) | "licensed under CC-BY", linking to 4.0; no dataset DOI found → citation format [UNVERIFIED] |
 | [D4] flywire_annotations | `notes/data_access.md` | repo has no licence file → [UNVERIFIED] |
 | [S1] Shiu code | `notes/data_access.md` (commit 91bdd1e, MIT) | not re-checked online |
+
+### D addendum (2026-12-15): the three [UNVERIFIED] references are resolved
+Details and sources: `notes/citation_check.md`.
+
+| Ref | Checked against | Result |
+|---|---|---|
+| [9] Chen & Xi 2025 | preprint PDF byline; bioRxiv page meta tags; bioRxiv API; Crossref | byline and page: **Chen, Xi**; bioRxiv API and Crossref (submission metadata): Xi first. Cite the byline order, Chen, W.-Q. & Xi, W. → resolved |
+| [D3] male CNS v1.0 | male-cns.janelia.org (home, download, release notes); Janelia project page; neuPrint dataset metadata; DataCite; data-availability text of the paper (bioRxiv v2) | no dataset DOI and no "how to cite" anywhere; the paper's data statement points to gs://flyem-male-cns and male-cns.janelia.org. Cite [5] plus a data entry with version, release date (8 Jun 2026), bucket path, landing page, CC BY 4.0 → resolved |
+| [D4] flywire_annotations | GitHub API (tags, compare, licence); README at the pinned commit; Crossref | pinned commit = tag **v3.2.0**; README asks (v ≥ 3.2.0) to cite Berg 2026, Schlegel 2024, Tastekin 2026, Matsliah 2024, Dorkenwald 2024; **no licence** on the repo; first version published with Schlegel 2024 (CC BY 4.0). Tastekin (*Cell* 189, 5527–5551.e5) and Matsliah (*Nature* 634, 166–180) confirmed on Crossref → resolved |
+
+### E. Amendment 4 numbers (2026-12-15)
+
+| Number | Source |
+|---|---|
+| unmatched input-fraction calibrations FlyWire 11/12, male CNS 10/12; final bracket 0.15% (median hi/lo 1.0015); response jump ×2.4–2.6 (medians); 4 non-monotone FlyWire traces; 2 knife-edge male CNS matches | `results/sweep/a4_calibration_diagnosis.json` |
+| null (b): 8 unmatched BANC shuffles (6 jump, 2 step cap); 18 BANC + 1 male CNS knife-edge; p-values with 100 / 92 / 74 shuffles | `results/sweep/a4_calibration_diagnosis.json`, `results/xconn/a4_null_b_matched_only.csv` |
+| screen dependence check: collapsed n = 64, median −0.186, Wilcoxon p = 3.5 × 10⁻⁴, 40/64 negative, sign test p = 0.060; cluster sign-flip p = 0.0019; cluster bootstrap CI [−0.249, −0.051]; modality clustering 6/6 negative, p = 0.031 | `results/screen/a4_dependence_check.json` |
+| null (b) committed table has 102 rows for sugar, water, jo_all, jo_ce (seeds 1–2 of the round-3 test included); the paper's p-values (0.21, 0.39, floor 0.0099) correspond to seeds 1001–1100 only, as Amendment 1 specifies | `results/sweep/a4_calibration_diagnosis.json` |

@@ -1,0 +1,219 @@
+{
+ "status": "Amendment 4 diagnosis (2026-12-15), from committed traces; no simulation",
+ "target band": [
+  4521.6,
+  5526.400000000001
+ ],
+ "null_b | count (shuffled) | banc": {
+  "n": 100,
+  "matched": 92,
+  "categories": {
+   "matched, slope unchecked": 64,
+   "knife-edge match": 18,
+   "matched, locally smooth": 10,
+   "jump": 6,
+   "step cap": 2
+  },
+  "non-monotone traces": 7,
+  "unmatched: median final bracket ratio hi/lo": 1.00146,
+  "unmatched: median response jump n_hi/n_lo": 3.11,
+  "unmatched: steps used": [
+   12
+  ]
+ },
+ "null_b | count (shuffled) | male_cns": {
+  "n": 100,
+  "matched": 100,
+  "categories": {
+   "matched, slope unchecked": 90,
+   "matched, locally smooth": 9,
+   "knife-edge match": 1
+  },
+  "non-monotone traces": 0,
+  "unmatched: median final bracket ratio hi/lo": null,
+  "unmatched: median response jump n_hi/n_lo": null,
+  "unmatched: steps used": []
+ },
+ "sweep | count | banc": {
+  "n": 12,
+  "matched": 12,
+  "categories": {
+   "matched, slope unchecked": 12
+  },
+  "non-monotone traces": 0,
+  "unmatched: median final bracket ratio hi/lo": null,
+  "unmatched: median response jump n_hi/n_lo": null,
+  "unmatched: steps used": []
+ },
+ "sweep | count | flywire": {
+  "n": 12,
+  "matched": 12,
+  "categories": {
+   "matched, slope unchecked": 12
+  },
+  "non-monotone traces": 0,
+  "unmatched: median final bracket ratio hi/lo": null,
+  "unmatched: median response jump n_hi/n_lo": null,
+  "unmatched: steps used": []
+ },
+ "sweep | count | male_cns": {
+  "n": 12,
+  "matched": 12,
+  "categories": {
+   "matched, slope unchecked": 12
+  },
+  "non-monotone traces": 0,
+  "unmatched: median final bracket ratio hi/lo": null,
+  "unmatched: median response jump n_hi/n_lo": null,
+  "unmatched: steps used": []
+ },
+ "sweep | input_fraction | banc": {
+  "n": 12,
+  "matched": 12,
+  "categories": {
+   "matched, slope unchecked": 12
+  },
+  "non-monotone traces": 0,
+  "unmatched: median final bracket ratio hi/lo": null,
+  "unmatched: median response jump n_hi/n_lo": null,
+  "unmatched: steps used": []
+ },
+ "sweep | input_fraction | flywire": {
+  "n": 12,
+  "matched": 1,
+  "categories": {
+   "jump": 11,
+   "matched, slope unchecked": 1
+  },
+  "non-monotone traces": 4,
+  "unmatched: median final bracket ratio hi/lo": 1.00146,
+  "unmatched: median response jump n_hi/n_lo": 2.56,
+  "unmatched: steps used": [
+   12
+  ]
+ },
+ "sweep | input_fraction | male_cns": {
+  "n": 12,
+  "matched": 2,
+  "categories": {
+   "jump": 10,
+   "knife-edge match": 2
+  },
+  "non-monotone traces": 0,
+  "unmatched: median final bracket ratio hi/lo": 1.00147,
+  "unmatched: median response jump n_hi/n_lo": 2.36,
+  "unmatched: steps used": [
+   12
+  ]
+ },
+ "null (b): rows per pair x condition in null_b_rescaled.csv": [
+  100,
+  102
+ ],
+ "null (b): unmatched shuffles": [
+  1011,
+  1013,
+  1016,
+  1039,
+  1040,
+  1063,
+  1086,
+  1093
+ ],
+ "null (b): cases whose p < 0.05 verdict changes when unmatched shuffles are dropped": [],
+ "null (b): cases whose p < 0.05 verdict changes when unmatched AND knife-edge shuffles are dropped": [],
+ "null (b): p as [all 100, R1-matched only, matched and not knife-edge, committed table incl. seeds 1-2]": {
+  "flywire-banc jo_all": [
+   0.2079,
+   0.1828,
+   0.1733,
+   0.2039
+  ],
+  "flywire-banc jo_ce": [
+   0.3861,
+   0.3548,
+   0.3067,
+   0.3786
+  ],
+  "flywire-banc jo_f": [
+   0.0099,
+   0.0108,
+   0.0133,
+   0.0099
+  ],
+  "flywire-banc sugar": [
+   0.0099,
+   0.0108,
+   0.0133,
+   0.0097
+  ],
+  "flywire-banc sugar+bitter": [
+   0.0099,
+   0.0108,
+   0.0133,
+   0.0099
+  ],
+  "flywire-banc sugar+ir94e": [
+   0.0099,
+   0.0108,
+   0.0133,
+   0.0099
+  ],
+  "flywire-banc water": [
+   0.0099,
+   0.0108,
+   0.0133,
+   0.0097
+  ],
+  "flywire-male_cns jo_all": [
+   0.0099,
+   0.0099,
+   0.01,
+   0.0097
+  ],
+  "flywire-male_cns jo_ce": [
+   0.0099,
+   0.0099,
+   0.01,
+   0.0097
+  ],
+  "flywire-male_cns jo_f": [
+   0.0099,
+   0.0099,
+   0.01,
+   0.0099
+  ],
+  "flywire-male_cns sugar": [
+   0.0099,
+   0.0099,
+   0.01,
+   0.0097
+  ],
+  "flywire-male_cns sugar+bitter": [
+   0.0099,
+   0.0099,
+   0.01,
+   0.0099
+  ],
+  "flywire-male_cns sugar+ir94e": [
+   0.0099,
+   0.0099,
+   0.01,
+   0.0099
+  ],
+  "flywire-male_cns water": [
+   0.0099,
+   0.0099,
+   0.01,
+   0.0097
+  ]
+ },
+ "null (b): n shuffles matched and not knife-edge per pair": {
+  "flywire-banc": 74,
+  "flywire-male_cns": 99
+ },
+ "null (b): n R1-matched shuffles per pair": {
+  "flywire-banc": 92,
+  "flywire-male_cns": 100
+ }
+}
