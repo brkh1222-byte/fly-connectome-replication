@@ -269,7 +269,7 @@ The analysis is pre-registered, so every outcome can be reported without p-hacki
 
 ### B5. Paper structure, figures and target journal
 
-**Target: [Royal Society Open Science](https://royalsociety.org/journals/open-access/open-science/).** It has a formal replication policy, publishes negative and null results, and offers Registered Reports. Alternatives: *PLOS Computational Biology* if the result is strongly positive, or mixed with a clear mechanism; *eNeuro*. Post a bioRxiv preprint first. Check bioRxiv's rules for authors under 18, and have the mentor co-submit if needed. [ReScience C](https://resciencec.theoj.org/about) is not a fit: it publishes pure reproductions, and this study goes further.
+**Target: [Royal Society Open Science](https://royalsociety.org/journals/open-access/open-science/).** It has a formal replication policy, publishes negative and null results, and offers Registered Reports. Alternatives: *PLOS Computational Biology* if the result is strongly positive, or mixed with a clear mechanism; *eNeuro*. Post a bioRxiv preprint first. Check bioRxiv's author rules, and have the mentor co-submit if needed. [ReScience C](https://resciencec.theoj.org/about) is not a fit: it publishes pure reproductions, and this study goes further.
 
 **Working title:** *Do whole-brain connectome simulations of* Drosophila *transfer between individuals? Testing the Shiu et al. model on three connectomes.*
 
