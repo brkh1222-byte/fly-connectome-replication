@@ -50,7 +50,7 @@ All of this rests on **one fly's wiring diagram**. Two more whole-CNS connectome
 
 | Dataset | Access | Notes |
 |---|---|---|
-| **FlyWire v783** | Zenodo 10.5281/zenodo.10676866 (connections ~852 MB) + Shiu repo files | Use Zenodo, **not** flywire.ai. The flywire.ai terms require a parent or guardian to agree for users under 18. |
+| **FlyWire v783** | Zenodo 10.5281/zenodo.10676866 (connections ~852 MB) + Shiu repo files | Use Zenodo, **not** flywire.ai (project rule). |
 | **Male CNS v1.0** | `gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/` (weights 1.05 GB, annotations 14 MB, neurotransmitters 43 MB); male-cns.janelia.org/download | Bulk bucket, anonymous HTTPS; neuPrint not needed (verified 2026-12-05) |
 | **BANC v888** | Harvard Dataverse doi:10.7910/DVN/7WTH1N | Verified 2026-12-05: public files need no login (meta 58 MB, edge lists 305/359 MB); 277 influence shards (~308 GB) are restricted and not needed. See `notes/data_access.md` |
 | Cross-dataset cell-type matches | Dataset annotations; taste-neuron types (e.g. LB3b/LB3c ↔ Gr64f sugar) | Build a matching table |
