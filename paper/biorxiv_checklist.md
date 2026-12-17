@@ -84,17 +84,13 @@ submission form before uploading.**
 
 ## Points for the author to decide
 
-- **AI-use statement and authorship of the text.** The project rules (`CLAUDE.md`) say the
-  student must understand and write the paper personally, and the manuscript text was prepared
-  by the AI assistant from the AI-drafted `paper/draft_paper_ai.md`. The statement says the
-  assistant "helped prepare the manuscript text". Make sure this matches how you will have
-  produced the final text, and that you can explain and defend every sentence. bioRxiv
-  (openRxiv) allows AI assistance, but named human authors must take responsibility; AI tools
-  cannot be authors.
+- **AI-use statement.** Decided 17 December 2026: the author's own text, the same in all the author's
+  papers. It says the author has reviewed the code, the results and the text, so finish that review
+  before submitting.
 - **Personal details.** The draft explained the data-access restriction by the author's age.
   The preprint states only that no account-based services were used. Add the reason back if
   you want it public.
-- **Competing interests / funding.** The Hologemma wording is copied from the EEG preprint.
+- **Competing interests / funding.** Confirmed 17 December 2026 (Hologemma provided the iMac). The Hologemma wording is copied from the EEG preprint.
   Confirm that it applies to this project (the simulations ran on an 8-core iMac).
 
 ## Choices on the submission form
