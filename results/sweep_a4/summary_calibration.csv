@@ -1,0 +1,37 @@
+variant,dataset,rule,scale,flag,s_D,d_valid,d_reason,s_star,r1_at_s_C,n_r1_evaluations
+input_fraction_thr1_noise0_seed0,flywire,C,2.0963,,2.6490420732747415,False,"(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 3661, 5204, 10188 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 10188 > 5% of 139255",2.654860620938559,2826,15
+input_fraction_thr1_noise0_seed0,banc,C,2.3764,,2.550186096394215,True,valid,3.0096286325406583,4966,15
+input_fraction_thr1_noise0_seed0,male_cns,C,0.7485,,,False,no scale within +-10% of the target (response jumps across the band),0.9480092463409837,319,13
+input_fraction_thr1_noise1_seed0,flywire,C,1.9627,,,False,no scale within +-10% of the target (response jumps across the band),2.4857343351816583,2814,13
+input_fraction_thr1_noise1_seed0,banc,C,2.3889,,2.550186096394215,True,valid,3.0254168883793255,4987,15
+input_fraction_thr1_noise1_seed0,male_cns,C,0.7355,,0.9267573419215268,False,"(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 2870, 5289, 8755 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 8755 > 5% of 144183",0.9315143831673319,337,15
+input_fraction_thr1_noise2_seed0,flywire,C,2.0598,,,False,no scale within +-10% of the target (response jumps across the band),2.6086663022366428,2878,13
+input_fraction_thr1_noise2_seed0,banc,C,2.3671,,2.550186096394215,True,valid,2.997841533719537,4969,15
+input_fraction_thr1_noise2_seed0,male_cns,C,0.727,,,False,no scale within +-10% of the target (response jumps across the band),0.9206772613523222,329,14
+input_fraction_thr1_noise3_seed0,flywire,C,1.9342,,,False,no scale within +-10% of the target (response jumps across the band),2.4496383445433327,2745,13
+input_fraction_thr1_noise3_seed0,banc,C,2.3609,,2.550186096394215,True,valid,2.990009125533231,4960,15
+input_fraction_thr1_noise3_seed0,male_cns,C,0.7431,,0.9390386163318452,False,"(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 2952, 4955, 9219 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 9219 > 5% of 144183",0.9411009946390198,371,16
+input_fraction_thr3_noise0_seed0,flywire,C,3.6333,,,False,no scale within +-10% of the target (response jumps across the band),4.6015352692598155,1947,13
+input_fraction_thr3_noise0_seed0,banc,C,3.9135,,4.47213595499958,True,valid,4.956330070717799,4487,16
+input_fraction_thr3_noise0_seed0,male_cns,C,0.9683,,,False,no scale within +-10% of the target (response jumps across the band),1.2263656719539242,1401,13
+input_fraction_thr3_noise1_seed0,flywire,C,2.5502,,,False,no scale within +-10% of the target (response jumps across the band),3.2297411363017936,2194,13
+input_fraction_thr3_noise1_seed0,banc,C,3.128,,3.0752912203613754,True,valid,3.961580744297053,4781,15
+input_fraction_thr3_noise1_seed0,male_cns,C,0.8589,,1.0869518536134342,False,"(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 3216, 4979, 9283 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 9283 > 5% of 144183",1.0877472091143234,1207,15
+input_fraction_thr3_noise2_seed0,flywire,C,2.6685,,,False,no scale within +-10% of the target (response jumps across the band),3.379567095922198,2285,13
+input_fraction_thr3_noise2_seed0,banc,C,3.2338,,3.0752912203613754,True,valid,4.095516615675543,4854,15
+input_fraction_thr3_noise2_seed0,male_cns,C,0.8741,,,False,no scale within +-10% of the target (response jumps across the band),1.1070092040267778,1243,13
+input_fraction_thr3_noise3_seed0,flywire,C,2.584,,,False,no scale within +-10% of the target (response jumps across the band),3.272541539315053,2025,16
+input_fraction_thr3_noise3_seed0,banc,C,3.1454,,3.0752912203613754,True,valid,3.9835952767241998,4749,15
+input_fraction_thr3_noise3_seed0,male_cns,C,0.8665,,,False,no scale within +-10% of the target (response jumps across the band),1.0973362065593206,1016,13
+input_fraction_thr5_noise0_seed0,flywire,C,5.3845,,6.815101698257556,False,"(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 4357, 4681, 29710 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 29710 > 5% of 139255",6.819320707878292,2771,14
+input_fraction_thr5_noise0_seed0,banc,C,5.1446,,6.503449126242364,False,"(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 4222, 4538, 10056 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 10056 > 5% of 128743",6.5155338451686,3386,11
+input_fraction_thr5_noise0_seed0,male_cns,C,1.1832,,,False,no scale within +-10% of the target (response jumps across the band),1.4984825991892599,1164,13
+input_fraction_thr5_noise1_seed0,flywire,C,3.9205,,,False,no scale within +-10% of the target (response jumps across the band),4.965199171977696,2193,13
+input_fraction_thr5_noise1_seed0,banc,C,4.4208,,5.392986989505823,True,valid,5.598847502499091,4101,15
+input_fraction_thr5_noise1_seed0,male_cns,C,0.9927,,1.2563246881034091,False,"(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 2086, 4942, 9344 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 9344 > 5% of 144183",1.257244142955645,1050,15
+input_fraction_thr5_noise2_seed0,flywire,C,4.4136,,,False,no scale within +-10% of the target (response jumps across the band),5.589763505147691,2426,13
+input_fraction_thr5_noise2_seed0,banc,C,4.4324,,5.392986989505823,True,valid,5.613513838380945,3957,15
+input_fraction_thr5_noise2_seed0,male_cns,C,1.0665,,,False,no scale within +-10% of the target (response jumps across the band),1.3506651390089255,1055,13
+input_fraction_thr5_noise3_seed0,flywire,C,4.1325,,,False,no scale within +-10% of the target (response jumps across the band),5.233670600066458,2196,13
+input_fraction_thr5_noise3_seed0,banc,C,4.3805,,5.392986989505823,True,valid,5.547816428714192,4012,15
+input_fraction_thr5_noise3_seed0,male_cns,C,1.0044,,,False,no scale within +-10% of the target (response jumps across the band),1.2720426600350319,984,13

@@ -1,0 +1,894 @@
+{
+ "variant": "input_fraction_thr5_noise1_seed0",
+ "calibration": "a4",
+ "decision": {
+  "flywire": {
+   "rule": "C",
+   "scale": 3.920494085873191,
+   "flag": ""
+  },
+  "banc": {
+   "rule": "C",
+   "scale": 4.420819338957259,
+   "flag": ""
+  },
+  "male_cns": {
+   "rule": "C",
+   "scale": 0.9927130929156724,
+   "flag": ""
+  }
+ },
+ "rescale": {
+  "flywire": {
+   "rule": "C",
+   "scale": 3.9205,
+   "flag": "",
+   "s_D": null,
+   "d_valid": false,
+   "d_reason": "no scale within +-10% of the target (response jumps across the band)",
+   "s_star": 4.965199171977696,
+   "r1_at_s_C": 2193,
+   "trace": [
+    [
+     1.0,
+     142
+    ],
+    [
+     4.472136,
+     2706
+    ],
+    [
+     9.457416,
+     65744
+    ],
+    [
+     6.503449,
+     47690
+    ],
+    [
+     5.392987,
+     18555
+    ],
+    [
+     4.911025,
+     3422
+    ],
+    [
+     5.146367,
+     14679
+    ],
+    [
+     5.027319,
+     11840
+    ],
+    [
+     4.968832,
+     10689
+    ],
+    [
+     4.939844,
+     3242
+    ],
+    [
+     4.954317,
+     3622
+    ],
+    [
+     4.961569,
+     3390
+    ],
+    [
+     3.920494,
+     2193
+    ]
+   ]
+  },
+  "banc": {
+   "rule": "C",
+   "scale": 4.4208,
+   "flag": "",
+   "s_D": 5.392986989505823,
+   "d_valid": true,
+   "d_reason": "valid",
+   "s_star": 5.598847502499091,
+   "r1_at_s_C": 4101,
+   "trace": [
+    [
+     1.0,
+     46
+    ],
+    [
+     4.472136,
+     4163
+    ],
+    [
+     9.457416,
+     57167
+    ],
+    [
+     6.503449,
+     12839
+    ],
+    [
+     5.392987,
+     5361
+    ],
+    [
+     5.287242,
+     5245
+    ],
+    [
+     5.500847,
+     5538
+    ],
+    [
+     5.981177,
+     11417
+    ],
+    [
+     5.735986,
+     10983
+    ],
+    [
+     5.617186,
+     10221
+    ],
+    [
+     5.558712,
+     5595
+    ],
+    [
+     5.587873,
+     5634
+    ],
+    [
+     5.60251,
+     10260
+    ],
+    [
+     5.595187,
+     5639
+    ],
+    [
+     4.420819,
+     4101
+    ]
+   ]
+  },
+  "male_cns": {
+   "rule": "C",
+   "scale": 0.9927,
+   "flag": "",
+   "s_D": 1.2563246881034091,
+   "d_valid": false,
+   "d_reason": "(i) failed: R1 at s_D/1.02, s_D, s_D*1.02 = 2086, 4942, 9344 (allowed 3768-6280, rising); (ii) failed: R1 at s_D*1.02 = 9344 > 5% of 144183",
+   "s_star": 1.257244142955645,
+   "r1_at_s_C": 1050,
+   "trace": [
+    [
+     1.0,
+     1072
+    ],
+    [
+     4.472136,
+     62690
+    ],
+    [
+     2.114743,
+     23666
+    ],
+    [
+     1.454215,
+     10133
+    ],
+    [
+     1.205909,
+     1930
+    ],
+    [
+     1.324255,
+     9573
+    ],
+    [
+     1.263697,
+     8845
+    ],
+    [
+     1.234465,
+     2313
+    ],
+    [
+     1.248995,
+     2478
+    ],
+    [
+     1.256325,
+     4942
+    ],
+    [
+     1.231691,
+     2086
+    ],
+    [
+     1.281451,
+     9344
+    ],
+    [
+     1.260006,
+     9021
+    ],
+    [
+     1.258164,
+     8592
+    ],
+    [
+     0.992713,
+     1050
+    ]
+   ]
+  }
+ },
+ "runs": {
+  "flywire|sugar": {
+   "n_stim": 20,
+   "stim_types": [
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 80,
+   "wall_s": 126.4
+  },
+  "flywire|water": {
+   "n_stim": 18,
+   "stim_types": [
+    "LB3a",
+    "LB3c"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 475,
+   "wall_s": 135.4
+  },
+  "flywire|sugar+bitter": {
+   "n_stim": 20,
+   "stim_types": [
+    "LB1a",
+    "LB1b",
+    "LB1c",
+    "LB1d",
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 271,
+   "wall_s": 124.2
+  },
+  "flywire|sugar+ir94e": {
+   "n_stim": 20,
+   "stim_types": [
+    "LB1e",
+    "LB2a",
+    "LB2b",
+    "LB2c",
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 843,
+   "wall_s": 127.6
+  },
+  "flywire|jo_all": {
+   "n_stim": 129,
+   "stim_types": [
+    "JO-CA1",
+    "JO-CA2",
+    "JO-CL",
+    "JO-CM",
+    "JO-ED1",
+    "JO-ED2_a",
+    "JO-ED2_b",
+    "JO-ED2_c",
+    "JO-EV1",
+    "JO-EV2",
+    "JO-EV3",
+    "JO-EV4",
+    "JO-EV5",
+    "JO-EV6",
+    "JO-FD1",
+    "JO-FD2",
+    "JO-FV",
+    "JO-unclear"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     24.8,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     20.267
+    ],
+    "aBN1": [
+     65.733,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 1010,
+   "wall_s": 129.0
+  },
+  "flywire|jo_ce": {
+   "n_stim": 69,
+   "stim_types": [
+    "JO-CA1",
+    "JO-CA2",
+    "JO-CL",
+    "JO-CM",
+    "JO-ED1",
+    "JO-ED2_a",
+    "JO-ED2_b",
+    "JO-ED2_c",
+    "JO-EV1",
+    "JO-EV2",
+    "JO-EV3",
+    "JO-EV4",
+    "JO-EV5",
+    "JO-EV6"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.7,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     3.0
+    ],
+    "aBN1": [
+     40.533,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 1616,
+   "wall_s": 128.4
+  },
+  "flywire|jo_f": {
+   "n_stim": 60,
+   "stim_types": [
+    "JO-FD1",
+    "JO-FD2",
+    "JO-FV",
+    "JO-unclear"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     19.633,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 51,
+   "wall_s": 126.6
+  },
+  "banc|sugar": {
+   "n_stim": 54,
+   "stim_types": [
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 42,
+   "wall_s": 115.4
+  },
+  "banc|water": {
+   "n_stim": 16,
+   "stim_types": [
+    "LB3a",
+    "LB3c"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 35,
+   "wall_s": 117.4
+  },
+  "banc|sugar+bitter": {
+   "n_stim": 54,
+   "stim_types": [
+    "LB1a",
+    "LB1b",
+    "LB1c",
+    "LB1d",
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 112,
+   "wall_s": 119.6
+  },
+  "banc|sugar+ir94e": {
+   "n_stim": 54,
+   "stim_types": [
+    "LB1e",
+    "LB2a",
+    "LB2b",
+    "LB2c",
+    "LB3b",
+    "LB3c",
+    "LB3d",
+    "LB4b"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 157,
+   "wall_s": 120.9
+  },
+  "banc|jo_all": {
+   "n_stim": 240,
+   "stim_types": [
+    "JO-CL",
+    "JO-CM",
+    "WED057"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 748,
+   "wall_s": 119.4
+  },
+  "banc|jo_ce": {
+   "n_stim": 203,
+   "stim_types": [
+    "JO-CL",
+    "JO-CM",
+    "WED057"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 697,
+   "wall_s": 118.3
+  },
+  "banc|jo_f": {
+   "n_stim": 37,
+   "stim_types": [],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 29,
+   "wall_s": 116.0
+  },
+  "male_cns|sugar": {
+   "n_stim": 28,
+   "stim_types": [
+    "LB3b",
+    "LB3c",
+    "LB3d"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 24,
+   "wall_s": 131.5
+  },
+  "male_cns|water": {
+   "n_stim": 21,
+   "stim_types": [
+    "LB3a",
+    "LB3c"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 29,
+   "wall_s": 127.0
+  },
+  "male_cns|sugar+bitter": {
+   "n_stim": 28,
+   "stim_types": [
+    "LB1a",
+    "LB1b",
+    "LB1c",
+    "LB1d",
+    "LB3b",
+    "LB3c",
+    "LB3d"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 617,
+   "wall_s": 132.2
+  },
+  "male_cns|sugar+ir94e": {
+   "n_stim": 28,
+   "stim_types": [
+    "LB1e",
+    "LB2c",
+    "LB3b",
+    "LB3c",
+    "LB3d"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 625,
+   "wall_s": 131.9
+  },
+  "male_cns|jo_all": {
+   "n_stim": 245,
+   "stim_types": [
+    "JO-CA1",
+    "JO-CA2",
+    "JO-CL",
+    "JO-CM",
+    "JO-ED1",
+    "JO-ED2_a",
+    "JO-ED2_b",
+    "JO-ED2_c",
+    "JO-EV1",
+    "JO-EV2",
+    "JO-EV3",
+    "JO-EV4",
+    "JO-EV5",
+    "JO-EV6",
+    "JO-FD1",
+    "JO-FD2",
+    "JO-FV"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     71.667
+    ]
+   },
+   "n_active_nonstim": 669,
+   "wall_s": 133.9
+  },
+  "male_cns|jo_ce": {
+   "n_stim": 203,
+   "stim_types": [
+    "JO-CA1",
+    "JO-CA2",
+    "JO-CL",
+    "JO-CM",
+    "JO-ED1",
+    "JO-ED2_a",
+    "JO-ED2_b",
+    "JO-ED2_c",
+    "JO-EV1",
+    "JO-EV2",
+    "JO-EV3",
+    "JO-EV4",
+    "JO-EV5",
+    "JO-EV6"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     65.233
+    ]
+   },
+   "n_active_nonstim": 626,
+   "wall_s": 133.2
+  },
+  "male_cns|jo_f": {
+   "n_stim": 42,
+   "stim_types": [
+    "JO-FD1",
+    "JO-FD2",
+    "JO-FV"
+   ],
+   "readouts": {
+    "MN9": [
+     0.0,
+     0.0
+    ],
+    "aDN1": [
+     0.0,
+     0.0
+    ],
+    "aDN2": [
+     0.0,
+     0.0
+    ],
+    "aBN1": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_active_nonstim": 28,
+   "wall_s": 125.3
+  }
+ }
+}

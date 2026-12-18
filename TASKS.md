@@ -38,14 +38,20 @@ Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md
   *Done 2026-12-05 (script and first run):* `results/xconn/agreement_*.csv`. Descriptive only; results depend strongly on weight scaling, so no RQ3 conclusion yet.
 
 ## Phase 4: Robustness (CPU; originally planned for the H100, see plan_changes item 33)
-- [ ] **T4.1** Write `src/sweep.py` covering normalisation (raw / density / input fraction) × synapse threshold × edge-noise bootstrap × seeds.
+- [x] **T4.1** Write `src/sweep.py` covering normalisation (raw / density / input fraction) × synapse threshold × edge-noise bootstrap × seeds.
   *Partial 2026-12-06:* script written and smoke-tested on CPU. "density" is subsumed by rule-D re-calibration (plan_changes item 31). ~~The full grid runs on the H100.~~ The full grid is running on CPU (`scripts/cpu_fallback_run.sh`, 30 trials; 8/24 variants done on 2026-12-07).
-- [ ] **T4.2** Write `src/nulls.py` to build degree-preserving shuffled connectomes and compute the null agreement.
+  *Done 2026-12-15 (closed out; the run finished 2026-12-09 02:32):* 24/24 variants, 30 trials, one simulation seed per variant (`results/sweep/summary_{replication,agreement}.csv`, fig6). Pass counts are in `paper/notes.md` §2c. Not done: more than one simulation seed (planned, not launched: `notes/next_steps.md`).
+- [x] **T4.2** Write `src/nulls.py` to build degree-preserving shuffled connectomes and compute the null agreement.
   *Partial 2026-12-05:* implemented in `experiments.load_dataset(shuffle_seed)`, `t32_run.py` and `t32_evaluate.py`. Tested on CPU with 3 shuffles; the frozen null is degenerate (plan_changes item 23). Waiting for an amendment decision and the H100 run (`scripts/h100_run.sh`). *Update (round 4):* Amendment 1 adds null (a), type-label permutation (1000 permutations, run in full on CPU), and null (b), shuffles re-scaled with rule D (CPU test with 2 shuffles; 100 on the H100). See plan_changes items 26–28. ~~Still open until the H100 null (b) run.~~ *2026-12-07:* null (b) finished on CPU (100 shuffles). The F6 null (100 shuffles) is queued on CPU after the sweep (`scripts/cpu_followup.sh`).
-- [ ] **T4.3** Run a stimulation screen over all matched sensory types.
+  *Done 2026-12-15 (closed out):* null (a) 1000 permutations, null (b) 100 re-scaled shuffles (finished 2026-12-07) and the F6 null 100 shuffles (finished 2026-12-10), all on CPU. Code lives in `t32_run.py` / `t32_evaluate.py` (no separate `nulls.py`; plan_changes item 23). Results: `results/xconn/null_*`, `paper/notes.md` §1–2.
+- [x] **T4.3** Run a stimulation screen over all matched sensory types.
   *Planned 2026-12-07:* reduced CPU design, pre-specified in `notes/calibration.md` Amendment 3. Queued after the F6 null (`src/screen.py`, `scripts/cpu_followup.sh`).
+  *Done 2026-12-15 (closed out; the run finished 2026-12-10):* 127 types × 3 datasets, 10 trials, reduced design of Amendment 3 A3.2 (`results/screen/`, fig5). Summaries (i)–(iii) are in `results/screen/screen_summary.json`. Post-hoc exploratory follow-ups: `src/explore_posthoc.py`, `results/exploratory/` (plan_changes item 39).
 - [x] **T4.4** Make the figures.
   *Done 2026-12-06 (CPU data):* `results/figures/fig1`–`fig4` via `src/make_figures.py`. Re-make them after the CPU heavy runs finish.
+  *2026-12-15:* re-made from the final data. fig1–fig4 came out byte-identical to the committed versions (the follow-up job had already re-made them on 2026-12-10). Added fig5_screen_rq3.png (T4.3 screen, RQ3) and fig6_sweep.png (T4.1 pass counts). fig2 and fig4 are now redrawn from their saved CSVs when the git-ignored rate/connectome files are absent.
+- [ ] **T4.5** Amendment 4 (`notes/calibration.md`, 2026-12-15): re-run the 12 input-fraction sweep variants with validity-checked calibration, and check the 36 count calibrations.
+  *Prepared 2026-12-15:* code, smoke test and iMac script are ready (`scripts/imac_a4_run.sh`, `notes/imac_run_instructions.md`). The post-hoc parts A4.3 (screen dependence check) and A4.4 (null (b) sensitivity) are done. **To do: the student runs it on the iMac (about 14–33 h).**
 
 ## Phase 5: Write-up
 - [x] **T5.1** Write `paper/notes.md` with bullet results.

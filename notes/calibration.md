@@ -249,3 +249,69 @@ This tests whether wiring structure matters once the activity level is matched.
   - (ii) RQ3 screen test: a two-sided Wilcoxon signed-rank test on the paired difference ρ(FW–BANC) − ρ(FW–male CNS), over types evaluable in both pairs. Report the median difference, n and p.
   - (iii) Sensitivity: (ii) repeated without the calibration types.
 - **Cost estimate.** 127 types × 3 datasets × about 45–50 s ≈ 5 h of simulation, plus loading and nulls: about 6–8 h at nice 15.
+
+## Amendment 4, 2026-12-15: re-calibrated input-fraction sweep; post-hoc checks of calibration and of the screen test
+
+**Status and honesty statement.** Written on 2026-12-15, **after** the T4.1 sweep, null (b) and the T4.3 screen results were known, and **before** any A4 simulation. Its motivation comes from those results: plan_changes items 39–40 found that rule-D re-calibration missed its target in most input-fraction variants, and that the only converged FlyWire input-fraction variant is also the only one where FlyWire P1 passes. A4.2 is therefore a pre-specified *re-run* of a design chosen after seeing data; it is not a blind test. A4.3 and A4.4 are post-hoc sensitivity analyses that were run on the day they were written. F1–F6 and Amendments 1–3 are unchanged; all their results stand as reported. The coordinator decided this on 2026-12-15 under authority delegated by the student; the student should review it before the run.
+
+### A4.1 Diagnosis of the calibration failure (no simulation; `src/a4_diagnose_calibration.py`)
+
+The first sweep (`src/sweep.py`, now `--calibration v1`) re-scaled each network with `t32_run.rescale_rule_d`: log-bisection of the scale in [0.05, 20], at most 12 steps, stopping when the R1 response is within ±10% of 5,024 (4,522–5,526), otherwise using the closest visited scale. All visited points are stored in `results/sweep/*/info.json` and `results/xconn/t32/primary_n10_shuf*_r1/info.json`. Findings (`results/sweep/a4_calibration_diagnosis.{csv,json}`):
+
+- **The search range and step size were not the problem.** Every unmatched case used all 12 steps and ended with a bracket only 0.15% wide (median hi/lo = 1.0015).
+- **The R1 response jumps across the whole target band.** In 11/12 FlyWire and 10/12 male CNS input-fraction variants, the response at the two ends of that 0.15% bracket differs by a factor of about 2.4–2.6 (medians for the male CNS and FlyWire; e.g. FlyWire thr1/noise0: 3,860 at ×2.6259, 9,133 at ×2.6297). No scale gives a response inside the band. The old code then used the closest point, which lay *below* the jump in some variants (responses 2,054–4,482) and *above* it in others (5,653–7,390).
+- **Some traces are non-monotone near the jump** (4 FlyWire variants: a larger scale gave a clearly smaller response). R1 uses 4 trials × 500 ms, so near the jump each trial either "ignites" or not.
+- **The 2 male CNS "matches" are knife-edge**: a visited point within 2% of the chosen scale differs by more than 25% (e.g. thr1/noise3: 4,958 at ×0.9390, 3,013 at ×0.9377, 5,908 at ×0.9404).
+- **Count normalisation does not show this.** All 36 count calibrations matched, with no non-monotone trace. But no trace has a point within 2% of the chosen scale, so a cliff cannot be excluded from the stored data alone; the same holds for BANC under input fraction (12/12 matched). A4.2 checks this directly.
+- **Null (b):** 8/100 BANC shuffles were unmatched (6 by a jump, 2 because the 12-step cap ended near the band); a further 18 BANC shuffles (and 1 male CNS shuffle) are knife-edge matches.
+- **Interpretation (not tested):** input-fraction normalisation gives every neuron the same total input weight, so many neurons approach threshold together and recruitment under R1 becomes nearly all-or-none. Under raw counts, total input is spread over a wide range and recruitment is gradual.
+- **What the frozen plan already said.** Rule D is defined only if (i) the R1 response rises with s around the target and (ii) s_D is below the runaway onset; otherwise rule C is used ("Pre-specified decision"). The sweep code never checked (i) or (ii). This is an implementation gap, not a new problem of the plan.
+
+### A4.2 Re-run of the 12 input-fraction variants with a fixed calibration procedure (pre-specified here)
+
+**Calibration procedure** (`src/calib_a4.py`; R1 response `ev(s)` exactly as in `t32_run.r1_response`: ORN_DM6 + ORN_VA1v, both sides, 100 Hz, 4 trials × 500 ms, seed 7, non-stimulated neurons above 1 Hz; target 5,024):
+
+1. **Rule-D search.** Log-bisection in [0.05, 20]; stop when ev(s) is within ±10% of 5,024 (candidate s_D), when hi/lo ≤ 1.002, or after 16 steps.
+2. **Rule-D validity** (operationalises frozen conditions (i) and (ii)). With a candidate, evaluate ev(s_D/1.02) and ev(s_D×1.02). D is valid if (i) ev(s_D/1.02) < ev(s_D×1.02) and both lie within ±25% of 5,024, and (ii) ev(s_D×1.02) ≤ 5% of the network's neurons. No candidate means D is not valid. (The frozen condition (iii), the R2 cross-check, was not part of the sweep and is not added.)
+3. **Runaway onset s\*** (needed only for rule C). The scale at which ev(s) first exceeds 5% of the network's neurons: log-bisection between the largest visited scale at or below 5% and the smallest visited scale above it (earlier evaluations are reused), until hi/lo ≤ 1.002; s\* = √(lo·hi).
+4. **Decision per variant.** If D is valid for all three datasets, each dataset uses its s_D. Otherwise **all three datasets use rule C**: s_C = s\* / s\*_ref, where s\*_ref is s\* of the frozen FlyWire network (count, threshold 1, no noise) measured once with step 3 (so that network gets s_C = 1 by construction; the frozen `calibrate.py` value 1.2565 is reported next to it). The whole variant switches so that the three networks are always calibrated the same way. A dataset whose s\* is not found up to ×20 uses rule A (frozen FlyWire mean input 391.32 synapses / the network's mean absolute input weight) and is flagged.
+5. Every R1 evaluation, both rules' scales and the reason for the decision are saved (`calib_<dataset>.json`, `calibration_decision.json`, `info.json`).
+
+**Runs.** The 12 input-fraction variants (thresholds 1, 3, 5 × edge noise 0–3), all three datasets, all seven frozen conditions with the frozen stimulus sets, 30 trials × 1000 ms, simulation seed 1000·k (seed 0 per variant, as in the first sweep). Same network construction (`sweep.build`), same evaluation (F4 criteria; F5 agreement; null (a), 1,000 permutations).
+
+**Count variants (verification only, no condition runs).** For each of the 36 count calibrations of the first sweep, evaluate ev at the first-sweep scale and at ±2%, and apply the step-2 checks. A count variant whose scale passes is "verified"; its first-sweep results stand. One that fails is flagged in the paper; it is **not** re-run under this amendment. The FlyWire count/thr1/noise0 point also tests reproducibility on the iMac: ev(1) must be within ±2% of 5,024, otherwise the run stops.
+
+**Data check before simulating.** The connectomes are downloaded again (Zenodo, Janelia GCS, Harvard Dataverse only), standardised, and must reproduce `results/dataset_summary.csv`, `results/type_match_coverage.md`, the screen's per-type neuron counts, the R1 set sizes (146/153/188) and the first sweep's stimulus-set sizes (`src/a4_verify_data.py`). Any difference stops the run.
+
+**Pre-specified summaries** (`src/a4_report.py`; descriptive, one seed per variant, no significance test):
+1. passes / testable variants per prediction × dataset for input fraction (A4) next to count and the first-sweep input fraction (figure `fig7_sweep_a4.png`);
+2. the number of variant × dataset × prediction verdicts that changed from the first sweep;
+3. which calibration rule each variant used, and how often rule D was valid;
+4. per condition, in how many input-fraction variants ρ(FW–male CNS) > ρ(FW–BANC);
+5. the count-variant verification and the reproducibility check.
+
+**Reporting.** The first-sweep input-fraction results are kept in `results/sweep/` and are reported as "calibration invalid (Amendment 4)"; the A4 results replace them in any statement about normalisation. In particular, the claim that FlyWire P1 depends on normalisation is withheld until A4 is done. If A4 rule C makes the input-fraction networks clearly less active than 5,024 under R1, this is reported as a property of rule C, not adjusted.
+
+**Outputs.** `results/sweep_a4/` (committed: calibration traces, decisions, run summaries, report). Per-neuron rates: `results_local/sweep_a4_rates/` (git-ignored; to be backed up). The summary tables are rebuilt from all finished variants in the output folder, so no later call can overwrite them with a subset (the first sweep's `summary_*.csv` were rewritten on every call).
+
+**Compute.** CPU on the student's iMac: `nice -n 10`, 6 threads (2 of 8 cores free), `caffeinate -i`, detached and resumable per calibration and per dataset (`scripts/imac_a4_run.sh`). Estimate from logged timings: 21 condition runs per variant at 109–135 s (fast period) to 186–339 s (slow period), plus about 30–80 R1 evaluations per variant at about 10–30 s each: about 1–2.5 h per variant, so **about 12–30 h for the 12 variants**, plus about 1–1.5 h for the count verification and about 1 h for download and standardisation.
+
+### A4.3 POST-HOC dependence check of the T4.3 screen test (run 2026-12-15; `src/a4_dependence_check.py`)
+
+The pre-specified Amendment 3 (ii) test (n = 117, median Δ = −0.101, Wilcoxon p = 1.0 × 10⁻⁹; Δ = ρ(FW–BANC) − ρ(FW–male CNS)) treats the 117 types as independent. 54 of them (49 olfactory, 5 thermo/hygro) drive FlyWire into the same generic state (3.2–3.6% of neurons active) and have nearly identical Δ (IQR −0.103 to −0.098). As a post-hoc sensitivity analysis, these 54 types are treated as **one cluster**; every other type is its own cluster (64 clusters). Results (`results/screen/a4_dependence_check.json`):
+
+- collapsed Wilcoxon on the 64 cluster medians: median −0.186, p = 3.5 × 10⁻⁴; but only 40/64 clusters have Δ < 0 (exact sign test p = 0.060);
+- cluster sign-flip permutation test of the pre-specified statistic (type-level median Δ, the 54 types flipping together; 100,000 flips): p = 0.0019;
+- cluster bootstrap 95% CI of the median Δ: [−0.249, −0.051] (type-level), [−0.266, −0.045] (cluster medians);
+- the same with a 1% or 3% generic threshold, or without the calibration types: p = 0.0018–0.0029 (sign-flip), sign test p = 0.06–0.08;
+- most conservative clustering (one cluster per modality, 6 clusters): all 6 modality medians are negative, exact sign-flip p = 0.031 (the smallest possible with 6 clusters).
+
+So the direction (male CNS agrees with FlyWire more than BANC) survives every dependence-aware version, but the evidence is about p ≈ 10⁻³–10⁻², not 10⁻⁹, and the majority of independent clusters is modest (40/64). The pre-specified result is still reported first and unchanged. Smaller groups of near-duplicate responses among the 63 specific types cannot be identified from the committed files.
+
+### A4.4 POST-HOC null (b) sensitivity (run 2026-12-15; `results/xconn/a4_null_b_matched_only.csv`)
+
+Recomputing the Amendment-1 null (b) p-values (seeds 1001–1100) without the 8 unmatched BANC shuffles (92 left), or without the unmatched and knife-edge shuffles (74 BANC, 99 male CNS left), changes no p < 0.05 verdict. FlyWire–BANC jo_all and jo_ce stay non-significant (p = 0.21 → 0.18 → 0.17; 0.39 → 0.35 → 0.31). The null (b) shuffles are not re-run.
+
+### A4.5 Corrections of record (the frozen text above is not edited)
+- Amendment 3's cost estimate says "at nice 15". The scripts actually ran at `nice -n 10` (`scripts/cpu_fallback_run.sh`, `scripts/cpu_followup.sh`). A4 also uses `nice -n 10`.
+- The first sweep's count/thr1/noise0 variant re-calibrated BANC and the male CNS to ×0.7551 and ×0.4729 (its own rule-D bisection), not the frozen ×0.751 and ×0.478. That variant is therefore close to, but not identical with, the frozen primary run for those two datasets (FlyWire is identical).

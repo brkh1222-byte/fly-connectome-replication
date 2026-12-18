@@ -195,3 +195,118 @@ Every change to TASKS.md or PROPOSAL.md (or to the plan they describe) is listed
 36. **CPU runs finished** (`scripts/cpu_fallback_run.sh` 2026-12-09 02:35; `scripts/cpu_followup.sh` 2026-12-10 13:18, "ALL DONE"). These were the sweep (24/24 variants), the F6 null (100/100 shuffles), the T4.3 screen (127 types × 3 datasets), evaluation and figures. A reboot on 2026-12-07 ~19:22 was resumed (log line 2).
 37. **First full commit pushed** 2026-12-10 (5bc6444). `*.log` is now git-ignored because run logs contain local paths. One local path was stripped from `results/xconn/diagnosis/grn_banc_by_type_side.txt`.
 38. **paper/notes.md updated** (2026-12-14) with bullet results of null (b) (100 shuffles), the F6 null (100), the T4.3 screen and the T4.1 sweep. Bullets only; the student writes the paper.
+
+## 2026-12-15
+
+39. **AI-drafted paper revised** (`paper/draft_paper_ai.md`, the new editable source; HTML and PDF re-rendered). Done by the AI assistant at the student's request. The student still writes the final paper personally (CLAUDE.md).
+    - **Number audit.** Every number in the draft is mapped to its source file in `paper/numbers_provenance.md`. 18 discrepancies in the 14 Dec draft were fixed (listed in section A of that file). The main ones:
+      - the sweep used 30 trials, not 10;
+      - the sweep's noise values 1–3 are independent Poisson draws, not noise levels;
+      - null (b) p floor is 0.0099;
+      - Shiu's model size is ">125,000 neurons" (v630), not ~139,000;
+      - "validated spike-for-spike" was overstated;
+      - the male CNS window is not "just above" ×0.478;
+      - A2.1 active-type range;
+      - reference details.
+    - **New caveat found in the audit** (from `results/sweep/*/info.json`): in the T4.1 sweep, rule-D re-calibration did not reach the R1 target (±10%) in 11/12 FlyWire and 10/12 male CNS input-fraction variants. The only converged FlyWire input-fraction variant (thr5, noise0) is the only one where FlyWire P1 passes. So FlyWire's normalisation dependence is partly a calibration-convergence effect. Also, 8/100 BANC null (b) shuffles were not R1-matched. Both are now reported in the draft and added to `paper/notes.md` §2c.
+    - **Coverage.** The draft now covers null (b) (100 shuffles), the F6 null (100), the T4.3 screen (RQ3 secondary test: male CNS > BANC; the frozen 7-condition analysis made no RQ3 claim) and the T4.1 sweep (single seed per variant). A status table separates frozen primary, Amendments 1/3, the planned RQ4 sweep, and exploratory work (Amendment 2 and the diagnosis). The draft also states that Amendment 1 was written after the frozen agreement values were known (before the null runs).
+    - **Citations.** Checked against Crossref, DataCite, the arXiv API, Europe PMC and the publisher pages. Dataset citations were added: FlyWire Zenodo, BANC Dataverse, male CNS v1.0, FlyWire annotations, Shiu code. Still [UNVERIFIED]: the author order of Chen & Xi 2025 (bioRxiv and Crossref disagree), the preferred citation format for the male CNS dataset (no DOI found), and the licence of the flywire_annotations repo.
+    - **Figures.** Placeholders were added for `results/figures/fig5_screen_rq3.png` and `fig6_sweep.png`; these figures are being generated on another branch. They were not generated here. Paper figure numbers follow the order of appearance; the mapping to file names is in `paper/numbers_provenance.md` §C.
+    - **New file:** `paper/render_draft.py`, a stdlib-only Markdown → HTML renderer. The PDF is printed with headless Chrome.
+    - TASKS.md: T4.1–T4.3 ticked (finished per item 36), and Phase 5 updated.
+
+40. **Close-out of Phase 4, final figures, EXPLORATORY post-hoc analyses, and a plan for next runs.** No simulations were run. The frozen `notes/calibration.md` was not touched.
+    - **TASKS:** T4.1, T4.2 and T4.3 are ticked, with dated notes. T4.4 has a note added.
+    - **Figures** (`src/make_figures.py`), re-made from the final data:
+      - fig1–fig4 came out byte-identical to the committed versions; `cpu_followup.sh` had already re-made them on 2026-12-10.
+      - New: `fig5_screen_rq3.png` (T4.3 per-type ρ FW–BANC vs FW–male CNS, paired, with the pre-specified Wilcoxon; right panel exploratory by modality) and `fig6_sweep.png` (T4.1 passes per prediction × dataset, also split by normalisation).
+      - fig2 and fig4 now fall back to their saved CSVs (`fig2_data.csv`, `fig4_data.csv`) when the git-ignored rate/connectome files are absent, which is the case now.
+    - **Environment and data:** a `.venv` was created inside this worktree (git-ignored; numpy, scipy, pandas, pyarrow, matplotlib). Three raw data files were *read* (not copied, not modified) from the older Desktop checkout `data/raw/`:
+      - FlyWire `Supplemental_file1_neuron_annotations.tsv` (Schlegel et al. 2024), used only for modality labels and left/right counts. Its type counts equal the screen's FlyWire `n_stim` for the types checked;
+      - BANC `banc_888_meta.feather` (Harvard Dataverse);
+      - male CNS `body-annotations-male-cns-v1.0-minconf-0.5.feather` (Janelia GCS).
+
+      No code or results were taken from that checkout.
+    - **EXPLORATORY results** (`src/explore_posthoc.py` → `results/exploratory/`; methods in `notes/methods_explained.md` §7). Chosen after seeing the data and hypothesis-generating only. 16 subsets and 20 correlations were tried.
+      - *Check:* the pre-specified A3.2 (ii) test is reproduced from the committed table (n = 117, median Δ −0.101, p = 1.0 × 10⁻⁹). Δ = ρ(FW–BANC) − ρ(FW–male CNS).
+      - *Generic state.* 54 of the 117 paired types (49 olfactory, 5 thermo/hygro) drive FlyWire into almost the same state: 3.2–3.6% of neurons active, close to the R1 calibration level. They have nearly identical Δ (IQR −0.103 to −0.098; male CNS higher in 54/54). All other types are below 0.6% active, except R1-6 at 1.8%. So the pre-specified test counts what is roughly one observation 54 times. This also explains why the bootstrap 95% CI of the median Δ is so narrow ([−0.103, −0.099]).
+      - *Specific-response types only* (FlyWire < 2% active, n = 63): median Δ −0.187, male CNS higher in 61.9%, Wilcoxon p = 4.0 × 10⁻⁴, but the bootstrap 95% CI of the median is [−0.287, 0.003]. Counting the generic types once (n = 64): median −0.186, p = 3.5 × 10⁻⁴. **The male CNS > BANC direction survives, but the evidence is much weaker than the pre-specified p suggests.**
+      - *Match quality, size and modality.* Per-type ρ is only weakly related to:
+        - the neuron-count match: FW–BANC Spearman −0.11, p = 0.23; FW–male CNS −0.01, p = 0.94;
+        - type size (log neuron count): FW–BANC 0.17, p = 0.07; FW–male CNS −0.18, p = 0.050.
+
+        Δ correlates with log2 of the evaluation-set size ratio BANC/male CNS (Spearman −0.31, p = 6 × 10⁻⁴). Other checks:
+        - Types well matched in both datasets (counts within ×1.5, n = 59): median Δ −0.100, p = 6.1 × 10⁻⁵.
+        - OLS adjusting for count mismatch and evaluation-set size: intercept −0.155 (bootstrap 95% CI −0.212 to −0.102).
+        - Median Δ is negative in every modality: olfactory −0.10, gustatory −0.15, mechanosensory −0.36, thermo/hygro −0.09, unknown −0.39, visual (n = 1) −1.20.
+        - Beating null (a), BANC vs male CNS: gustatory 16/33 vs 24/33; mechanosensory 6/15 vs 15/18.
+      - *BANC left-side gap.* The screen stimulated both sides, so left- and right-stimulated types cannot be compared. Instead, a per-type BANC left/right index was built from the metadata (BANC counts rebuilt exactly: 127/127 match the screen's `n_stim`).
+        - The left deficit is mostly gustatory (median log2 output left/right −0.47) and mechanosensory (−1.19); olfactory is balanced (+0.04).
+        - Types with a *stronger* left deficit have a *less* negative Δ: Spearman −0.20, p = 0.04, all types; −0.29, p = 0.03, specific types. This is the opposite of what the gap hypothesis predicts.
+        - In contrast, among specific types, the 9 balanced types have median Δ +0.003 (p = 0.57), while the 46 left-weaker types have −0.191 (p = 2.6 × 10⁻⁴).
+        - **Inconclusive:** the left gap is not supported as the driver, but it is not excluded either (small n, and the analyses point in opposite directions).
+      - *Sweep (E4).* Across the 24 variants, the male CNS agrees more than BANC in sugar 23/24, jo_all 24/24, jo_ce 23/24 and jo_f 20/24. BANC agrees more in sugar+bitter (male CNS higher in only 1/24) and sugar+ir94e (0/24). Water is 12/24. Overall 103/168 variant × condition cases. The variants are not independent.
+    - **Plan for next runs:** `notes/next_steps.md` (not launched). In order:
+      1. A split-half noise ceiling for the screen, about 3.5–8.5 h (FlyWire).
+      2. A multi-seed sweep for the grooming conditions, about 15–48 h.
+      3. The full multi-seed sweep, about 33–102 h.
+      4. A 30-trial screen, about 12–36 h.
+
+      All estimates come from logged timings.
+    - **Inconsistencies found** (recorded here, not silently fixed):
+      - (a) **The per-neuron rate files of all CPU runs and `data/std/` are not on this machine.** They are git-ignored, and a search under the home folder found none. Only the committed summaries remain, so any re-evaluation that needs per-neuron rates (e.g. bootstrap CIs for the frozen 7-condition agreement) needs new simulations. `sweep.py` and `screen.py` would also re-simulate everything if started now. Before any new run, the data must be downloaded again: the Desktop copy's FlyWire connections file is incomplete (`.part`).
+      - (b) PC 35's "about 44 min per variant" held only for the first 8 sweep variants. The last 16 took 1.8–2.0 h each: every run was about 2.4× slower for all datasets, from 2026-12-07 16:35 on. The cause is not logged.
+      - (c) The sweep's `count_thr1_noise0_seed0` variant is not exactly the frozen run for BANC and the male CNS. Its own rule-D re-calibration landed at ×0.7551 / ×0.4729, against the frozen ×0.751 / ×0.478. Examples: BANC P6 1.32 vs 1.23 Hz; male CNS P5 99.9/70.1 vs 100.6/71.1 Hz. FlyWire is identical.
+      - (d) `paper/notes.md` §5 says CLAUDE.md still mentions a remote H100. The current CLAUDE.md already says there is no H100.
+      - (e) `paper/notes.md` §4 lists `results/sweep/input_fraction_thr5_noise1_seed0/` as a smoke-test leftover. It is now a full 30-trial variant (`DONE.json` 2026-12-08 22:42).
+      - (f) Amendment 3's cost estimate says "nice 15"; the scripts used `nice -n 10`. This was not changed, because calibration.md is frozen.
+      - (g) The A3.2 "runaway" flag (> 5% active) never triggered, but 54 types sit at about 3.5% (see "Generic state" above).
+
+41. **Amendment 4 (2026-12-15): fix the sweep calibration; post-hoc checks; citations; housekeeping.** Done by the AI assistant at the student's request (coordinator task). No connectome simulation was run on this machine. Only the frozen file's *appended* Amendment 4 section is new; no existing line of `notes/calibration.md` was changed.
+    - **Amendment 4 appended to `notes/calibration.md`.** It was written after the sweep, null (b) and screen results were known, before any A4 run, and says so.
+      - **sha256 of notes/calibration.md after Amendment 4: `35907efd32a9934733b56cfda7d981ea77c585ec142ca9f076aafdc0f3388363`.** The part before the Amendment 4 header still hashes to the Amendment 3 value `ab86b96d…`; all earlier hashes can be re-checked the same way (`scripts/imac_a4_run.sh` does). Local copy: `data/calibration_amendment4_2026-12-15.md` (git-ignored).
+    - **A4.1 diagnosis** (`src/a4_diagnose_calibration.py` → `results/sweep/a4_calibration_diagnosis.{csv,json}`), from the stored search traces:
+      - the input-fraction misses (FlyWire 11/12, male CNS 10/12) used all 12 steps and narrowed to a 0.15% bracket;
+      - across that bracket the R1 response jumps ×2.4–2.6 (medians), across the whole ±10% band. So the search range and step count were not the cause; the response is near-discontinuous;
+      - the old code then used the closest point, on either side of the jump. 4 FlyWire traces are non-monotone. The 2 male CNS "matches" are knife-edge;
+      - count calibrations: 36/36 matched, but none has a stored point within 2%, so smoothness is unchecked;
+      - null (b): 8/100 BANC unmatched (6 jump, 2 step cap) and 18 BANC + 1 male CNS knife-edge;
+      - the frozen plan required D to rise smoothly and stay below runaway, otherwise rule C; the sweep code never checked this.
+    - **A4.2 (pre-specified, to run on the iMac).**
+      - New `src/calib_a4.py`: rule D with validity checks (±2% scale must stay within ±25% of the target, rising, below 5% runaway). If D is not valid for every dataset of a variant, all three datasets use rule C = s\*/s\*_ref (runaway onset by bisection; s\*_ref measured on frozen FlyWire). Rule A is the flagged last resort. It has a self-test.
+      - Re-run of the 12 input-fraction variants × 3 datasets × 7 conditions × 30 trials into `results/sweep_a4/`.
+      - R1-only check of the 36 count scales (`--verify_scales_from results/sweep`), which also tests reproducibility (frozen FlyWire must give 5,024 ± 2%).
+      - Pre-specified summaries (1)–(5) in `src/a4_report.py` → `a4_report.json` and `results/figures/fig7_sweep_a4.png`.
+    - **`src/sweep.py` changes:**
+      - `--calibration {v1,a4}`; `--out`. a4 refuses to write into `results/sweep`;
+      - summary tables are rebuilt from all finished variants in `--out` (no more overwriting);
+      - per-dataset checkpoints with atomic writes;
+      - per-neuron rates in `results_local/sweep_a4_rates/` (new `.gitignore` entry `results_local/`, with a README inside);
+      - `--verify_scales_from`; `--evaluate_only`.
+
+      v1 behaviour is unchanged: `--evaluate_only` on a copy of `results/sweep` reproduced both summary CSVs byte-for-byte.
+    - **Data check before simulating** (`src/a4_verify_data.py`): the rebuilt `dataset_summary.csv`, the 127 × 3 screen type counts, the R1 set sizes and the first sweep's stimulus-set sizes must all match.
+    - **`scripts/imac_a4_run.sh`** (`--check`, `--smoke`, `--start`, `--status`, `--stop`, `--run`): venv → hash checks → download (Zenodo, Janelia GCS, Harvard Dataverse via `src/get_*.py`) → standardise/match + verify → count check → A4 sweep → report. It runs under `nohup caffeinate -i nice -n 10` with 6 threads and is resumable at every step. Student guide: `notes/imac_run_instructions.md`.
+      - Tested here: `--smoke` PASS (synthetic 2,000-neuron networks; both the rule-D and the rule-C path; count-check path; report; kill-and-resume mid-variant).
+      - `--check`: venv, hashes and all three sources reachable (sizes listed, nothing downloaded).
+      - Not tested here: the real download and the real-data run (no data on this MacBook, by instruction).
+      - Estimate: about 14–33 h in total.
+    - **A4.3 POST-HOC screen dependence check** (`src/a4_dependence_check.py` → `results/screen/a4_dependence_check.json`), with the 54 generic-state types as one cluster:
+      - collapsed n = 64: median −0.186, Wilcoxon p = 3.5 × 10⁻⁴; sign test 40/64, p = 0.060;
+      - cluster sign-flip of the pre-specified median: p = 0.0019;
+      - cluster-bootstrap CI [−0.249, −0.051];
+      - modality clusters: 6/6 negative, p = 0.031;
+      - 1%/3% thresholds and without the calibration types: similar.
+    - **A4.4 POST-HOC null (b) sensitivity** (`results/xconn/a4_null_b_matched_only.csv`): no verdict changes without the unmatched or knife-edge shuffles. Found on the way: `null_b_rescaled.csv` includes seeds 1–2 of the round-3 test (102 rows for 4 conditions). The paper's p-values correspond to seeds 1001–1100 (correct).
+    - **Citations resolved** (`notes/citation_check.md`; `paper/numbers_provenance.md` §D addendum; only [9], [D3], [D4] edited in `paper/draft_paper_ai.md`; HTML/PDF not re-rendered):
+      - [9]: keep Chen, Xi (the preprint byline). Crossref and the bioRxiv API list Xi first, from the submission metadata.
+      - [D3]: no dataset DOI or "how to cite" exists. Cite Berg 2026 plus a versioned data entry (released 8 Jun 2026, bucket path, CC BY 4.0).
+      - [D4]: the pinned commit is v3.2.0. Its README asks to cite Berg, Schlegel, Tastekin 2026, Matsliah 2024 and Dorkenwald. The repository has no licence; the first version is CC BY 4.0 as part of Schlegel 2024.
+    - **Paper text** for the LaTeX agent: `paper/a4_text_for_paper.md` (Methods/Results/Limitations, status-table row, citation fixes, dependence numbers; `[A4: …]` placeholders for the iMac results).
+    - **Housekeeping (item 40 d–f, b, c)**, recorded as appended corrections. Nothing was rewritten:
+      - `paper/notes.md` §6: CLAUDE.md has no H100; `input_fraction_thr5_noise1_seed0` is a full variant; baseline ×0.7551/×0.4729; 44 min only for the first 8 variants;
+      - `notes/calibration.md` A4.5: nice 10, not 15; the baseline scales;
+      - `notes/next_steps.md`: update section;
+      - `TASKS.md`: new T4.5;
+      - `notes/methods_explained.md` §8.
+    - **Correction to item 35:** "about 44 min per variant" applied to the first 8 variants only; the last 16 took 1.8–2.0 h each (item 40b).

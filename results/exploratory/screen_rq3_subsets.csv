@@ -1,0 +1,17 @@
+subset,n,median_delta,frac_mcns_higher,wilcoxon_p
+all paired types (pre-specified set),117,-0.101,0.795,9.959e-10
+well-matched in both (counts within x1.5 of FlyWire),59,-0.1,0.763,6.124e-05
+evaluation sets >= 20 types in both pairs,96,-0.1,0.823,8.634e-09
+generic-state types only (FlyWire >= 2% active),54,-0.1,1,1.623e-10
+specific-response types only (FlyWire < 2% active),63,-0.187,0.619,0.000401
+generic-state types collapsed to ONE observation (their median) + specific types,64,-0.186,0.625,0.0003465
+without gustatory,84,-0.101,0.869,6.007e-10
+without mechanosensory,102,-0.1,0.814,4.084e-10
+without olfactory,64,-0.186,0.672,0.0001172
+without thermo/hygro,110,-0.102,0.8,4.663e-09
+without unknown,109,-0.1,0.789,2.632e-08
+without visual,116,-0.101,0.793,1.663e-09
+"BANC left/right balanced (output ratio within x1.5, flag diff <= 0.1)",26,-0.1,0.808,0.001708
+BANC left weaker (output ratio < 1/1.5 or flag diff > 0.1),82,-0.102,0.805,1.128e-07
+specific-response AND BANC left/right balanced,9,0.003,0.444,0.5703
+specific-response AND BANC left weaker,46,-0.191,0.652,0.0002552

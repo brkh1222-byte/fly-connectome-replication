@@ -15,3 +15,6 @@ venv/
 
 # run logs contain local paths/usernames (same rule as the mouse repo)
 *.log
+
+# Amendment 4: large local outputs (per-neuron rates, run logs). Not in git; back them up yourself.
+results_local/
