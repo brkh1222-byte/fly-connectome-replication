@@ -5,7 +5,7 @@ Why this is needed
 Shiu et al. ran their paper on FlyWire *v630*. Their notebook lists the neurons
 they stimulated by v630 "root IDs". A root ID changes whenever a neuron is
 edited, so some v630 IDs no longer exist in v783. The usual way to translate IDs
-is the CAVE service, which we must not use (under-18 terms). Instead we:
+is the CAVE service, which this project does not use (project rule). Instead we:
 
 1. keep every v630 ID that still exists unchanged in v783 (Shiu's
    Completeness_783.csv lists all v783 neurons in the model), and
