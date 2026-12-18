@@ -63,27 +63,33 @@
 
 \begin{abstract}
 \noindent
-Scientists can now map every neuron and every connection in a fruit fly's brain, and computer
-models built on such a map can predict behaviour. \citet{shiu2024} built a simple model of all
-neurons in one fly's brain map, the FlyWire connectome. It predicted which neurons drive feeding
-and antennal grooming, and several of these predictions were later confirmed in living flies. But
-each map comes from a single fly, so it is not known whether the predictions hold for flies in
-general or only for that one map. We rebuilt the model, checked that it gives the same results as
-the original code, and ran the same experiments on the brain maps of two other flies, a second
-female (BANC) and a male (the male CNS). The analysis plan was fixed in advance. All seven
-predictions passed on FlyWire. On the male CNS the three grooming predictions held, but sugar and
-water did not activate the feeding motor neuron MN9. On BANC only two of the grooming predictions
-passed. Activity patterns across matched cell types agreed only modestly between the maps
-(Spearman $\rho$ = \RRhoRangeAll). In a screen of \RScrNTypes\ sensory cell types, FlyWire agreed
-more with the male CNS than with BANC, but the evidence was moderate once near-identical
-responses were counted only once (cluster sign-flip $p$ = \RDepFlipP). Because the three maps
-differ in the animal, its sex and the way each map was made, this difference cannot be
-attributed to sex or to individual variation. The feeding failures held across all
-\RSwNVariants\ versions of the model that we tested. A second way of setting connection strengths
+Scientists can now map every neuron and every connection in a fruit fly's brain (a connectome),
+and computer models built on such a map can predict behaviour. \citet{shiu2024} built a model of
+all neurons in one fly's brain map, the FlyWire connectome. Each neuron is a simple leaky
+integrate-and-fire (LIF) unit, and each connection is weighted by its number of synapses. The
+model predicted which neurons drive feeding and antennal grooming, and several of these
+predictions were later confirmed in living flies. But each map comes from a single fly, so it is
+not known whether the predictions hold for flies in general or only for that one map. We rebuilt
+the model in PyTorch, checked that it gives the same results as the original Brian2 code, and ran
+the same experiments on the maps of two other flies. These are a second female (the brain and
+nerve cord connectome, BANC) and a male (the male central nervous system, male CNS). Each map
+received its own weight per synapse, calibrated on a smell (olfactory) reference stimulus that
+is not part of any prediction, and the analysis plan was fixed in advance (pre-registered). All
+seven predictions passed on FlyWire. On the male CNS the three antennal grooming predictions
+held, but sugar and water taste neurons (gustatory receptor neurons) did not activate the feeding
+motor neuron MN9. On BANC only the two predictions about the grooming neuron aBN1 passed.
+Activity patterns across matched cell types agreed only modestly between the maps (Spearman
+$\rho$ = \RRhoRangeAll). In a screen of \RScrNTypes\ sensory cell types, FlyWire agreed more with
+the male CNS than with BANC (Wilcoxon signed-rank test), but the evidence was moderate once
+near-identical responses were counted only once (cluster sign-flip test, $p$ = \RDepFlipP).
+Because the three maps differ in the animal, its sex and the way each map was made, this
+difference cannot be attributed to sex or to individual variation. The feeding failures held in
+all \RSwNVariants\ model variants of a robustness sweep (synapse thresholds, edge noise and weight
+normalisation). A second way of setting connection strengths, input-fraction normalisation,
 could not be calibrated cleanly, so it could not settle whether the choice of method matters.
-Predictions from a model built on one fly's brain map therefore depend strongly on the map and on
-how connection strengths are carried from one map to another. Such predictions should be tested
-on other maps before they are taken as true for the species.
+Predictions from a model built on one fly's connectome therefore depend strongly on the map and
+on how connection strengths are carried from one map to another. Such predictions should be
+tested on other connectomes before they are taken as true for the species.
 
 \medskip\noindent\textbf{Keywords:} connectome; \textit{Drosophila}; whole-brain model;
 leaky integrate-and-fire; replication; FlyWire; BANC; male CNS; pre-specified analysis
@@ -980,7 +986,7 @@ project administration and supervision. The author directed the work, approved t
 analysis plan and its amendments, approved the manuscript, and takes full responsibility for its
 content.
 
-\paragraph{Use of AI tools.} An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts, edited. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
+\paragraph{Use of AI tools.} An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
 
 \paragraph{Competing interests.} The author is the founder of Hologemma, which provided
 computing devices for this work. Hologemma has no commercial interest related to this
