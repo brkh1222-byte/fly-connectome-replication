@@ -1,0 +1,14 @@
+{
+ "dataset": "flywire",
+ "scale_first_sweep": 1.0,
+ "r1_first_sweep": 5098,
+ "r1_now": 5098,
+ "r1_minus2pct": 4968,
+ "r1_plus2pct": 5333,
+ "in_band": true,
+ "d_i": true,
+ "d_ii": true,
+ "verified": true,
+ "reproduced_exactly": true,
+ "wall_s": 41.8
+}

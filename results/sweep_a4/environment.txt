@@ -1,0 +1,13 @@
+git_commit: 77f299ed4fa837178d45251ad50c3f3a8fe4c09f
+git_branch: fixes
+machine: Apple M3; cores: 8
+macOS: 13.5
+python: Python 3.14.7
+threads: OMP_NUM_THREADS=6; nice: 10
+packages:
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+torch==2.11.0

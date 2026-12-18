@@ -1,0 +1,253 @@
+scales,dataset,prediction,description,criterion,value,extra,result
+input_fraction_thr1_noise0_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise0_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise0_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise0_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise0_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,1.55 / 3.17,,pass
+input_fraction_thr1_noise0_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,14.85,,pass
+input_fraction_thr1_noise0_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),4.07,ratio 0.27,fail
+input_fraction_thr1_noise0_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise0_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise0_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise0_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise0_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise0_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise0_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr1_noise0_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise0_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise0_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise0_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise0_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise0_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,28.92,,pass
+input_fraction_thr1_noise0_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr1_noise1_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise1_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise1_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise1_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise1_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise1_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,13.73,,pass
+input_fraction_thr1_noise1_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),4.13,ratio 0.30,fail
+input_fraction_thr1_noise1_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise1_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise1_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise1_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise1_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise1_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise1_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr1_noise1_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise1_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise1_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise1_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise1_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise1_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,29.32,,pass
+input_fraction_thr1_noise1_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr1_noise2_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise2_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise2_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise2_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise2_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 1.93,,fail
+input_fraction_thr1_noise2_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,13.75,,pass
+input_fraction_thr1_noise2_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),1.37,ratio 0.10,pass
+input_fraction_thr1_noise2_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise2_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise2_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise2_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise2_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise2_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise2_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr1_noise2_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise2_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise2_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise2_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise2_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise2_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,28.42,,pass
+input_fraction_thr1_noise2_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr1_noise3_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise3_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise3_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise3_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise3_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.25 / 1.57,,fail
+input_fraction_thr1_noise3_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,12.57,,pass
+input_fraction_thr1_noise3_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),6.43,ratio 0.51,fail
+input_fraction_thr1_noise3_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise3_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise3_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise3_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise3_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise3_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise3_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr1_noise3_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise3_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr1_noise3_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise3_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr1_noise3_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr1_noise3_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,27.32,,pass
+input_fraction_thr1_noise3_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr3_noise0_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise0_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise0_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise0_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise0_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,23.30 / 16.02,,pass
+input_fraction_thr3_noise0_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,26.17,,pass
+input_fraction_thr3_noise0_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),9.38,ratio 0.36,fail
+input_fraction_thr3_noise0_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise0_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise0_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise0_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise0_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise0_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,1.4,,pass
+input_fraction_thr3_noise0_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr3_noise0_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise0_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise0_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise0_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise0_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise0_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,33.22,,pass
+input_fraction_thr3_noise0_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr3_noise1_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise1_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise1_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise1_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise1_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,2.67 / 0.52,,fail
+input_fraction_thr3_noise1_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,14.38,,pass
+input_fraction_thr3_noise1_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),4.83,ratio 0.34,fail
+input_fraction_thr3_noise1_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise1_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise1_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise1_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise1_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise1_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise1_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr3_noise1_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise1_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise1_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise1_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise1_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise1_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,31.38,,pass
+input_fraction_thr3_noise1_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr3_noise2_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise2_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise2_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise2_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise2_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,1.45 / 7.67,,pass
+input_fraction_thr3_noise2_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,15.93,,pass
+input_fraction_thr3_noise2_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),3.3,ratio 0.21,fail
+input_fraction_thr3_noise2_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise2_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise2_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise2_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise2_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise2_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.07,,fail
+input_fraction_thr3_noise2_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,not testable
+input_fraction_thr3_noise2_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise2_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise2_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise2_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise2_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise2_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,32.58,,pass
+input_fraction_thr3_noise2_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr3_noise3_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise3_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise3_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise3_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise3_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,9.57 / 11.82,,pass
+input_fraction_thr3_noise3_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,16.22,,pass
+input_fraction_thr3_noise3_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),10.78,ratio 0.66,fail
+input_fraction_thr3_noise3_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise3_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise3_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise3_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise3_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise3_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise3_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr3_noise3_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise3_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr3_noise3_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise3_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr3_noise3_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr3_noise3_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,29.13,,pass
+input_fraction_thr3_noise3_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr5_noise0_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise0_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise0_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise0_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.02,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise0_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,25.00 / 18.98,,pass
+input_fraction_thr5_noise0_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,29.48,,pass
+input_fraction_thr5_noise0_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),13.08,ratio 0.44,fail
+input_fraction_thr5_noise0_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise0_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise0_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise0_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise0_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr5_noise0_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.6,,fail
+input_fraction_thr5_noise0_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,not testable
+input_fraction_thr5_noise0_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise0_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise0_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise0_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise0_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.05 / 0.00,,fail
+input_fraction_thr5_noise0_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,37.75,,pass
+input_fraction_thr5_noise0_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr5_noise1_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise1_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise1_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise1_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise1_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,12.40 / 10.13,,pass
+input_fraction_thr5_noise1_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,20.27,,pass
+input_fraction_thr5_noise1_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),9.82,ratio 0.48,fail
+input_fraction_thr5_noise1_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise1_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise1_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise1_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise1_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr5_noise1_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise1_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr5_noise1_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise1_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise1_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise1_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise1_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr5_noise1_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,32.62,,pass
+input_fraction_thr5_noise1_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr5_noise2_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise2_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise2_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise2_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise2_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,15.65 / 16.95,,pass
+input_fraction_thr5_noise2_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,25.98,,pass
+input_fraction_thr5_noise2_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),5.67,ratio 0.22,fail
+input_fraction_thr5_noise2_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise2_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise2_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise2_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise2_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr5_noise2_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.1,,fail
+input_fraction_thr5_noise2_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,not testable
+input_fraction_thr5_noise2_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise2_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise2_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise2_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise2_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr5_noise2_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,36.1,,pass
+input_fraction_thr5_noise2_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass
+input_fraction_thr5_noise3_seed0,flywire,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise3_seed0,flywire,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise3_seed0,flywire,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise3_seed0,flywire,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise3_seed0,flywire,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,17.05 / 18.03,,pass
+input_fraction_thr5_noise3_seed0,flywire,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,20.1,,pass
+input_fraction_thr5_noise3_seed0,flywire,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),12.03,ratio 0.60,fail
+input_fraction_thr5_noise3_seed0,banc,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise3_seed0,banc,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise3_seed0,banc,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise3_seed0,banc,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise3_seed0,banc,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr5_noise3_seed0,banc,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise3_seed0,banc,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,,not testable
+input_fraction_thr5_noise3_seed0,male_cns,P1,sugar GRNs 100 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise3_seed0,male_cns,P2,water GRNs 160 Hz -> MN9,MN9 >= 1 Hz,0.0,,fail
+input_fraction_thr5_noise3_seed0,male_cns,P3,bitter 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise3_seed0,male_cns,P4,ir94e 200 Hz inhibits sugar-evoked MN9,MN9(combo) <= 0.8 x MN9(sugar),0.0,MN9 sugar alone 0,not testable
+input_fraction_thr5_noise3_seed0,male_cns,P5,JO-C/E+JO-F 160 Hz -> aDN1 and aDN2,aDN1 >= 1 and aDN2 >= 1 Hz,0.00 / 0.00,,fail
+input_fraction_thr5_noise3_seed0,male_cns,P6,JO-C/E 150 Hz -> aBN1,aBN1 >= 1 Hz,32.75,,pass
+input_fraction_thr5_noise3_seed0,male_cns,P7,JO-F 150 Hz does not drive aBN1,aBN1(JO-F) < 0.2 x aBN1(JO-C/E),0.0,ratio 0.00,pass

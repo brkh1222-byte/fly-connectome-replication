@@ -1,0 +1,118 @@
+{
+ "status": "Amendment 4 (pre-specified 2026-12-15, before the re-run); descriptive, one seed per variant",
+ "(1) input_fraction passes, first sweep": {
+  "banc P1": "0/12",
+  "banc P2": "0/12",
+  "banc P3": "0/0",
+  "banc P4": "0/0",
+  "banc P5": "0/12",
+  "banc P6": "3/12",
+  "banc P7": "3/3",
+  "flywire P1": "1/12",
+  "flywire P2": "2/12",
+  "flywire P3": "1/1",
+  "flywire P4": "0/1",
+  "flywire P5": "12/12",
+  "flywire P6": "12/12",
+  "flywire P7": "0/12",
+  "male_cns P1": "0/12",
+  "male_cns P2": "0/12",
+  "male_cns P3": "0/0",
+  "male_cns P4": "0/0",
+  "male_cns P5": "9/12",
+  "male_cns P6": "12/12",
+  "male_cns P7": "12/12"
+ },
+ "(1) input_fraction passes, Amendment 4": {
+  "banc P1": "0/12",
+  "banc P2": "0/12",
+  "banc P3": "0/0",
+  "banc P4": "0/0",
+  "banc P5": "0/12",
+  "banc P6": "1/12",
+  "banc P7": "1/1",
+  "flywire P1": "0/12",
+  "flywire P2": "0/12",
+  "flywire P3": "0/0",
+  "flywire P4": "0/0",
+  "flywire P5": "8/12",
+  "flywire P6": "12/12",
+  "flywire P7": "1/12",
+  "male_cns P1": "0/12",
+  "male_cns P2": "0/12",
+  "male_cns P3": "0/0",
+  "male_cns P4": "0/0",
+  "male_cns P5": "0/12",
+  "male_cns P6": "12/12",
+  "male_cns P7": "12/12"
+ },
+ "(1) count passes, first sweep (unchanged)": {
+  "banc P1": "0/12",
+  "banc P2": "0/12",
+  "banc P3": "0/0",
+  "banc P4": "0/0",
+  "banc P5": "0/12",
+  "banc P6": "3/12",
+  "banc P7": "3/3",
+  "flywire P1": "12/12",
+  "flywire P2": "11/12",
+  "flywire P3": "12/12",
+  "flywire P4": "12/12",
+  "flywire P5": "12/12",
+  "flywire P6": "12/12",
+  "flywire P7": "8/12",
+  "male_cns P1": "0/12",
+  "male_cns P2": "0/12",
+  "male_cns P3": "0/0",
+  "male_cns P4": "0/0",
+  "male_cns P5": "12/12",
+  "male_cns P6": "12/12",
+  "male_cns P7": "12/12"
+ },
+ "(1) n input_fraction variants finished": 12,
+ "(2) predictions whose input_fraction verdict changed (variant x dataset)": 23,
+ "figure": "results/figures/fig7_sweep_a4.png",
+ "(3) calibration rule used (variant x dataset)": {
+  "banc": {
+   "C": 12
+  },
+  "flywire": {
+   "C": 12
+  },
+  "male_cns": {
+   "C": 12
+  }
+ },
+ "(3) rule-D valid (variant x dataset)": {
+  "banc": "11/12",
+  "flywire": "0/12",
+  "male_cns": "0/12"
+ },
+ "(3) flagged (rule A)": [],
+ "(4) male CNS agrees more than BANC (rho), input_fraction, first sweep": {
+  "jo_all": "12/12",
+  "jo_ce": "12/12",
+  "jo_f": "12/12",
+  "sugar": "12/12",
+  "sugar+bitter": "1/12",
+  "sugar+ir94e": "0/12",
+  "water": "12/12"
+ },
+ "(4) male CNS agrees more than BANC (rho), input_fraction, Amendment 4": {
+  "jo_all": "12/12",
+  "jo_ce": "12/12",
+  "jo_f": "12/12",
+  "sugar": "12/12",
+  "sugar+bitter": "0/12",
+  "sugar+ir94e": "0/12",
+  "water": "12/12"
+ },
+ "(5) count variants: first-sweep scale passes the A4 rule-D checks": {
+  "banc": "12/12",
+  "flywire": "12/12",
+  "male_cns": "12/12"
+ },
+ "(5) count variants not verified": [],
+ "(5) R1 at the first-sweep scale reproduced exactly": "12/36",
+ "(5) max |R1 now - R1 first sweep| / R1 first sweep": 0.0378
+}

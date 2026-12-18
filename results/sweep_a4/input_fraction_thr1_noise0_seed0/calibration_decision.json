@@ -1,0 +1,21 @@
+{
+ "variant": "input_fraction_thr1_noise0_seed0",
+ "s_star_ref": 1.2664728126663718,
+ "decision": {
+  "flywire": {
+   "rule": "C",
+   "scale": 2.0962634131475286,
+   "flag": ""
+  },
+  "banc": {
+   "rule": "C",
+   "scale": 2.3763862930498516,
+   "flag": ""
+  },
+  "male_cns": {
+   "rule": "C",
+   "scale": 0.7485429113516381,
+   "flag": ""
+  }
+ }
+}
