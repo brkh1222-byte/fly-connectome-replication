@@ -1,0 +1,44 @@
+{
+  "title": "Code, analysis plan and results for “Do whole-brain fly connectome simulations replicate across individuals?”",
+  "upload_type": "software",
+  "description": "<p>Research compendium for the preprint <em>Do whole-brain fly connectome simulations replicate across individuals?</em></p><p>It contains the PyTorch re-implementation of the Shiu et al. (2024) leaky integrate-and-fire whole-brain model and its validation against Brian2, the frozen analysis plan and its dated amendments, the cross-connectome result tables (FlyWire v783, BANC v888, male CNS v1.0), the figures and the manuscript (PDF and LaTeX source). The connectome data are not included; they are public under CC BY 4.0 from Zenodo (FlyWire), Harvard Dataverse (BANC) and the Janelia public bucket (male CNS).</p><p>Licences: code under MIT (see LICENSE). Files in results/ are derived from the CC BY 4.0 datasets and remain subject to their attribution terms.</p><p>An AI assistant (Claude, Anthropic) wrote the analysis code under the author's direction; see the paper's AI-use statement.</p>",
+  "creators": [
+    {
+      "name": "Jadamba, Berkh",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "Drosophila",
+    "connectome",
+    "whole-brain model",
+    "leaky integrate-and-fire",
+    "FlyWire",
+    "BANC",
+    "male CNS",
+    "replication",
+    "pre-registration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1038/s41586-024-07763-9",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.10676866",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.7910/DVN/7WTH1N",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ]
+}

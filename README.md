@@ -12,7 +12,7 @@ Reproduce Shiu on FlyWire v783 → GPU port (PyTorch) → standardise BANC and t
 
 ## Status
 
-🟡 Setup, data and reproduction phase (Dec 2026). See TASKS.md for what is done.
+✅ Finished (18 December 2026). Preprint: [paper/main.pdf](paper/main.pdf) (LaTeX source in `paper/`). Archived on Zenodo (DOI in the paper and on the release page).
 
 ## How to run (CPU, small settings)
 
