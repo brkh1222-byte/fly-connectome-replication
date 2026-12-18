@@ -54,7 +54,7 @@
 \author{Berkh Jadamba\\[4pt]
 \small Independent researcher\\
 \small Correspondence: \href{mailto:berkh@hologemma.com}{berkh@hologemma.com}}
-\date{Preprint, 15 December 2026}
+\date{Preprint, 18 December 2026}
 
 \begin{document}
 \maketitle
@@ -68,7 +68,7 @@
 predicted which neurons drive feeding and antennal grooming, and several of these predictions
 were confirmed experimentally. A connectome comes from one animal, so it is not known whether
 the predictions reflect the species' wiring or one reconstruction. We re-implemented the model in
-PyTorch and validated it against the original Brian2 code: spike trains were identical on small
+PyTorch and validated it against the original Brian2 code. Spike trains were identical on small
 random networks, and differences on the full brain were within trial-to-trial noise. We then ran
 the same simulations on two other connectomes, BANC (a female brain and nerve cord) and the male
 central nervous system (CNS). Each dataset received one weight scale, fixed in advance from an
@@ -83,15 +83,17 @@ shuffle null in \RNBeatB. In a pre-specified
 screen of \RScrNTypes\ sensory cell types, FlyWire agreed more with the male CNS than with BANC
 (median $\Delta\rho$ = \RScrDelta, $n$ = \RScrNPaired; Wilcoxon $p$ = \RScrP). Because \RGenN\ of
 these types drive the network into the same generic state, this $p$-value overstates the
-evidence: in post-hoc analyses that count that group once, the direction held, but the evidence
+evidence. In post-hoc analyses that count that group once, the direction held, but the evidence
 was moderate (cluster sign-flip $p$ = \RDepFlipP; \RDepSignNeg\ of \RDepNClusters\ independent
 clusters favoured the male CNS, sign test $p$ = \RDepSignP). Individual, sex and reconstruction
 pipeline differ at once between these datasets, so the difference cannot be attributed to sex
 or to individuality. Across a \RSwNVariants-variant robustness sweep, the taste failures held in
 every variant, and FlyWire's own sugar prediction held in all synapse-count variants. Under
-input-fraction weights the calibration failed in most variants, because the reference response
-jumps abruptly with the weight scale; these variants are being re-run with a corrected,
-pre-specified calibration.
+input-fraction weights no weight scale matched the reference response in FlyWire or the male CNS,
+because the response jumps abruptly with the scale. At the pre-specified fallback scale these
+networks were much less active, and FlyWire's taste predictions failed in every input-fraction
+variant, so this part of the sweep cannot separate an effect of normalisation from an effect of
+lower overall activity.
 Exploratory analyses found weaker first-hop taste connections and incompletely reconstructed
 left-side taste neurons in BANC, and a narrow weight window (\(\times\)0.65--0.70) in which the
 male CNS reproduces all seven predictions. Whole-brain LIF predictions therefore depend strongly
@@ -559,18 +561,18 @@ class; ticks are medians.}
 \label{sec:sweep}
 
 The taste failures of BANC and the male CNS held in all \RSwNVariants\ variants
-(Table~\ref{tab:sweep}, Fig.~\ref{fig:sweep}). The grooming predictions on the male CNS were
-robust: its only P5 failures were the \RSwMcnsPfiveNFail\ input-fraction variants with Poisson draw
-\RSwMcnsPfiveFailNoise, in which aDN2 stayed below 1~Hz. BANC P6 passed in only \RSwBancAllPsix\
-variants, scattered across the grid.
+(Table~\ref{tab:sweep}, Fig.~\ref{fig:sweep}). In the count variants, where every calibration
+was valid, the grooming predictions on the male CNS were robust (P5 \RSwMcnsCtPfive, P6
+\RSwMcnsCtPsix, P7 \RSwMcnsCtPseven); its input-fraction results are reported with the re-run
+below. BANC P6 passed in only \RSwBancAllPsix\ variants, scattered across the grid.
 
 In the first run of the sweep, FlyWire's own predictions appeared to depend on the
 normalisation. P1 passed in \RSwFwCtPone\ synapse-count variants but in only \RSwFwIfPone\
 input-fraction variants (\RSwFwIfPonePassVariant); P2 in \RSwFwCtPtwo\ and \RSwFwIfPtwo; and P7
 in \RSwFwCtPseven\ count variants and \RSwFwIfPseven\ input-fraction variants, because under input
 fraction JO-F drove aBN1 too strongly. These input-fraction results are not valid tests, however,
-because their calibration failed (next paragraph). Following Amendment~4, we do not interpret
-them until the re-run is complete.
+because their calibration failed (next paragraph). Following Amendment~4, they are replaced by
+the re-run below.
 
 \paragraph{Calibration failure under input-fraction weights (Amendment~4 diagnosis).} In
 \RSwUnmFwIf\ of \RSwNIf\ input-fraction variants for FlyWire, and \RSwUnmMcnsIf\ of \RSwNIf\ for
@@ -599,25 +601,40 @@ FlyWire--BANC JO-all and JO-C/E stayed non-significant ($p$ = \RNbBancJoAllSeq\ 
 \RNbBancJoCeSeq), and every other $p$ stayed at or below \RNbOtherMaxP.
 
 \paragraph{Re-run with the corrected calibration (Amendment~4).} The \RSwNIf\ input-fraction
-variants are being re-run with the validity-checked calibration (Section~\ref{sec:a4-methods}).
-\newcommand{\pendingword}{pending}%
-\ifx\RAfourSweepStatus\pendingword
-The re-run had not finished when this version was written; its results will replace the
-first-run input-fraction results in any statement about normalisation
-(Table~\ref{tab:sweep}, bottom). \TBD{A4 pending: iMac run}
-\else
-In the re-run, rule D was valid for all three datasets in \RSaNRuleD\ of \RSaNIf\ variants
-(per dataset: FlyWire \RSaDValidFw, BANC \RSaDValidBanc, male CNS \RSaDValidMcns); the other
-\RSaNRuleC\ variants used rule C, under which the R1 response was \RSaRoneCRange\ neurons
-(target \RRoneTarget; \RSaNRuleA\ calibrations flagged as rule A). FlyWire P1 passed in
-\RSaFwIfPone, P2 in \RSaFwIfPtwo\ and P7 in \RSaFwIfPseven\ input-fraction variants
-(Table~\ref{tab:sweep}, bottom), and \RSaNChanged\ variant $\times$ dataset $\times$ prediction
-verdicts changed from the first run. $\rho$(FW--male CNS) exceeded $\rho$(FW--BANC) in the
-following numbers of variants, per condition: \RSaRqThreeDir. Of the \RSaCtNVerify\ count-variant
-calibrations, \RSaCtVerified\ passed the Amendment~4 checks, and the frozen FlyWire network gave
-an R1 response of \RSaFwRefRone\ (frozen value \RRoneTarget).
-\TBD{A4 pending: interpretation once results/sweep\_a4/ exists}
-\fi
+variants were re-run with the validity-checked calibration (Section~\ref{sec:a4-methods};
+Table~\ref{tab:sweep}, bottom; Fig.~\ref{fig:sweepafour}). Rule D was valid for BANC in
+\RSaDValidBanc\ variants but in none for FlyWire (\RSaDValidFw) or the male CNS
+(\RSaDValidMcns): in these two datasets the R1 response again jumped across the target band, or
+did not rise smoothly around it. All \RSaNRuleC\ variants therefore used the frozen fallback,
+rule C (\RSaNRuleA\ calibrations flagged as rule A). At the rule-C scales the networks were much
+less active under R1 than the target of \RRoneTarget\ neurons: FlyWire \RSaRoneCFw\ responding
+neurons (\RSaRoneCPctFw\% of the target), the male CNS \RSaRoneCMcns\ (\RSaRoneCPctMcns\%) and
+BANC \RSaRoneCBanc\ (\RSaRoneCPctBanc\%).
+
+Under these conditions FlyWire's taste predictions failed in every input-fraction variant (P1
+\RSaFwIfPone, P2 \RSaFwIfPtwo; P3 and P4 therefore not testable), while its grooming predictions
+largely held (P5 \RSaFwIfPfive, P6 \RSaFwIfPsix). P7 passed in \RSaFwIfPseven. On the male CNS
+P6 and P7 passed in every variant (\RSaMcnsIfPsix, \RSaMcnsIfPseven), but P5 now failed in all
+(\RSaMcnsIfPfive; first run \RSwMcnsIfPfive). BANC P6 passed in \RSaBancIfPsix\ variants (first
+run \RSwBancIfPsix). In total \RSaNChanged\
+variant $\times$ dataset $\times$ prediction verdicts changed from the first run.
+
+Because rule C leaves the input-fraction networks of FlyWire and the male CNS far less active
+than the count networks, this part of the sweep cannot separate an effect of the normalisation
+from an effect of lower overall activity. We therefore draw no conclusion about normalisation
+from it. What it does show is narrower: under input-fraction weights there is no scale at which
+FlyWire responds to the reference stimulus as the frozen model does, and at the pre-specified
+fallback scale its taste predictions do not hold. FlyWire's taste predictions are robust under
+synapse-count weights, where every calibration was valid.
+
+The direction of the cross-dataset result did not change. $\rho$(FW--male CNS) exceeded
+$\rho$(FW--BANC) in all \RSaNIf\ re-run variants for the three JO conditions, sugar and water,
+as in the first run, and in none for the two combined taste conditions (first run: 1 and 0 of
+\RSaNIf; per condition in the re-run: \RSaRqThreeDir). All \RSaCtNVerify\ count-variant calibrations passed the Amendment~4 checks
+(\RSaCtVerified\ of \RSaCtNVerify), so the count results stand. Re-simulated at the first-sweep
+scales, their R1 responses were within \RSaCtMaxDiffPct\% of the first run (identical in
+\RSaCtExact), and the frozen FlyWire network gave \RSaFwRefRone\ responding neurons (frozen value
+\RRoneTarget).
 
 \begin{table}[ht]
 \centering
@@ -665,8 +682,21 @@ resamplings\}, each re-calibrated with rule D; one simulation seed per variant, 
 trials. Darker blue means a larger pass fraction; grey means never testable (P3/P4 need
 sugar-evoked MN9; P7 needs P6 to pass). Under input-fraction weights the rule-D calibration did
 not converge in most variants, so these input-fraction results are not valid tests; they are
-being re-run under Amendment~4 (Section~\ref{sec:sweep}).}
+replaced by the Amendment~4 re-run (Fig.~\ref{fig:sweepafour}).}
 \label{fig:sweep}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_sweep_a4}
+\caption{Amendment~4 re-run of the \RSwNIf\ input-fraction variants (passes / testable variants,
+one simulation seed each, \RSwTrials\ trials). For each dataset: count variants (first sweep,
+valid calibrations), input-fraction variants of the first sweep (*calibration missed its target in
+most of them), and the input-fraction re-run with the validity-checked calibration. In the re-run
+every variant used the fallback rule C, under which FlyWire and the male CNS were much less
+active than the reference target (Section~\ref{sec:sweep}). Darker blue means a larger pass
+fraction; grey means never testable.}
+\label{fig:sweepafour}
 \end{figure}
 
 \subsection{Why does taste fail? (exploratory)}
@@ -770,8 +800,10 @@ reconstruction differences can rival individual differences in a single circuit
 \paragraph{RQ4 (robustness).} In the first run of the sweep, even the reference model's taste
 predictions appeared to depend on the choice of weight normalisation. Under input-fraction
 weights, however, the reference-matching calibration failed, because the reference response
-jumps all-or-none with the weight scale. Whether the dependence remains with a valid calibration
-is tested by the Amendment~4 re-run. Weight transfer between datasets is therefore a central modelling choice,
+jumps all-or-none with the weight scale. The Amendment~4 re-run did not resolve this: no valid
+reference-matching scale exists for FlyWire under input-fraction weights, and at the fallback
+scale the network is less active and its taste predictions fail. Normalisation and overall
+activity cannot be separated in this design. Weight transfer between datasets is therefore a central modelling choice,
 not a detail. The male CNS's all-pass window at $\times$0.65--0.70 (exploratory) makes the same
 point: one global scale fitted to an olfactory reference does not set the gain of the taste
 pathway.
@@ -788,10 +820,11 @@ per-dataset correction beyond the scale.
 ventral nerve cord are cut.
 (vi) The sweep used one seed per variant and a single Poisson draw per noise setting. Its first
 calibration did not reach its target in most input-fraction variants, because the reference
-response jumps rather than rising smoothly under this normalisation. Amendment~4 re-runs these
-variants, falling back to rule C where rule D is not valid; rule C matches each network's
-distance to runaway, not its reference response, so input-fraction networks may be less active
-under R1 than count networks.
+response jumps rather than rising smoothly under this normalisation. In the Amendment~4 re-run
+every input-fraction variant fell back to rule C, which matches each network's distance to
+runaway, not its reference response; the FlyWire and male CNS networks were then much less
+active under R1 than the count networks, so the input-fraction results confound normalisation
+with overall activity.
 (vii) Null (b) is a weak bar in the taste conditions, and F6 was largely degenerate.
 (viii) Amendment~1 was written after the frozen agreement values were seen, although before the
 null models were run. Amendment~4 was written after all results above were known: its re-run

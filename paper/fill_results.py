@@ -430,6 +430,11 @@ if (A4S / "summary_replication.csv").exists():
         put(f"SaDValid{dl}", f"{int(g.d_valid.astype(bool).sum())}/{len(g)}", s + " d_valid")
     rc = cal_[(cal_.rule == "C") & cal_.r1_at_s_C.notna()].r1_at_s_C
     put("SaRoneCRange", f"{thou(rc.min())}--{thou(rc.max())}" if len(rc) else r"\textendash", s + " r1_at_s_C (rule C)")
+    for d, dl in DS.items():  # per-dataset R1 response at the rule-C scale, and as a percentage of the target
+        g = cal_[(cal_.dataset == d) & (cal_.rule == "C") & cal_.r1_at_s_C.notna()].r1_at_s_C
+        put(f"SaRoneC{dl}", f"{thou(g.min())}--{thou(g.max())}" if len(g) else r"\textendash", s + f" r1_at_s_C, {d}")
+        put(f"SaRoneCPct{dl}", f"{round(100 * g.min() / 5024)}--{round(100 * g.max() / 5024)}" if len(g) else r"\textendash",
+            s + f" r1_at_s_C / 5,024 (frozen R1 target), {d}")
     ag_ = A4S / "summary_agreement.csv"
     if ag_.exists():  # pre-specified summary (4), same rule as src/a4_report.py rq3_direction()
         g2 = pd.read_csv(ag_)
@@ -437,7 +442,8 @@ if (A4S / "summary_replication.csv").exists():
         w = g2.pivot_table(index=["variant", "condition"], columns="pair", values="spearman").dropna()
         dirs = {c: f"{int((g['flywire-male_cns'] > g['flywire-banc']).sum())}/{len(g)}"
                 for c, g in w.groupby(level="condition")}
-        put("SaRqThreeDir", "; ".join(f"{c.replace('_', ' ')} {v}" for c, v in dirs.items()),
+        cname = {"jo_all": "JO-all", "jo_ce": "JO-C/E", "jo_f": "JO-F"}
+        put("SaRqThreeDir", "; ".join(f"{cname.get(c, c.replace('_', ' '))} {v}" for c, v in dirs.items()),
             "results/sweep_a4/summary_agreement.csv (male CNS rho > BANC rho, variants per condition)")
     else:
         put("SaRqThreeDir", TBD_IMAC, "results/sweep_a4/summary_agreement.csv (absent)")
@@ -447,6 +453,9 @@ if (A4S / "summary_replication.csv").exists():
         s = "results/sweep_a4/summary_count_verification.csv"
         put("SaCtVerified", int(ver.verified.astype(bool).sum()), s + " verified")
         put("SaCtNVerify", len(ver), s + " (variant x dataset rows)")
+        put("SaCtExact", int(ver.reproduced_exactly.astype(bool).sum()), s + " reproduced_exactly")
+        put("SaCtMaxDiffPct", f"{100 * ((ver.r1_now - ver.r1_first_sweep) / ver.r1_first_sweep).abs().max():.1f}",
+            s + " max |r1_now - r1_first_sweep| / r1_first_sweep, percent")
         ref = ver[(ver.variant == "count_thr1_noise0_seed0") & (ver.dataset == "flywire")]
         put("SaFwRefRone", thou(ref.r1_now.iloc[0]) if len(ref) else r"\textendash",
             s + " r1_now, FlyWire count thr1 noise0 (frozen network)")
