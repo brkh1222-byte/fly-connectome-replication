@@ -1,0 +1,15 @@
+variant,pair,condition,n_common_types,n_active_types,n_active_fw,n_active_other,spearman,top20_overlap,top20_k_eff,null_a_p_rho,null_a_p_top20
+input_fraction_thr1_noise3_seed0,flywire-banc,sugar,8020,32,30,17,0.4524,0.6,20,0.001,0.0849
+input_fraction_thr1_noise3_seed0,flywire-banc,water,8022,55,50,19,0.1932,0.4,20,0.004,0.0929
+input_fraction_thr1_noise3_seed0,flywire-banc,sugar+bitter,8016,79,61,46,0.1807,0.45,20,0.022,0.013
+input_fraction_thr1_noise3_seed0,flywire-banc,sugar+ir94e,8016,100,85,49,0.1113,0.45,20,0.0849,0.004
+input_fraction_thr1_noise3_seed0,flywire-banc,jo_all,8018,236,118,192,0.0289,0.4,20,0.1479,0.001
+input_fraction_thr1_noise3_seed0,flywire-banc,jo_ce,8018,186,88,160,0.1533,0.6,20,0.003,0.001
+input_fraction_thr1_noise3_seed0,flywire-banc,jo_f,8019,34,20,15,-0.7591,0.05,20,1.0,1.0
+input_fraction_thr1_noise3_seed0,flywire-male_cns,sugar,7383,32,31,18,0.6334,0.75,20,0.002,0.016
+input_fraction_thr1_noise3_seed0,flywire-male_cns,water,7384,55,49,21,0.2682,0.45,20,0.002,0.1648
+input_fraction_thr1_noise3_seed0,flywire-male_cns,sugar+bitter,7379,169,62,150,0.0156,0.25,20,0.1998,0.01
+input_fraction_thr1_noise3_seed0,flywire-male_cns,sugar+ir94e,7381,193,81,167,-0.0429,0.2,20,0.3317,0.03
+input_fraction_thr1_noise3_seed0,flywire-male_cns,jo_all,7354,251,126,229,0.4684,0.4,20,0.001,0.001
+input_fraction_thr1_noise3_seed0,flywire-male_cns,jo_ce,7354,211,94,203,0.6018,0.5,20,0.001,0.001
+input_fraction_thr1_noise3_seed0,flywire-male_cns,jo_f,7354,29,19,16,-0.2143,0.316,19,0.8142,1.0

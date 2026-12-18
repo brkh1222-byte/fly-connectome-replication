@@ -1,0 +1,253 @@
+variant,dataset,prediction,value_first,result_first,value_a4,result_a4
+input_fraction_thr1_noise0_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise0_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise0_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise0_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise0_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr1_noise0_seed0,banc,P6,0.0,fail,0.0,fail
+input_fraction_thr1_noise0_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise0_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise0_seed0,flywire,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise0_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise0_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise0_seed0,flywire,P5,15.58 / 14.63,pass,1.55 / 3.17,pass
+input_fraction_thr1_noise0_seed0,flywire,P6,20.98,pass,14.85,pass
+input_fraction_thr1_noise0_seed0,flywire,P7,7.93,fail,4.07,fail
+input_fraction_thr1_noise0_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise0_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise0_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise0_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise0_seed0,male_cns,P5,5.22 / 1.10,pass,0.00 / 0.00,fail
+input_fraction_thr1_noise0_seed0,male_cns,P6,34.03,pass,28.92,pass
+input_fraction_thr1_noise0_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr1_noise1_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise1_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise1_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise1_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise1_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr1_noise1_seed0,banc,P6,0.0,fail,0.0,fail
+input_fraction_thr1_noise1_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise1_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise1_seed0,flywire,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise1_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise1_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise1_seed0,flywire,P5,12.22 / 8.68,pass,0.00 / 0.00,fail
+input_fraction_thr1_noise1_seed0,flywire,P6,20.5,pass,13.73,pass
+input_fraction_thr1_noise1_seed0,flywire,P7,8.57,fail,4.13,fail
+input_fraction_thr1_noise1_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise1_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise1_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise1_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise1_seed0,male_cns,P5,5.83 / 3.18,pass,0.00 / 0.00,fail
+input_fraction_thr1_noise1_seed0,male_cns,P6,34.48,pass,29.32,pass
+input_fraction_thr1_noise1_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr1_noise2_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise2_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise2_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise2_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise2_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr1_noise2_seed0,banc,P6,0.0,fail,0.0,fail
+input_fraction_thr1_noise2_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise2_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise2_seed0,flywire,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise2_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise2_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise2_seed0,flywire,P5,9.42 / 13.70,pass,0.00 / 1.93,fail
+input_fraction_thr1_noise2_seed0,flywire,P6,20.3,pass,13.75,pass
+input_fraction_thr1_noise2_seed0,flywire,P7,4.77,fail,1.37,pass
+input_fraction_thr1_noise2_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise2_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise2_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise2_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise2_seed0,male_cns,P5,3.10 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr1_noise2_seed0,male_cns,P6,33.63,pass,28.42,pass
+input_fraction_thr1_noise2_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr1_noise3_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise3_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise3_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise3_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise3_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr1_noise3_seed0,banc,P6,0.0,fail,0.0,fail
+input_fraction_thr1_noise3_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise3_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise3_seed0,flywire,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise3_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise3_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise3_seed0,flywire,P5,14.23 / 13.93,pass,0.25 / 1.57,fail
+input_fraction_thr1_noise3_seed0,flywire,P6,18.33,pass,12.57,pass
+input_fraction_thr1_noise3_seed0,flywire,P7,11.58,fail,6.43,fail
+input_fraction_thr1_noise3_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr1_noise3_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr1_noise3_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise3_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr1_noise3_seed0,male_cns,P5,6.57 / 1.03,pass,0.00 / 0.00,fail
+input_fraction_thr1_noise3_seed0,male_cns,P6,32.12,pass,27.32,pass
+input_fraction_thr1_noise3_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr3_noise0_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise0_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise0_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise0_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise0_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr3_noise0_seed0,banc,P6,5.32,pass,1.4,pass
+input_fraction_thr3_noise0_seed0,banc,P7,0.0,pass,0.0,pass
+input_fraction_thr3_noise0_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise0_seed0,flywire,P2,0.02,fail,0.0,fail
+input_fraction_thr3_noise0_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise0_seed0,flywire,P4,0.97,not testable,0.0,not testable
+input_fraction_thr3_noise0_seed0,flywire,P5,48.43 / 28.85,pass,23.30 / 16.02,pass
+input_fraction_thr3_noise0_seed0,flywire,P6,34.65,pass,26.17,pass
+input_fraction_thr3_noise0_seed0,flywire,P7,14.23,fail,9.38,fail
+input_fraction_thr3_noise0_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise0_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise0_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise0_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise0_seed0,male_cns,P5,15.33 / 7.85,pass,0.00 / 0.00,fail
+input_fraction_thr3_noise0_seed0,male_cns,P6,39.02,pass,33.22,pass
+input_fraction_thr3_noise0_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr3_noise1_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise1_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise1_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise1_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise1_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr3_noise1_seed0,banc,P6,0.0,fail,0.0,fail
+input_fraction_thr3_noise1_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise1_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise1_seed0,flywire,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise1_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise1_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise1_seed0,flywire,P5,16.48 / 10.45,pass,2.67 / 0.52,fail
+input_fraction_thr3_noise1_seed0,flywire,P6,22.25,pass,14.38,pass
+input_fraction_thr3_noise1_seed0,flywire,P7,8.33,fail,4.83,fail
+input_fraction_thr3_noise1_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise1_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise1_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise1_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise1_seed0,male_cns,P5,11.33 / 5.35,pass,0.00 / 0.00,fail
+input_fraction_thr3_noise1_seed0,male_cns,P6,36.88,pass,31.38,pass
+input_fraction_thr3_noise1_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr3_noise2_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise2_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise2_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise2_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise2_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr3_noise2_seed0,banc,P6,0.0,fail,0.07,fail
+input_fraction_thr3_noise2_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise2_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise2_seed0,flywire,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise2_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise2_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise2_seed0,flywire,P5,14.75 / 16.65,pass,1.45 / 7.67,pass
+input_fraction_thr3_noise2_seed0,flywire,P6,23.52,pass,15.93,pass
+input_fraction_thr3_noise2_seed0,flywire,P7,6.92,fail,3.3,fail
+input_fraction_thr3_noise2_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise2_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise2_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise2_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise2_seed0,male_cns,P5,11.97 / 0.02,fail,0.00 / 0.00,fail
+input_fraction_thr3_noise2_seed0,male_cns,P6,38.72,pass,32.58,pass
+input_fraction_thr3_noise2_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr3_noise3_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise3_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise3_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise3_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise3_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr3_noise3_seed0,banc,P6,0.0,fail,0.0,fail
+input_fraction_thr3_noise3_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise3_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise3_seed0,flywire,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise3_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise3_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise3_seed0,flywire,P5,26.43 / 23.02,pass,9.57 / 11.82,pass
+input_fraction_thr3_noise3_seed0,flywire,P6,24.28,pass,16.22,pass
+input_fraction_thr3_noise3_seed0,flywire,P7,16.68,fail,10.78,fail
+input_fraction_thr3_noise3_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr3_noise3_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr3_noise3_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise3_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr3_noise3_seed0,male_cns,P5,11.83 / 5.35,pass,0.00 / 0.00,fail
+input_fraction_thr3_noise3_seed0,male_cns,P6,34.62,pass,29.13,pass
+input_fraction_thr3_noise3_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr5_noise0_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise0_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise0_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise0_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise0_seed0,banc,P5,0.03 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr5_noise0_seed0,banc,P6,5.42,pass,0.6,fail
+input_fraction_thr5_noise0_seed0,banc,P7,0.0,pass,0.0,not testable
+input_fraction_thr5_noise0_seed0,flywire,P1,1.55,pass,0.0,fail
+input_fraction_thr5_noise0_seed0,flywire,P2,5.32,pass,0.0,fail
+input_fraction_thr5_noise0_seed0,flywire,P3,0.18,pass,0.0,not testable
+input_fraction_thr5_noise0_seed0,flywire,P4,5.45,fail,0.02,not testable
+input_fraction_thr5_noise0_seed0,flywire,P5,39.93 / 38.32,pass,25.00 / 18.98,pass
+input_fraction_thr5_noise0_seed0,flywire,P6,36.47,pass,29.48,pass
+input_fraction_thr5_noise0_seed0,flywire,P7,17.17,fail,13.08,fail
+input_fraction_thr5_noise0_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise0_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise0_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise0_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise0_seed0,male_cns,P5,23.57 / 19.60,pass,0.05 / 0.00,fail
+input_fraction_thr5_noise0_seed0,male_cns,P6,44.98,pass,37.75,pass
+input_fraction_thr5_noise0_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr5_noise1_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise1_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise1_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise1_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise1_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr5_noise1_seed0,banc,P6,0.03,fail,0.0,fail
+input_fraction_thr5_noise1_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise1_seed0,flywire,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise1_seed0,flywire,P2,0.17,fail,0.0,fail
+input_fraction_thr5_noise1_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise1_seed0,flywire,P4,0.02,not testable,0.0,not testable
+input_fraction_thr5_noise1_seed0,flywire,P5,42.18 / 37.03,pass,12.40 / 10.13,pass
+input_fraction_thr5_noise1_seed0,flywire,P6,28.92,pass,20.27,pass
+input_fraction_thr5_noise1_seed0,flywire,P7,13.07,fail,9.82,fail
+input_fraction_thr5_noise1_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise1_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise1_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise1_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise1_seed0,male_cns,P5,13.18 / 6.28,pass,0.00 / 0.00,fail
+input_fraction_thr5_noise1_seed0,male_cns,P6,38.3,pass,32.62,pass
+input_fraction_thr5_noise1_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr5_noise2_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise2_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise2_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise2_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise2_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr5_noise2_seed0,banc,P6,2.07,pass,0.1,fail
+input_fraction_thr5_noise2_seed0,banc,P7,0.0,pass,0.0,not testable
+input_fraction_thr5_noise2_seed0,flywire,P1,0.05,fail,0.0,fail
+input_fraction_thr5_noise2_seed0,flywire,P2,0.63,fail,0.0,fail
+input_fraction_thr5_noise2_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise2_seed0,flywire,P4,2.12,not testable,0.0,not testable
+input_fraction_thr5_noise2_seed0,flywire,P5,25.68 / 22.50,pass,15.65 / 16.95,pass
+input_fraction_thr5_noise2_seed0,flywire,P6,31.98,pass,25.98,pass
+input_fraction_thr5_noise2_seed0,flywire,P7,8.12,fail,5.67,fail
+input_fraction_thr5_noise2_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise2_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise2_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise2_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise2_seed0,male_cns,P5,13.53 / 0.75,fail,0.00 / 0.00,fail
+input_fraction_thr5_noise2_seed0,male_cns,P6,42.98,pass,36.1,pass
+input_fraction_thr5_noise2_seed0,male_cns,P7,0.0,pass,0.0,pass
+input_fraction_thr5_noise3_seed0,banc,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise3_seed0,banc,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise3_seed0,banc,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise3_seed0,banc,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise3_seed0,banc,P5,0.00 / 0.00,fail,0.00 / 0.00,fail
+input_fraction_thr5_noise3_seed0,banc,P6,0.15,fail,0.0,fail
+input_fraction_thr5_noise3_seed0,banc,P7,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise3_seed0,flywire,P1,0.02,fail,0.0,fail
+input_fraction_thr5_noise3_seed0,flywire,P2,2.78,pass,0.0,fail
+input_fraction_thr5_noise3_seed0,flywire,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise3_seed0,flywire,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise3_seed0,flywire,P5,48.55 / 47.83,pass,17.05 / 18.03,pass
+input_fraction_thr5_noise3_seed0,flywire,P6,32.48,pass,20.1,pass
+input_fraction_thr5_noise3_seed0,flywire,P7,17.12,fail,12.03,fail
+input_fraction_thr5_noise3_seed0,male_cns,P1,0.0,fail,0.0,fail
+input_fraction_thr5_noise3_seed0,male_cns,P2,0.0,fail,0.0,fail
+input_fraction_thr5_noise3_seed0,male_cns,P3,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise3_seed0,male_cns,P4,0.0,not testable,0.0,not testable
+input_fraction_thr5_noise3_seed0,male_cns,P5,13.35 / 5.77,pass,0.00 / 0.00,fail
+input_fraction_thr5_noise3_seed0,male_cns,P6,38.67,pass,32.75,pass
+input_fraction_thr5_noise3_seed0,male_cns,P7,0.0,pass,0.0,pass

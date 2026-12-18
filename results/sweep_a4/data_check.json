@@ -1,0 +1,7 @@
+{
+ "1 dataset_summary.csv equals committed": "PASS",
+ "2 screen type counts equal the screen's n_stim": "PASS (127 types x 3 datasets)",
+ "3 R1 reference set sizes": "PASS",
+ "4 frozen stimulus set sizes equal the first sweep": "PASS",
+ "overall": "PASS"
+}
