@@ -80,7 +80,7 @@ All of this rests on **one fly's wiring diagram**. Two more whole-CNS connectome
 
 - PLOS Computational Biology, eNeuro, or Royal Society Open Science (welcomes replications).
 - JEI as the student alternative (needs an adult mentor).
-- bioRxiv preprint: check bioRxiv's policy on minors and affiliation, and have the mentor co-submit if needed.
+- bioRxiv preprint: check bioRxiv's policy on affiliation, and have the mentor co-submit if needed.
 
 ## 9. Risks
 
