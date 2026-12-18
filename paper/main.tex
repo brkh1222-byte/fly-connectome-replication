@@ -63,41 +63,27 @@
 
 \begin{abstract}
 \noindent
-\citet{shiu2024} built a leaky integrate-and-fire (LIF) model of the whole adult
-\textit{Drosophila} brain from the FlyWire connectome. The model has one free parameter. It
-predicted which neurons drive feeding and antennal grooming, and several of these predictions
-were confirmed experimentally. A connectome comes from one animal, so it is not known whether
-the predictions reflect the species' wiring or one reconstruction. We re-implemented the model in
-PyTorch and validated it against the original Brian2 code. Spike trains were identical on small
-random networks, and differences on the full brain were within trial-to-trial noise. We then ran
-the same simulations on two other connectomes, BANC (a female brain and nerve cord) and the male
-central nervous system (CNS). Each dataset received one weight scale, fixed in advance from an
-olfactory reference stimulus that is not part of any tested prediction, and seven predictions
-were tested under a frozen analysis plan.
-All seven passed on FlyWire. On the male CNS the three grooming predictions replicated, but
-sugar and water stimulation did not drive the feeding motor neuron MN9. On BANC only the two
-aBN1 grooming predictions passed (one marginally, at \RBancPsixHzShort~Hz). Firing-rate patterns
-across matched cell types agreed only modestly (Spearman $\rho$ = \RRhoRangeAll), beating a
-type-label permutation null in \RNBeatA\ of \RNComparisons\ comparisons and an activity-matched
-shuffle null in \RNBeatB. In a pre-specified
-screen of \RScrNTypes\ sensory cell types, FlyWire agreed more with the male CNS than with BANC
-(median $\Delta\rho$ = \RScrDelta, $n$ = \RScrNPaired; Wilcoxon $p$ = \RScrP). Because \RGenN\ of
-these types drive the network into the same generic state, this $p$-value overstates the
-evidence. In post-hoc analyses that count that group once, the direction held, but the evidence
-was moderate (cluster sign-flip $p$ = \RDepFlipP; \RDepSignNeg\ of \RDepNClusters\ independent
-clusters favoured the male CNS, sign test $p$ = \RDepSignP). Individual, sex and reconstruction
-pipeline differ at once between these datasets, so the difference cannot be attributed to sex
-or to individuality. Across a \RSwNVariants-variant robustness sweep, the taste failures held in
-every variant, and FlyWire's own sugar prediction held in all synapse-count variants. Under
-input-fraction weights no weight scale matched the reference response in FlyWire or the male CNS,
-because the response jumps abruptly with the scale. At the pre-specified fallback scale these
-networks were much less active, and FlyWire's taste predictions failed in every input-fraction
-variant, so this part of the sweep cannot separate an effect of normalisation from an effect of
-lower overall activity.
-Exploratory analyses found weaker first-hop taste connections and incompletely reconstructed
-left-side taste neurons in BANC, and a narrow weight window (\(\times\)0.65--0.70) in which the
-male CNS reproduces all seven predictions. Whole-brain LIF predictions therefore depend strongly
-on the reconstruction and on how a single weight scale is transferred between datasets.
+Scientists can now map every neuron and every connection in a fruit fly's brain, and computer
+models built on such a map can predict behaviour. \citet{shiu2024} built a simple model of all
+neurons in one fly's brain map, the FlyWire connectome. It predicted which neurons drive feeding
+and antennal grooming, and several of these predictions were later confirmed in living flies. But
+each map comes from a single fly, so it is not known whether the predictions hold for flies in
+general or only for that one map. We rebuilt the model, checked that it gives the same results as
+the original code, and ran the same experiments on the brain maps of two other flies, a second
+female (BANC) and a male (the male CNS). The analysis plan was fixed in advance. All seven
+predictions passed on FlyWire. On the male CNS the three grooming predictions held, but sugar and
+water did not activate the feeding motor neuron MN9. On BANC only two of the grooming predictions
+passed. Activity patterns across matched cell types agreed only modestly between the maps
+(Spearman $\rho$ = \RRhoRangeAll). In a screen of \RScrNTypes\ sensory cell types, FlyWire agreed
+more with the male CNS than with BANC, but the evidence was moderate once near-identical
+responses were counted only once (cluster sign-flip $p$ = \RDepFlipP). Because the three maps
+differ in the animal, its sex and the way each map was made, this difference cannot be
+attributed to sex or to individual variation. The feeding failures held across all
+\RSwNVariants\ versions of the model that we tested. A second way of setting connection strengths
+could not be calibrated cleanly, so it could not settle whether the choice of method matters.
+Predictions from a model built on one fly's brain map therefore depend strongly on the map and on
+how connection strengths are carried from one map to another. Such predictions should be tested
+on other maps before they are taken as true for the species.
 
 \medskip\noindent\textbf{Keywords:} connectome; \textit{Drosophila}; whole-brain model;
 leaky integrate-and-fire; replication; FlyWire; BANC; male CNS; pre-specified analysis
@@ -105,6 +91,104 @@ leaky integrate-and-fire; replication; FlyWire; BANC; male CNS; pre-specified an
 
 % ---------------------------------------------------------------------------
 \section{Introduction}
+
+\subsection{Background from first principles}
+\label{sec:background}
+
+This subsection explains the ideas that the rest of the paper relies on, for readers outside the
+field.
+
+\paragraph{Neurons, spikes and synapses.} A neuron is a cell that carries information as brief
+electrical pulses called spikes. The number of spikes a neuron fires per second is its firing
+rate, measured in hertz (Hz). Neurons pass signals to each other at contacts called synapses. At
+a synapse the sending neuron releases a chemical, a neurotransmitter, which makes the receiving
+neuron either more likely to fire (an excitatory synapse) or less likely (an inhibitory synapse).
+Two neurons are often joined by many synapses, and the more synapses there are, the stronger the
+connection usually is. A behaviour such as eating starts when sensory neurons detect something,
+for example sugar, and their spikes travel through chains of neurons until they reach motor
+neurons, which move muscles.
+
+\paragraph{What a connectome is and how it is made.} A connectome is a complete wiring diagram of
+a nervous system, listing every neuron and every synapse between them. The fruit fly
+\textit{Drosophila melanogaster} is small enough for this to be possible: the FlyWire
+reconstruction of one fly's brain contains \RNFwNeurons\ neurons. To build a connectome, the
+nervous system of one fly is imaged layer by layer with an electron microscope, either by cutting
+it into thousands of very thin slices or by shaving off thin layers one at a time. Computer
+programs then trace each neuron through the stack of images and detect its synapses. People then correct the
+tracing (proofreading) and group the neurons into named cell types, so that the same type can be
+found again in another animal. Each step involves choices, such as the smallest structure that is
+counted as a synapse. Two connectomes can therefore differ because the animals differ, because
+the methods differ, or both.
+
+\paragraph{The datasets in this study.} FlyWire is the brain of one adult female fly
+\citep{dorkenwald2024}. BANC is the brain and ventral nerve cord (the fly's equivalent of a spinal
+cord) of a second female \citep{bates2026}. The male CNS is the whole central nervous system of
+a male fly \citep{berg2026}. The three were made by different teams with different microscopes,
+tracing software and synapse detectors.
+
+\paragraph{A model built from a connectome.} A brain model needs a rule for how each neuron turns
+its inputs into spikes. The model of \citet{shiu2024} uses the simplest common rule, the leaky
+integrate-and-fire (LIF) neuron. Each neuron has a voltage that rests at a fixed value. Every
+spike arriving through an excitatory synapse pushes the voltage up, every spike through an
+inhibitory synapse pushes it down, and between inputs the voltage slowly leaks back towards rest.
+When the voltage reaches a threshold, the neuron fires a spike and its voltage is reset. The
+connectome supplies the wiring: who connects to whom, how many synapses each connection has, and,
+from the predicted neurotransmitter, whether it excites or inhibits. The strength of a connection
+is its number of synapses times one weight per synapse. All other settings are taken from
+measurements of real neurons, so this weight is the model's only free parameter.
+
+\paragraph{How the model makes a prediction.} To mimic tasting sugar, the model's sugar-sensing
+neurons are driven with random spikes at a chosen average rate (Poisson input), and the model is
+run for one simulated second. Then we look at the firing rate of a neuron of interest. Because the
+input is random, each run differs slightly, so every experiment is repeated (30 trials) and the
+rates are averaged. In this paper a neuron counts as activated if its mean rate is at least 1~Hz.
+
+\paragraph{The two behaviours.} \emph{Feeding.} Taste neurons on the fly's mouthparts, called
+gustatory receptor neurons (GRNs), respond to sugar, water, bitter substances and other tastes.
+The motor neuron MN9 drives proboscis extension, the movement a fly makes to start eating. The
+model predicts that sugar or water GRNs activate MN9, and that bitter or Ir94e GRNs suppress this
+activation. \emph{Antennal grooming.} Johnston's organ (JO) is a set of mechanosensory neurons in
+the antenna that detect its movement. The model predicts that certain JO subgroups activate
+neurons of the antennal grooming circuit (aDN1, aDN2 and aBN1), which lead the fly to clean its
+antennae. These are the seven predictions, P1 to P7, tested here (Table~\ref{tab:replication}).
+
+\paragraph{Why replication matters.} A connectome is a single animal, recorded once. A prediction
+made from it may reflect the wiring that all flies share, or it may reflect something specific to
+that animal or to errors in that reconstruction. In experimental biology, a result is trusted more
+once it has been repeated by others. For connectome models, the equivalent is to run the same
+model on the connectomes of other animals and see whether the predictions still hold.
+
+\paragraph{Why the connection strength must be calibrated.} The weight per synapse cannot simply
+be copied from one connectome to another, because the datasets count synapses differently. If
+one dataset counts twice as many synapses per connection, the same weight makes its model
+roughly twice as excitable. Too much excitation makes activity spread through the whole network
+(runaway), and too little leaves it silent. Each dataset therefore needs its own weight, set by a
+rule that is fixed in advance. Our rule stimulates a reference set of smell neurons, which play
+no part in any tested prediction, and chooses the weight at which each dataset responds as
+strongly as FlyWire (Section~\ref{sec:calibration}). Connection strengths can also be defined in
+other ways, for example as the share of a neuron's total input that comes from each partner
+(input fraction) rather than the raw synapse count. We test such alternatives in a robustness
+sweep.
+
+\paragraph{Fixing the plan in advance.} With many possible analyses, it is easy to find a pattern
+by chance and then report only that one. To avoid this, we wrote down our predictions, pass
+criteria and analyses before running the cross-connectome experiments. The plan was stored with
+a cryptographic fingerprint (sha256 hash), so that later changes can be detected. Every later
+change is reported as an amendment, and analyses chosen after seeing the data are labelled as
+exploratory.
+
+\paragraph{Measuring agreement.} To compare two connectomes beyond the seven predictions, we
+average the firing rate of each cell type and ask whether the same types are strongly or weakly
+active in both. Spearman's rank correlation $\rho$ measures this. It is 1 if the two datasets rank
+the cell types in exactly the same order, 0 if there is no relation, and negative if the orders
+are reversed. A correlation can look high by chance, so we compare it with null models, versions
+of the data in which the property being tested is deliberately destroyed, such as shuffled
+cell-type labels. The $p$-value is the probability of an agreement at least as high as the one
+observed if the null model were the truth. A small $p$-value, conventionally below 0.05, suggests the
+agreement is not due to chance.
+
+\subsection{The model of Shiu et al.\ and our questions}
+
 
 Connectome-constrained models ask how much of a behaviour follows from wiring alone.
 \citet{shiu2024} modelled the entire adult female \textit{Drosophila} brain in the FlyWire
