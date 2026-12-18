@@ -32,7 +32,7 @@ All of these predictions come from one reconstructed brain. Cell-type-level conn
 
 ### 2.1 Data
 
-We used three connectomes, all licensed CC BY 4.0. No data were accessed through flywire.ai, Codex or CAVE.
+We used three connectomes, all licensed CC BY 4.0. No data were accessed through account-based services such as flywire.ai, Codex or CAVE.
 - **FlyWire v783** [2, D1]: Zenodo, doi:10.5281/zenodo.10676866. 139,255 proofread neurons and 54.49 M synapses. Summing the region-level edges reproduces exactly the 15,091,983 edges and 54,492,922 synapses in Shiu's v783 connectivity file.
 - **BANC v888** [4, D2]: Harvard Dataverse, doi:10.7910/DVN/7WTH1N. 150,802 proofread neurons. We used the v3 edge list, which counts synapses of at least 10 voxels.
 - **Male CNS v1.0** [5, D3]: Janelia public bucket. 165,122 bodies with status "Traced".
